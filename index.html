@@ -37,7 +37,10 @@ a{color:inherit;text-decoration:none}
 .hero{position:sticky;top:0;height:max(560px,100svh);overflow:clip;background:var(--hero);color:var(--cream);z-index:1}
 .hero__film{position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(620px,58vw);height:88%;overflow:hidden;
   -webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%)}
-.hero__film img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;transform-origin:50% 55%}
+.hero__film img,.hero__film video{width:100%;height:100%;object-fit:cover;object-position:50% 0%;transform-origin:50% 55%}
+.hero__film video{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.hero__film.has-video video{opacity:1}
+.hero__film.has-video img{opacity:0}
 .hero__film::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.14)}
 .hero__word{position:absolute;inset-inline:0;bottom:8%;display:flex;justify-content:center;will-change:transform;
   font-weight:900;letter-spacing:-.05em;line-height:.8;font-size:clamp(64px,17vw,240px);
@@ -45,8 +48,9 @@ a{color:inherit;text-decoration:none}
 .hero__nav{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;
   padding:max(14px,20*var(--u));font-size:max(12px,15*var(--u));letter-spacing:.06em;z-index:3}
 .hero__nav nav{display:flex;gap:max(14px,26*var(--u))}
-.hero__micro{position:absolute;bottom:max(18px,26*var(--u));inset-inline:0;display:flex;justify-content:space-between;
-  padding-inline:max(14px,24*var(--u));font-size:max(10px,13*var(--u));letter-spacing:.13em;opacity:.7}
+.hero__micro{position:absolute;bottom:max(18px,26*var(--u));inset-inline:0;display:flex;justify-content:space-between;gap:12px;
+  padding-inline:max(20px,40*var(--u));font-size:max(9.5px,12*var(--u));letter-spacing:.13em;opacity:.75;flex-wrap:wrap}
+.hero__micro span{white-space:nowrap}
 .hero__scroll{position:absolute;bottom:max(46px,64*var(--u));inset-inline:0;text-align:center;font-size:max(10px,12*var(--u));letter-spacing:.2em;opacity:.6}
 
 /* ---------- شريط علوي ثابت ---------- */
@@ -106,6 +110,8 @@ a{color:inherit;text-decoration:none}
 .product__guarantee b{color:var(--ink)}
 @media(max-width:820px){
   .hero__film{width:88vw;height:74%}
+  .hero__micro{padding-inline:22px;font-size:10px;justify-content:space-between}
+  .hero__micro span:nth-child(2){display:none}
   .product.is-on{grid-template-columns:1fr;grid-template-rows:minmax(38vh,42vh) 1fr}
   .product__stage img{max-height:92%}
 }
@@ -121,6 +127,33 @@ a{color:inherit;text-decoration:none}
 .review{border:1px solid var(--rule);border-radius:10px;padding:14px;font-size:max(12px,13.5*var(--u));line-height:1.8;color:var(--soft)}
 .review b{color:var(--ink);display:block;margin-top:8px}
 .review__stars{color:#c9a227;letter-spacing:2px}
+
+/* ---------- السلة ---------- */
+.bar__cart{background:var(--yellow);color:#0B0B0B;border:0;cursor:pointer;font-weight:900}
+.drawer{position:fixed;inset:0;z-index:70;background:rgba(10,10,10,.6);display:grid;justify-items:end}
+.drawer[hidden]{display:none}
+.drawer__panel{width:min(430px,100%);height:100%;background:var(--paper);display:flex;flex-direction:column;
+  animation:slidein .35s var(--out-expo)}
+@keyframes slidein{from{transform:translateX(20px);opacity:.6}to{transform:none;opacity:1}}
+.drawer__head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.drawer__body{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.drawer__empty{color:var(--muted);font-size:14px;text-align:center;padding:40px 10px}
+.citem{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:start;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px}
+.citem img{width:56px;height:72px;object-fit:cover;border-radius:6px}
+.citem__name{font-size:13px;font-weight:800;line-height:1.4}
+.citem__meta{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.citem__qty{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;padding:2px 8px}
+.citem__qty button{width:22px;height:22px;border:0;background:none;cursor:pointer;font-size:14px}
+.citem__del{border:0;background:none;color:#a33;cursor:pointer;font-size:12px}
+.citem__line{font-weight:900;font-size:13px;white-space:nowrap;color:var(--ink);margin-top:4px}
+.drawer__foot{border-top:1px solid var(--rule);padding:14px 16px 18px;background:#fff}
+.totals{margin:0 0 12px;display:grid;gap:6px;font-size:13px}
+.totals div{display:flex;justify-content:space-between;gap:10px}
+.totals dt{color:var(--muted)}
+.totals dd{margin:0;font-weight:800}
+.totals__save dd{color:#0B0B0B;background:var(--yellow);padding:0 8px;border-radius:4px}
+.totals__grand{padding-top:8px;border-top:1px solid var(--rule);font-size:17px}
+.totals__grand dd{color:#0B0B0B;font-weight:900}
 
 /* ---------- واتساب عائم ---------- */
 .fab{position:fixed;bottom:18px;inset-inline-start:18px;width:54px;height:54px;border-radius:50%;background:#25D366;color:#062b14;
@@ -138,13 +171,34 @@ a{color:inherit;text-decoration:none}
 
 <div class="bar" id="bar">
   <span class="bar__mark">AM WEAR</span>
-  <a class="bar__cta" href="#wall">شوف الدروب</a>
+  <span style="display:flex;gap:10px;align-items:center">
+    <a class="bar__cta" href="#wall">شوف الدروب</a>
+    <button class="bar__cta bar__cart" id="cartOpen" type="button" aria-label="فتح السلة">السلة <span id="cartCount">0</span></button>
+  </span>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="السلة">
+    <header class="drawer__head"><b>السلة</b><button class="product__close" id="cartClose" type="button" aria-label="إغلاق">×</button></header>
+    <div class="drawer__body" id="cartBody"></div>
+    <footer class="drawer__foot" id="cartFoot" hidden>
+      <dl class="totals">
+        <div><dt>عدد القطع</dt><dd id="sumCount">0</dd></div>
+        <div><dt>سعر القطعة</dt><dd id="sumUnit">—</dd></div>
+        <div><dt>بدل شراء منفصل</dt><dd id="sumBase">—</dd></div>
+        <div class="totals__save"><dt>التوفير</dt><dd id="sumSave">—</dd></div>
+        <div class="totals__grand"><dt>الإجمالي</dt><dd id="sumTotal">—</dd></div>
+      </dl>
+      <button class="btn btn--wa" type="button" id="cartWa">إتمام الطلب على واتساب</button>
+    </footer>
+  </div>
 </div>
 
 <section class="heroTrack" id="top">
   <div class="hero" id="hero">
     <div class="hero__film" id="film">
-      <img src="assets/img/black-front.jpg" alt="ترنج On الرياضي الأسود — تصميم سويسري فاخر" width="900" height="1600" fetchpriority="high">
+      <video id="filmVideo" muted playsinline preload="none" poster="assets/img/black-front.jpg" aria-hidden="true"></video>
+      <img id="filmImg" src="assets/img/black-front.jpg" alt="ترنج On الرياضي الأسود — تصميم سويسري فاخر" width="900" height="1600" fetchpriority="high">
     </div>
     <div class="hero__nav">
       <span>AM WEAR<sup>®</sup></span>
@@ -201,6 +255,7 @@ a{color:inherit;text-decoration:none}
     <div class="product__sizes" id="pSizes" role="radiogroup" aria-label="المقاس"></div>
     <div class="product__qty"><button type="button" id="qMinus" aria-label="تقليل">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="زيادة">+</button></div>
     <div class="product__actions">
+      <button class="btn" type="button" id="pAdd">أضف للسلة</button>
       <button class="btn btn--wa" type="button" id="pWa">اطلب على واتساب</button>
       <button class="btn btn--ghost" type="button" id="pNext">لوك تاني</button>
     </div>
@@ -218,6 +273,8 @@ const AMW = {
   name:"ترنج On الرياضي — تصميم سويسري فاخر",
   compareAt:1200, base:899, tiers:[{min:3,price:699},{min:2,price:799},{min:1,price:899}],
   sizes:["L","XL","2XL","3XL"], whatsapp:"201031441064",
+  /* فيلم الهيرو: حط مسار mp4 هنا (16:9) وبيتسحب بالسكرول تلقائيًا، ولو مش موجود بتفضل الصورة */
+  heroVideo:"",
   looks:[
     {img:"assets/img/black-front.jpg",label:"أسود · أمامي"},
     {img:"assets/img/black-back.jpg",label:"أسود · خلفي"},
@@ -248,6 +305,12 @@ document.getElementById("pSave").textContent = t1.label;
 /* ===== الهيرو: سكرول ===== */
 const track = document.querySelector(".heroTrack"), word = document.getElementById("word"), film = document.getElementById("film");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const video = document.getElementById("filmVideo"), filmImg = document.getElementById("filmImg");
+if (AMW.heroVideo) {
+  video.src = AMW.heroVideo;
+  video.addEventListener("loadeddata", () => { document.getElementById("film").classList.add("has-video"); });
+  video.addEventListener("error", () => { document.getElementById("film").classList.remove("has-video"); });
+}
 function heroFrame(){
   const r = track.getBoundingClientRect();
   const h = window.innerHeight;
@@ -255,6 +318,10 @@ function heroFrame(){
   if (reduce) return;
   word.style.transform = `translateY(${(-p*18).toFixed(2)}vh) scale(${(1 - p*0.62).toFixed(3)})`;
   film.style.transform = `scale(${(1 + p*0.06).toFixed(3)})`;
+  if (AMW.heroVideo && video.duration && document.getElementById("film").classList.contains("has-video")) {
+    const t = Math.min(video.duration - 0.05, p * video.duration);
+    if (Math.abs(video.currentTime - t) > 0.04) video.currentTime = t;
+  }
   document.getElementById("bar").classList.toggle("is-on", window.scrollY > h*0.9);
 }
 addEventListener("scroll", () => requestAnimationFrame(heroFrame), {passive:true});
@@ -303,12 +370,87 @@ document.getElementById("pNext").onclick = () => { state.look = (state.look+1) %
 document.getElementById("pSizes").addEventListener("click", e => { const b = e.target.closest(".size"); if (!b) return; state.size = b.dataset.size; renderProduct(); });
 document.getElementById("qMinus").onclick = () => { state.qty = Math.max(1, state.qty-1); renderProduct(); };
 document.getElementById("qPlus").onclick = () => { state.qty = Math.min(20, state.qty+1); renderProduct(); };
+document.getElementById("pAdd").onclick = () => {
+  if (!state.size) { document.getElementById("pSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:320}); return; }
+  if (addToCart(state.size, state.qty)) {
+    const c = document.getElementById("cartCount");
+    c.animate([{transform:"scale(1)"},{transform:"scale(1.4)"},{transform:"scale(1)"}],{duration:420});
+    document.getElementById("drawer").hidden = false; renderCart();
+  }
+};
 document.getElementById("pWa").onclick = () => {
   if (!state.size) { document.getElementById("pSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:320}); return; }
   const t = totals(state.qty);
   const msg = `*طلب جديد من AM WEAR*\n\n*المنتج:* ${AMW.name}\n*المقاس:* ${state.size}\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*التوفير:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل\n\nعايز أأكد الطلب 🙏`;
   location.href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
+
+
+/* ===== السلة (LocalStorage) ===== */
+const CART_KEY = "amwear.cart.v2";
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]") || []; } catch (e) { cart = []; }
+const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} };
+const cartQty = () => cart.reduce((n, it) => n + it.qty, 0);
+
+function renderCart(){
+  const body = document.getElementById("cartBody"), foot = document.getElementById("cartFoot");
+  document.getElementById("cartCount").textContent = cartQty();
+  if (!cart.length) {
+    body.innerHTML = '<p class="drawer__empty">السلة فاضية — اختار مقاسك من صفحة المنتج.</p>';
+    foot.hidden = true; return;
+  }
+  const t = totals(cartQty());
+  body.innerHTML = cart.map((it, i) => `
+    <div class="citem">
+      <img src="${it.img}" alt="">
+      <div>
+        <div class="citem__name">${AMW.name}</div>
+        <div class="citem__meta">
+          <span>مقاس <b dir="ltr">${it.size}</b></span>
+          <span class="citem__qty">
+            <button type="button" data-dec="${i}" aria-label="تقليل">−</button>
+            <span>${it.qty}</span>
+            <button type="button" data-inc="${i}" aria-label="زيادة">+</button>
+          </span>
+          <button class="citem__del" type="button" data-del="${i}">حذف</button>
+        </div>
+        <div class="citem__line">${fmt(it.qty * t.unit)} ج</div>
+      </div>
+    </div>`).join("");
+  foot.hidden = false;
+  document.getElementById("sumCount").textContent = cartQty() + " قطعة";
+  document.getElementById("sumUnit").textContent = fmt(t.unit) + " ج";
+  document.getElementById("sumBase").textContent = fmt(t.basis) + " ج";
+  document.getElementById("sumSave").textContent = t.label;
+  document.getElementById("sumTotal").textContent = fmt(t.total) + " ج";
+}
+
+function addToCart(size, qty){
+  if (!size) return false;
+  const img = AMW.looks[state.look].img;
+  const found = cart.find(it => it.size === size && it.img === img);
+  if (found) found.qty = Math.min(20, found.qty + qty); else cart.push({ size, qty, img });
+  saveCart(); renderCart(); return true;
+}
+
+document.getElementById("cartOpen").onclick = () => { document.getElementById("drawer").hidden = false; renderCart(); };
+document.getElementById("cartClose").onclick = () => { document.getElementById("drawer").hidden = true; };
+document.getElementById("drawer").addEventListener("click", e => { if (e.target.id === "drawer") e.currentTarget.hidden = true; });
+document.getElementById("cartBody").addEventListener("click", e => {
+  const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), del = e.target.closest("[data-del]");
+  if (inc) { const it = cart[+inc.dataset.inc]; it.qty = Math.min(20, it.qty + 1); }
+  if (dec) { const it = cart[+dec.dataset.dec]; it.qty -= 1; if (it.qty <= 0) cart.splice(+dec.dataset.dec, 1); }
+  if (del) { cart.splice(+del.dataset.del, 1); }
+  if (inc || dec || del) { saveCart(); renderCart(); }
+});
+document.getElementById("cartWa").onclick = () => {
+  const t = totals(cartQty());
+  const lines = cart.map((it, i) => `${i+1}) ${AMW.name} — مقاس ${it.size}\n   ${it.qty} × ${fmt(t.unit)} ج = ${fmt(it.qty * t.unit)} ج`).join("\n");
+  const msg = `*طلب جديد من AM WEAR*\n\n${lines}\n\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*التوفير:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل`;
+  location.href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(msg)}`;
+};
+renderCart();
 
 /* ===== ريفيوهات ===== */
 document.getElementById("reviews").innerHTML = AMW.reviews.map(r =>
