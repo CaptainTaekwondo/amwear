@@ -430,6 +430,7 @@ a{color:inherit;text-decoration:none}
       <div class="orderSec__card">
 
     <h2 class="order__title" id="oTitle">بيانات الطلب</h2>
+    <div class="product__sizes orderSec__sizes" id="oSizes" role="radiogroup" aria-label="المقاس"></div>
     <form id="orderForm" novalidate>
       <label class="fld"><span>الاسم بالكامل *</span><input id="oName" type="text" autocomplete="name" required minlength="3" maxlength="60" placeholder="مثال: محمد أحمد"></label>
       <label class="fld"><span>رقم التليفون *</span><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx" dir="ltr"></label>
@@ -657,6 +658,9 @@ function renderProduct(){
     `<button class="color-btn${state.color===c.id?" is-on":""}" type="button" data-color="${c.id}" role="radio" aria-checked="${state.color===c.id}"><i style="background:${c.id==="black"?"#111":"#f4f2ec"}"></i>${c.name}</button>`).join("");
   document.getElementById("pSizes").innerHTML = AMW.sizes.map(s =>
     `<button class="size${state.size===s?" is-on":""}" type="button" data-size="${s}" role="radio" aria-checked="${state.size===s}"><b dir="ltr">${s}</b><span>${AMW.sizeW[s]}</span></button>`).join("");
+  const os = document.getElementById("oSizes");
+  if (os) os.innerHTML = AMW.sizes.map(x =>
+    `<button class="size${state.size===x?" is-on":""}" type="button" data-size="${x}" role="radio" aria-checked="${state.size===x}"><b dir="ltr">${x}</b><span>${AMW.sizeW[x]}</span></button>`).join("");
   const pick = document.getElementById("pPick");
   if (pick) pick.textContent = state.size ? `اخترت ${state.size} — ${AMW.sizeW[state.size].replace(" كجم","").replace("–"," إلى ")} كجم` : "اختار مقاسك الأول.";
   renderOrderSummary();
@@ -682,6 +686,7 @@ function openProduct(idx){ state.look = idx; prod.classList.add("is-on"); docume
 document.getElementById("pClose").onclick = () => { prod.classList.remove("is-on"); document.body.style.overflow=""; };
 document.getElementById("pNext").onclick = () => { state.look = (state.look+1) % AMW.looks.length; renderProduct(); };
 document.getElementById("pSizes").addEventListener("click", e => { const b = e.target.closest(".size"); if (!b) return; state.size = b.dataset.size; renderProduct(); });
+document.addEventListener("click", e => { const b = e.target.closest("#oSizes .size"); if (!b) return; state.size = b.dataset.size; renderProduct(); });
 document.getElementById("pColors").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.color = b.dataset.color; renderProduct(); });
 (function(){
   const st = document.getElementById("pStage"); let x0 = null;
@@ -895,8 +900,8 @@ document.addEventListener("click", e => { if (!e.target.closest(".soc-share")) s
 const ORDER_KEY = "amwear.orders";
 let orderToken = newToken();
 function orderSummary(){
-  const t = totals(cartQty());
-  const sizes = cart.map(it => `${it.size} (${AMW.sizeW[it.size] || ""}) ×${it.qty}`).join("، ");
+  const t = totals(cart.length ? cartQty() : state.qty);
+  const sizes = cart.length ? cart.map(it => `${it.size} (${AMW.sizeW[it.size] || ""}) ×${it.qty}`).join("، ") : (state.size ? `${state.size} (${AMW.sizeW[state.size] || ""}) ×${state.qty}` : "");
   return {t, sizes};
 }
 function openOrder(){
@@ -933,7 +938,8 @@ document.getElementById("orderForm").addEventListener("submit", async e => {
     action:"order", token:orderToken,
     name:f.name.value.trim(), phone:f.phone.value.trim(), gov:f.gov.value,
     address:f.addr.value.trim(), note:document.getElementById("oNote").value.trim(),
-    size:sizes, color:(AMW.colors.find(c=>c.id===state.color)||AMW.colors[0]).name, items:cart.map(it => ({size:it.size, qty:it.qty})), qty:t.q, unit:t.unit, total:t.total
+    size:sizes, color:(AMW.colors.find(c=>c.id===state.color)||AMW.colors[0]).name,
+    items:(cart.length ? cart.map(it => ({size:it.size, qty:it.qty})) : (state.size ? [{size:state.size, qty:state.qty}] : [])), qty:t.q, unit:t.unit, total:t.total
   };
   const btn = document.getElementById("oSend");
   btn.disabled = true; btn.textContent = "جارٍ تسجيل الطلب...";
