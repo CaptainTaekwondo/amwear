@@ -225,6 +225,58 @@ a{color:inherit;text-decoration:none}
   .product__stage img{animation:none}
   .look img,.bar{transition:none}
 }
+.product__stock{margin:6px 0 0;font-size:max(13px,14*var(--u));font-weight:800;color:var(--soft)}
+.product__stock.is-low{color:#e0322f}
+.product__stock.is-out{color:#e0322f}
+.product__pick{margin:8px 0 2px;font-size:max(13px,14*var(--u));font-weight:700;color:var(--soft)}
+.product__sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.size{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1.5px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.size b{font-size:max(15px,16*var(--u));font-weight:800;letter-spacing:0}
+.size span{font-size:max(10.5px,11*var(--u));font-weight:600;color:var(--muted);line-height:1.3}
+.size.is-on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.size.is-on span{color:var(--ink)}
+@media(max-width:420px){.product__sizes{grid-template-columns:repeat(2,1fr)}}
+.social{background:var(--paper);border-top:1px solid var(--rule);padding:clamp(34px,5vw,64px) 0}
+.social__in{max-width:1100px;margin:0 auto;padding:0 18px}
+.social__title{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0 0 14px}
+.social__row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.soc-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1.5px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.soc-btn:hover{border-color:var(--gold)}
+.soc-like[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.soc-heart{font-size:18px;line-height:1;color:#e0322f}
+.soc-like[aria-pressed="true"] .soc-heart{color:#e0322f;transform:scale(1.15)}
+.soc-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+.soc-share{position:relative}
+.soc-menu{position:absolute;inset-inline-start:0;top:calc(100% + 8px);z-index:20;display:grid;gap:2px;min-width:170px;padding:6px;border:1px solid var(--rule);border-radius:12px;background:var(--card,#fff);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.soc-menu a,.soc-menu button{display:block;width:100%;text-align:start;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.soc-menu a:hover,.soc-menu button:hover{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.cform{margin-top:16px;display:grid;gap:10px;max-width:560px}
+.cform__hp{position:absolute;inset-inline-start:-9999px;opacity:0;height:0;width:0}
+.cform__actions{display:flex;gap:10px;flex-wrap:wrap}
+.clist{margin-top:18px;display:grid;gap:10px;max-width:760px}
+.citem-c{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-weight:600;line-height:1.8;color:var(--soft)}
+.citem-c b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.clist__empty{color:var(--muted);font-weight:600}
+.fld{display:grid;gap:6px;font-weight:700;font-size:14px}
+.fld span{color:var(--soft)}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px 14px;border:1.5px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:600}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.fld.is-bad input,.fld.is-bad select,.fld.is-bad textarea{border-color:#e0322f}
+.fmsg{margin:4px 0 0;font-weight:700;font-size:14px;min-height:18px}
+.fmsg.is-err{color:#e0322f}
+.fmsg.is-ok{color:#1f8a4c}
+.order{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(8,8,8,.62);backdrop-filter:blur(3px)}
+.order[hidden]{display:none}
+.order__panel{position:relative;width:min(560px,100%);max-height:92svh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px;padding:22px 20px 26px;border:1px solid var(--rule)}
+.order__title{margin:0 0 6px;font-size:clamp(20px,2.4vw,26px);font-weight:800}
+.order__sum{margin:0 0 14px;font-weight:700;color:var(--soft);font-size:14.5px;line-height:1.8}
+#orderForm{display:grid;gap:12px}
+.order__fine{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+.order__done{text-align:center;display:grid;gap:10px;justify-items:center}
+.order__tick{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#111;font-size:28px;font-weight:800}
+.order__no,.order__total{margin:0;font-size:16px;font-weight:700}
+.order__no b,.order__total b{font-weight:800}
+@media(max-width:420px){.soc-btn{padding:11px 14px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -250,6 +302,7 @@ a{color:inherit;text-decoration:none}
         <div class="totals__save"><dt>التوفير</dt><dd id="sumSave">—</dd></div>
         <div class="totals__grand"><dt>الإجمالي</dt><dd id="sumTotal">—</dd></div>
       </dl>
+      <button class="btn" type="button" id="cartOrder">أكمل الطلب</button>
       <button class="btn btn--wa" type="button" id="cartWa">إتمام الطلب على واتساب</button>
     </footer>
   </div>
@@ -330,6 +383,8 @@ a{color:inherit;text-decoration:none}
     </div>
     <p class="product__tiers" id="pTiers">قطعة واحدة ٨٩٩ ج · قطعتين ٧٩٩ ج للقطعة · ٣ قطع أو أكثر ٦٩٩ ج للقطعة</p>
     <div class="product__sizes" id="pSizes" role="radiogroup" aria-label="المقاس"></div>
+    <p class="product__pick" id="pPick" aria-live="polite">اختار مقاسك الأول.</p>
+    <p class="product__stock" id="pStock" aria-live="polite"></p>
     <div class="product__qty"><button type="button" id="qMinus" aria-label="تقليل">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="زيادة">+</button></div>
     <div class="product__actions">
       <button class="btn" type="button" id="pAdd">أضف للسلة</button>
@@ -340,6 +395,79 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
+
+
+<section class="social" id="social" aria-labelledby="socTitle">
+  <div class="social__in">
+    <h2 class="social__title" id="socTitle">شارك رأيك</h2>
+    <div class="social__row">
+      <button class="soc-btn soc-like" id="likeBtn" type="button" aria-pressed="false">
+        <span class="soc-heart" aria-hidden="true">♥</span>
+        <span class="soc-like__label" id="likeLabel">أعجبني</span>
+        <span class="soc-count" id="likeCount">—</span>
+      </button>
+      <button class="soc-btn" id="commentOpen" type="button">💬 اكتب رأيك</button>
+      <div class="soc-share">
+        <button class="soc-btn" id="shareBtn" type="button">🔗 شارك</button>
+        <div class="soc-menu" id="shareMenu" hidden>
+          <a id="shWa" href="#" target="_blank" rel="noopener">واتساب</a>
+          <a id="shFb" href="#" target="_blank" rel="noopener">فيسبوك</a>
+          <button id="shCopy" type="button">نسخ اللينك</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="cform" id="commentForm" hidden novalidate>
+      <label class="fld"><span>اسمك (اختياري)</span><input id="cName" type="text" maxlength="40" autocomplete="name" placeholder="اسمك"></label>
+      <label class="fld"><span>رأيك في المنتج</span><textarea id="cText" maxlength="500" rows="3" required placeholder="اكتب رأيك هنا..."></textarea></label>
+      <input class="cform__hp" id="cHoney" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cform__actions">
+        <button class="btn" id="cSend" type="submit">أرسل التعليق</button>
+        <button class="btn btn--ghost" id="cCancel" type="button">إلغاء</button>
+      </div>
+      <p class="fmsg" id="cMsg" role="status"></p>
+    </form>
+
+    <div class="clist" id="commentList" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="order" id="order" role="dialog" aria-modal="true" aria-labelledby="oTitle" hidden>
+  <div class="order__panel">
+    <button class="product__close" id="oClose" type="button" aria-label="إغلاق">×</button>
+    <h2 class="order__title" id="oTitle">بيانات الطلب</h2>
+    <p class="order__sum" id="oSum"></p>
+    <form id="orderForm" novalidate>
+      <label class="fld"><span>الاسم بالكامل *</span><input id="oName" type="text" autocomplete="name" required minlength="3" maxlength="60" placeholder="مثال: محمد أحمد"></label>
+      <label class="fld"><span>رقم التليفون *</span><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx" dir="ltr"></label>
+      <label class="fld"><span>المحافظة *</span>
+        <select id="oGov" required>
+          <option value="">اختار المحافظة</option>
+          <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option>
+          <option>الغربية</option><option>المنوفية</option><option>الدقهلية</option><option>كفر الشيخ</option>
+          <option>البحيرة</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option>
+          <option>السويس</option><option>الشرقية</option><option>بنى سويف</option><option>الفيوم</option>
+          <option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option>
+          <option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option>
+          <option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option>
+        </select>
+      </label>
+      <label class="fld"><span>العنوان بالتفصيل *</span><textarea id="oAddr" rows="2" required minlength="10" maxlength="200" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea></label>
+      <label class="fld"><span>ملاحظات (اختياري)</span><textarea id="oNote" rows="2" maxlength="300" placeholder="أي تفاصيل تحب تضيفها"></textarea></label>
+      <p class="fmsg" id="oMsg" role="status"></p>
+      <button class="btn" id="oSend" type="submit">تأكيد الطلب</button>
+      <p class="order__fine">الدفع عند الاستلام · التوصيل خلال ٤ أيام عمل · التوصيل مجاني داخل المحلة الكبرى</p>
+    </form>
+    <div class="order__done" id="oDone" hidden>
+      <div class="order__tick">✓</div>
+      <h3 id="oDoneTitle">تم تسجيل طلبك</h3>
+      <p class="order__no">رقم الطلب: <b id="oNo">—</b></p>
+      <p class="order__total">الإجمالي: <b id="oTotal">—</b> ج</p>
+      <a class="btn btn--wa" id="oWa" href="#" target="_blank" rel="noopener">ابعته على واتساب</a>
+      <button class="btn btn--ghost" id="oFinish" type="button">تم</button>
+    </div>
+  </div>
+</div>
 
 <footer class="foot" id="foot">
   <div class="foot__in">
@@ -395,7 +523,9 @@ a{color:inherit;text-decoration:none}
 const AMW = {
   name:"ترنج On الرياضي — تصميم سويسري فاخر",
   compareAt:1200, base:899, tiers:[{min:3,price:699},{min:2,price:799},{min:1,price:899}],
-  sizes:["L","XL","2XL","3XL"], whatsapp:"201031441064",
+  sizes:["L","XL","2XL","3XL"],
+  sizeW:{L:"٦٠–٧٠ كجم",XL:"٧٠–٨٠ كجم","2XL":"٨٠–٩٠ كجم","3XL":"٩٠–١٠٠ كجم"},
+  whatsapp:"201031441064",
   /* فيلم الهيرو: حط مسار mp4 هنا (16:9) وبيتسحب بالسكرول تلقائيًا، ولو مش موجود بتفضل الصورة */
   heroVideo:"",
   looks:[
@@ -485,7 +615,9 @@ function renderProduct(){
   document.getElementById("pImg").src = AMW.looks[state.look].img;
   document.getElementById("pImg").alt = AMW.looks[state.look].label;
   document.getElementById("pSizes").innerHTML = AMW.sizes.map(s =>
-    `<button class="size${state.size===s?" is-on":""}" type="button" data-size="${s}">${s}</button>`).join("");
+    `<button class="size${state.size===s?" is-on":""}" type="button" data-size="${s}" role="radio" aria-checked="${state.size===s}"><b dir="ltr">${s}</b><span>${AMW.sizeW[s]}</span></button>`).join("");
+  const pick = document.getElementById("pPick");
+  if (pick) pick.textContent = state.size ? `اخترت ${state.size} — ${AMW.sizeW[state.size].replace(" كجم","").replace("–"," إلى ")} كجم` : "اختار مقاسك الأول.";
 }
 function openProduct(idx){ state.look = idx; prod.classList.add("is-on"); document.body.style.overflow="hidden"; renderProduct(); }
 document.getElementById("pClose").onclick = () => { prod.classList.remove("is-on"); document.body.style.overflow=""; };
@@ -589,6 +721,220 @@ renderProduct();
     fab.classList.toggle("is-off", entries[0].isIntersecting);
   }, { threshold: 0.15 }).observe(cta);
 })();
+
+/* ===== الاتصال بالسيرفر (Apps Script Web App) ===== */
+const API = "https://script.google.com/macros/s/AKfycbzAW4vNWLdQTN5TqAEkxbuWbPl5It_sWklA4bx_UtQnlnl4NbLxi2KF2ZfksemwZ2JSZA/exec";
+async function apiCall(payload, method){
+  const opt = method === "GET"
+    ? {method:"GET", cache:"no-store"}
+    : {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload), cache:"no-store"};
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), 20000);
+  try {
+    const r = await fetch(API + (method === "GET" ? "?" + new URLSearchParams(payload).toString() : ""), Object.assign({signal:ctrl.signal}, opt));
+    if (!r.ok) throw new Error("http_" + r.status);
+    const txt = await r.text();
+    try { return JSON.parse(txt); } catch(e){ throw new Error("bad_response"); }
+  } finally { clearTimeout(timer); }
+}
+const VID_KEY = "amwear.vid";
+let vid = "";
+try { vid = localStorage.getItem(VID_KEY) || ""; } catch(e){}
+if (!vid) { vid = "v" + Math.random().toString(36).slice(2,10) + Date.now().toString(36); try{localStorage.setItem(VID_KEY, vid);}catch(e){} }
+const newToken = () => "t" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+
+/* ===== إعجاب / تعليق / مشاركة ===== */
+const likeBtn = document.getElementById("likeBtn"), likeCount = document.getElementById("likeCount"), likeLabel = document.getElementById("likeLabel");
+let liked = false;
+try { liked = localStorage.getItem("amwear.liked") === "1"; } catch(e){}
+function paintLike(n){
+  likeCount.textContent = (n === null || n === undefined) ? "—" : fmt(n);
+  likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
+  likeLabel.textContent = liked ? "معجب" : "أعجبني";
+}
+paintLike(liked ? 1 : null);
+(async () => {
+  try { const r = await apiCall({action:"stats"}, "GET"); if (r && r.ok) paintLike(r.likes); } catch(e){ paintLike(null); }
+})();
+likeBtn.addEventListener("click", async () => {
+  if (liked) return;
+  likeBtn.disabled = true;
+  try {
+    const r = await apiCall({action:"like", vid});
+    if (r && r.ok) { liked = true; try{localStorage.setItem("amwear.liked","1");}catch(e){} paintLike(r.likes); }
+    else { likeCount.textContent = "—"; }
+  } catch(e) { likeCount.textContent = "—"; }
+  likeBtn.disabled = false;
+});
+
+const commentForm = document.getElementById("commentForm"), cMsg = document.getElementById("cMsg");
+document.getElementById("commentOpen").onclick = () => { commentForm.hidden = false; document.getElementById("cText").focus(); };
+document.getElementById("cCancel").onclick = () => { commentForm.hidden = true; cMsg.textContent=""; cMsg.className="fmsg"; };
+commentForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = document.getElementById("cName").value.trim();
+  const text = document.getElementById("cText").value.trim();
+  const honey = document.getElementById("cHoney").value;
+  if (text.length < 5) { cMsg.className="fmsg is-err"; cMsg.textContent = "اكتب رأيك في سطرين على الأقل."; return; }
+  if (text.length > 500) { cMsg.className="fmsg is-err"; cMsg.textContent = "التعليق طويل — اختصره شوية."; return; }
+  const btn = document.getElementById("cSend"); btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
+  cMsg.className="fmsg"; cMsg.textContent="";
+  try {
+    const r = await apiCall({action:"comment", name, text, vid, website:honey});
+    if (r && r.ok) { cMsg.className="fmsg is-ok"; cMsg.textContent = "وصلنا تعليقك ✓ — هيظهر بعد المراجعة."; commentForm.reset(); }
+    else if (r && r.error === "too_short") { cMsg.className="fmsg is-err"; cMsg.textContent = "التعليق قصير جدًا."; }
+    else if (r && r.error === "spam") { cMsg.className="fmsg is-err"; cMsg.textContent = "مش قادرين نقبل التعليق ده."; }
+    else { cMsg.className="fmsg is-err"; cMsg.textContent = "مش قادر أبعت التعليق دلوقتي — جرّب تاني."; }
+  } catch(err) {
+    cMsg.className="fmsg is-err"; cMsg.textContent = "الشبكة واقعة — جرّب تاني بعد شوية.";
+  }
+  btn.disabled = false; btn.textContent = "أرسل التعليق";
+});
+(async () => {
+  const list = document.getElementById("commentList");
+  try {
+    const r = await apiCall({action:"comments"}, "GET");
+    const items = (r && r.comments) || [];
+    list.innerHTML = items.length
+      ? items.map(c => `<div class="citem-c"><b>${escapeHtml(c.name || "زائر")}</b>${escapeHtml(c.text)}</div>`).join("")
+      : '<p class="clist__empty">لسه مفيش تعليقات منشورة — كن أول واحد يكتب رأيه.</p>';
+  } catch(e) { list.innerHTML = '<p class="clist__empty">التعليقات مش ظاهرة دلوقتي.</p>'; }
+})();
+function escapeHtml(t){ return String(t).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+const shareMenu = document.getElementById("shareMenu");
+const shareUrl = "https://captaintaekwondo.github.io/amwear/";
+const shareText = "ترنج On الرياضي من AM WEAR — تصميم سويسري فاخر";
+document.getElementById("shWa").href = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + shareUrl);
+document.getElementById("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
+document.getElementById("shareBtn").onclick = async () => {
+  if (navigator.share) {
+    try { await navigator.share({title:"AM WEAR", text:shareText, url:shareUrl}); return; } catch(e){ if (e && e.name === "AbortError") return; }
+  }
+  shareMenu.hidden = !shareMenu.hidden;
+};
+document.getElementById("shCopy").onclick = async () => {
+  try { await navigator.clipboard.writeText(shareUrl); document.getElementById("shCopy").textContent = "تم النسخ ✓"; }
+  catch(e) { document.getElementById("shCopy").textContent = "انسخ اللينك من العنوان"; }
+  setTimeout(()=>{ document.getElementById("shCopy").textContent = "نسخ اللينك"; shareMenu.hidden = true; }, 1400);
+};
+document.addEventListener("click", e => { if (!e.target.closest(".soc-share")) shareMenu.hidden = true; });
+
+/* ===== فورم الطلب ===== */
+const orderEl = document.getElementById("order");
+const ORDER_KEY = "amwear.orders";
+let orderToken = newToken();
+function orderSummary(){
+  const t = totals(cartQty());
+  const sizes = cart.map(it => `${it.size} (${AMW.sizeW[it.size] || ""}) ×${it.qty}`).join("، ");
+  return {t, sizes};
+}
+function openOrder(){
+  if (!cart.length) return;
+  const {t, sizes} = orderSummary();
+  document.getElementById("oSum").textContent = `${sizes} · ${t.q} قطعة · الإجمالي ${fmt(t.total)} ج`;
+  document.getElementById("orderForm").hidden = false;
+  document.getElementById("oDone").hidden = true;
+  document.getElementById("oMsg").textContent = "";
+  document.getElementById("oMsg").className = "fmsg";
+  orderEl.hidden = false;
+  document.body.style.overflow = "hidden";
+  const saved = readOrders().slice(-1)[0];
+  if (saved) {
+    document.getElementById("oName").value = saved.name || "";
+    document.getElementById("oPhone").value = saved.phone || "";
+    document.getElementById("oGov").value = saved.gov || "";
+    document.getElementById("oAddr").value = saved.address || "";
+  }
+}
+document.getElementById("cartOrder").onclick = () => { document.getElementById("drawer").hidden = true; openOrder(); };
+document.getElementById("oClose").onclick = closeOrder;
+document.getElementById("oFinish").onclick = closeOrder;
+function closeOrder(){ orderEl.hidden = true; document.body.style.overflow = ""; }
+
+function readOrders(){ try { return JSON.parse(localStorage.getItem(ORDER_KEY) || "[]") || []; } catch(e){ return []; } }
+function pushOrder(o){ const all = readOrders(); all.push(o); try { localStorage.setItem(ORDER_KEY, JSON.stringify(all.slice(-10))); } catch(e){} }
+
+const phoneOk = v => /^01[0125][0-9]{8}$/.test(String(v).replace(/[^0-9]/g,""));
+document.getElementById("orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = { name:document.getElementById("oName"), phone:document.getElementById("oPhone"), gov:document.getElementById("oGov"), addr:document.getElementById("oAddr") };
+  const msg = document.getElementById("oMsg");
+  let bad = null;
+  f.name.parentElement.classList.toggle("is-bad", f.name.value.trim().length < 3);
+  f.phone.parentElement.classList.toggle("is-bad", !phoneOk(f.phone.value));
+  f.gov.parentElement.classList.toggle("is-bad", !f.gov.value);
+  f.addr.parentElement.classList.toggle("is-bad", f.addr.value.trim().length < 10);
+  if (f.name.value.trim().length < 3) bad = f.name;
+  else if (!phoneOk(f.phone.value)) bad = f.phone;
+  else if (!f.gov.value) bad = f.gov;
+  else if (f.addr.value.trim().length < 10) bad = f.addr;
+  if (bad) {
+    msg.className = "fmsg is-err";
+    msg.textContent = bad === f.phone ? "رقم التليفون لازم يكون رقم مصري صحيح (01xxxxxxxxx)." : "كمّل البيانات المطلوبة الأول.";
+    bad.focus();
+    return;
+  }
+  const {t, sizes} = orderSummary();
+  const payload = {
+    action:"order", token:orderToken,
+    name:f.name.value.trim(), phone:f.phone.value.trim(), gov:f.gov.value,
+    address:f.addr.value.trim(), note:document.getElementById("oNote").value.trim(),
+    size:sizes, items:cart.map(it => ({size:it.size, qty:it.qty})), qty:t.q, unit:t.unit, total:t.total
+  };
+  const btn = document.getElementById("oSend");
+  btn.disabled = true; btn.textContent = "جارٍ تسجيل الطلب...";
+  msg.className = "fmsg"; msg.textContent = "";
+  try {
+    const r = await apiCall(payload);
+    if (r && r.ok) {
+      pushOrder(Object.assign({orderNo:r.orderNo, total:r.total, sizes:sizes, qty:t.q, date:new Date().toISOString()}, payload));
+      orderToken = newToken();
+      document.getElementById("orderForm").hidden = true;
+      document.getElementById("oDone").hidden = false;
+      document.getElementById("oNo").textContent = r.orderNo;
+      document.getElementById("oTotal").textContent = fmt(r.total);
+      const wa = `*تأكيد طلب AM WEAR*\n\n*رقم الطلب:* ${r.orderNo}\n*المنتج:* ${AMW.name}\n*المقاس:* ${sizes}\n*عدد القطع:* ${t.q}\n*الإجمالي:* ${fmt(r.total)} ج\n*الدفع:* عند الاستلام\n\nالاسم: ${payload.name}\nالتليفون: ${payload.phone}\nالمحافظة: ${payload.gov}\nالعنوان: ${payload.address}`;
+      document.getElementById("oWa").href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(wa)}`;
+      cart = []; saveCart(); renderCart();
+      const c = document.getElementById("cartCount"); if (c) c.textContent = "0";
+    } else {
+      msg.className = "fmsg is-err";
+      msg.textContent = (r && r.message) ? r.message : "مش قادر أسجل الطلب دلوقتي — جرّب تاني أو اطلب على واتساب.";
+    }
+  } catch(err) {
+    msg.className = "fmsg is-err";
+    msg.textContent = "الشبكة واقفة أو السيرفر مش رد — بياناتك محفوظة، دوس تأكيد تاني.";
+  }
+  btn.disabled = false; btn.textContent = "تأكيد الطلب";
+});
+
+
+/* ===== المخزون ===== */
+let STOCK = null;
+function paintStock(n){
+  STOCK = n;
+  const el = document.getElementById("pStock");
+  const add = document.getElementById("pAdd"), wa = document.getElementById("pWa");
+  if (!el) return;
+  if (n === null || n === undefined) { el.textContent = ""; el.className = "product__stock"; return; }
+  if (n <= 0) {
+    el.textContent = "خلص المخزون — هنرجع قريب";
+    el.className = "product__stock is-out";
+    if (add) { add.disabled = true; add.textContent = "خلص المخزون"; }
+    if (wa) wa.disabled = true;
+  } else if (n <= 12) {
+    el.textContent = "آخر " + fmt(n) + " قطعة";
+    el.className = "product__stock is-low";
+  } else {
+    el.textContent = "فاضل " + fmt(n) + " قطعة";
+    el.className = "product__stock";
+  }
+}
+(async () => {
+  try { const r = await apiCall({action:"stock"}, "GET"); if (r && r.ok) paintStock(r.stock); } catch(e){ paintStock(null); }
+})();
+
 </script>
 </body>
 </html>
