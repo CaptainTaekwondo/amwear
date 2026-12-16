@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem("amwear.theme")==="day")document.documentElement.dataset.theme="day";}catch(e){}</script>
-<script>window.__BUILD="20261216205220";</script>
+<script>window.__BUILD="20261216205702";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){var u=new URL(location.href);if(u.searchParams.get("v")!==d.build){u.searchParams.set("v",d.build);location.replace(u.href);}}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
@@ -97,13 +97,16 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
   gap:clamp(24px,4vw,72px);max-width:var(--maxw);margin:0 auto;padding:clamp(48px,7vw,110px) var(--pad);background:var(--paper);align-items:start}
 .product.is-on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr)}
 .product__stage{position:relative;aspect-ratio:4/5;background:#000;border:1px solid var(--rule);overflow:hidden;
-  touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .product__stage img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:bottom center;
   opacity:0;transition:opacity .08s linear;pointer-events:none;-webkit-user-drag:none;animation:none!important}
 #pImg{opacity:1}
 .product__stage.show-back #pImg{opacity:0}
 .product__stage.show-back #pImgB{opacity:1}
 .product__stage.is-single #pImgB{opacity:0!important}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:42px;border:1px solid #777;border-radius:4px;background:rgba(11,11,11,.88);color:#fff;display:grid;place-items:center;font:26px/1 system-ui;direction:ltr;cursor:pointer;touch-action:manipulation}
+.gallery-nav:hover,.gallery-nav:focus-visible{border-color:#FCC400;color:#FCC400}
+.gallery-nav--next{left:8px}.gallery-nav--prev{right:8px}
 .product__media{display:block}
 .rail{display:flex;gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap}
 .rail button{width:56px;height:70px;padding:0;border:1px solid var(--rule);background:var(--card);overflow:hidden;cursor:pointer;opacity:.72;transition:opacity .15s,border-color .15s}
@@ -488,6 +491,8 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
   <div class="product__stage" id="pStage">
     <img id="pImg" src="assets/img/model/boy-white-front.jpg" alt="الترنج السويسري — ولد، أبيض" draggable="false" fetchpriority="high">
     <img id="pImgB" src="assets/img/model/boy-white-back.jpg" alt="الترنج السويسري — ظهر الموديل" draggable="false">
+    <button class="gallery-nav gallery-nav--next" id="galleryNext" type="button" aria-label="الموديل التالي">‹</button>
+    <button class="gallery-nav gallery-nav--prev" id="galleryPrev" type="button" aria-label="الموديل السابق">›</button>
   </div>
   <div class="rail" id="pRail" role="group" aria-label="صور المنتج"></div>
   <div class="product__colors product__colors--tight" id="pColors" role="radiogroup" aria-label="اللون"></div>
@@ -923,31 +928,36 @@ document.getElementById("pRail").addEventListener("click", e => { const b = e.ta
 (function(){
   const st = document.getElementById("pStage");
   if (!st) return;
+  const stepModel = direction => {
+    const i = AMW.models.findIndex(m => m.id === state.model);
+    const n = (i + direction + AMW.models.length) % AMW.models.length;
+    state.model = AMW.models[n].id;
+    state.face = "front";
+    renderProduct();
+  };
+  document.getElementById("galleryNext").onclick = () => stepModel(1);
+  document.getElementById("galleryPrev").onclick = () => stepModel(-1);
   const back = () => st.classList.add("show-back");
   const front = () => st.classList.toggle("show-back", state.face === "back");
   let timer = null, sx = 0, sy = 0, mode = "idle";
   const reset = () => { if (timer) { clearTimeout(timer); timer = null; } mode = "idle"; front(); };
   st.addEventListener("pointerdown", e => {
-    if (e.button !== undefined && e.button > 0) return;
+    if (!e.isPrimary || e.target.closest("button") || (e.button !== undefined && e.button > 0)) return;
     sx = e.clientX; sy = e.clientY; mode = "pending";
     if (document.getElementById("pStage").classList.contains("is-single")) return;
     timer = setTimeout(() => { if (mode === "pending") { mode = "hold"; back(); } }, 120);
   });
   st.addEventListener("pointermove", e => {
-    if (mode !== "pending") return;
+    if (!e.isPrimary || mode !== "pending") return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     const ax = Math.abs(dx), ay = Math.abs(dy);
     if (ax > 10 && ax > ay * 1.5) { mode = "swipe"; if (timer) { clearTimeout(timer); timer = null; } front(); }
     else if (ay > 10) { mode = "scroll"; if (timer) { clearTimeout(timer); timer = null; } front(); }
   });
   st.addEventListener("pointerup", e => {
+    if (!e.isPrimary) return;
     const dx = e.clientX - sx;
-    if (mode === "swipe" && Math.abs(dx) > 40) {
-      const i = AMW.models.findIndex(m => m.id === state.model);
-      const n = (i + (dx < 0 ? 1 : -1) + AMW.models.length) % AMW.models.length;
-      state.model = AMW.models[n].id;
-      renderProduct();
-    }
+    if (mode === "swipe" && Math.abs(dx) > 40) stepModel(dx < 0 ? 1 : -1);
     reset();
   });
   ["pointercancel","pointerleave"].forEach(ev => st.addEventListener(ev, reset));
