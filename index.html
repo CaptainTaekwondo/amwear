@@ -440,13 +440,14 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
         <span class="tier__label">قطعة واحدة</span>
         <span class="tier__price">999 <i>ج</i></span>
         <s class="tier__was">1,200 ج</s>
-        <span class="tier__save">توفير 201 ج</span>
+        <span class="tier__save">توفير 201 ج للقطعة</span>
+        <span class="tier__unit">سعر القطعة</span>
       </button>
       <button class="tier" type="button" data-qty="2" aria-pressed="false">
         <span class="tier__label">قطعتين</span>
         <span class="tier__price">899 <i>ج</i></span>
         <s class="tier__was">1,200 ج</s>
-        <span class="tier__save">توفير 200 ج</span>
+        <span class="tier__save">توفير 301 ج للقطعة</span>
         <span class="tier__unit">سعر القطعة</span>
       </button>
       <button class="tier tier--best" type="button" data-qty="3" aria-pressed="false">
@@ -454,7 +455,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
         <span class="tier__label">3 قطع</span>
         <span class="tier__price">799 <i>ج</i></span>
         <s class="tier__was">1,200 ج</s>
-        <span class="tier__save">توفير 600 ج</span>
+        <span class="tier__save">توفير 401 ج للقطعة</span>
         <span class="tier__unit">سعر القطعة</span>
       </button>
     </div>
@@ -657,7 +658,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 
 
 <div class="buybar" id="buybar" aria-hidden="true">
-  <div class="buybar__info"><span class="buybar__price">٩٩٩ ج</span><span class="buybar__note" id="bbStock">فاضل ٢٤ قطعة</span></div>
+  <div class="buybar__info"><span class="buybar__price" id="bbPrice">—</span><span class="buybar__note" id="bbStock"></span></div>
   <a class="btn" href="#order">اطلب الآن</a>
 </div>
 
@@ -744,7 +745,7 @@ const totals = q => { const unit = unitPrice(q), total = unit*q, basis = q===1?A
 const t1 = totals(1);
 document.getElementById("pNow").textContent = fmt(t1.unit);
 document.getElementById("pWas").textContent = fmt(AMW.compareAt) + " ج";
-document.getElementById("pSave").textContent = t1.label;
+document.getElementById("pSave").textContent = `توفر ${fmt(AMW.compareAt - t1.unit)} ج للقطعة`;
 
 /* ===== الهيرو ===== */
 const film = document.getElementById("film");
@@ -798,7 +799,9 @@ function renderProduct(){
   const col = AMW.colors.find(c => c.id === state.color) || AMW.colors[0];
   const mod = AMW.models.find(m => m.id === state.model) || AMW.models[0];
   document.getElementById("pNow").textContent = fmt(t.unit);
-  document.getElementById("pSave").textContent = t.label;
+  document.getElementById("pSave").textContent = `توفر ${fmt(AMW.compareAt - t.unit)} ج للقطعة`;
+  const bbP = document.getElementById("bbPrice");
+  if (bbP) bbP.textContent = fmt(t.unit) + " ج";
   document.getElementById("qVal").textContent = state.qty;
   const A = document.getElementById("pImg"), B = document.getElementById("pImgB"), st = document.getElementById("pStage");
   const single = !!mod.single;
@@ -1207,7 +1210,7 @@ function paintStock(n){
   const el = document.getElementById("pStock");
   const add = document.getElementById("pAdd"), wa = document.getElementById("pWa");
   const el2 = document.getElementById("pStock2");
-  if (n === null || n === undefined) { if (el2) { el2.textContent = ""; el2.className = "product__stockline"; } if (el) { el.textContent = ""; el.className = "product__stock"; } renderOrderSummary(); return; }
+  if (n === null || n === undefined) { const bb0 = document.getElementById("bbStock"); if (bb0) bb0.textContent = ""; if (el2) { el2.textContent = ""; el2.className = "product__stockline"; } if (el) { el.textContent = ""; el.className = "product__stock"; } renderOrderSummary(); return; }
   const bb = document.getElementById("bbStock");
   if (bb) bb.textContent = n <= 0 ? "خلص المخزون" : (n <= 12 ? "آخر " + fmt(n) + " قطعة" : "فاضل " + fmt(n) + " قطعة");
   if (el2) {
