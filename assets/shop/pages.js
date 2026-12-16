@@ -20,7 +20,7 @@ async function paintCounters(){
  const mark=v=>{try{if(v)localStorage.setItem('amwear.liked','1');else localStorage.removeItem('amwear.liked');}catch(e){}};
  const like=box.querySelector('#likeBtn'),shareBtn=box.querySelector('#shareSite'),note=box.querySelector('#countersMsg');
  const paintLike=()=>{if(!like)return;like.textContent=liked()?'معجب ✓':'أعجبني';like.disabled=liked();};
- try{const r=await S.counters();if(r&&r.ok)set(r.counters);}catch(e){}
+ for(let attempt=0;attempt<3;attempt++){try{const r=await S.counters();if(r&&r.ok){set(r.counters);break;}}catch(e){}await new Promise(res=>setTimeout(res,2500));}
  paintLike();
  if(like)like.onclick=async()=>{like.disabled=true;try{const r=await S.count('like');if(r&&r.counters)set(r.counters);if(r&&r.ok)mark(true);}catch(e){}paintLike();};
  if(shareBtn)shareBtn.onclick=async()=>{

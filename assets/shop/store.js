@@ -70,6 +70,6 @@ function paintPromoClock(){const el=document.querySelector('[data-promo-clock]')
  el.hidden=false;
 }
 function showClock(){paintPromoClock();if(!document.querySelector('[data-promo-clock]'))return;setInterval(paintPromoClock,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){paintPromoClock();request('promoClock').then(r=>{if(r.ok)applyPromoClock(r.end);}).catch(()=>{});}});}
-function launch(){visitOnce();showClock();const count=document.querySelector('[data-cart-count]');if(count){const paint=()=>count.textContent=qty(readCart());paint();window.addEventListener('shopcart',paint);window.addEventListener('storage',paint);}toggleTheme(document.querySelector('[data-theme-toggle]'));}
+function launch(){setTimeout(visitOnce,1200);showClock();const count=document.querySelector('[data-cart-count]');if(count){const paint=()=>count.textContent=qty(readCart());paint();window.addEventListener('shopcart',paint);window.addEventListener('storage',paint);}toggleTheme(document.querySelector('[data-theme-toggle]'));}
 window.SHOP={SWISS,esc,safeImg,fmt,money,readCart,writeCart,qty,add,request,catalog,fee,url,group,ref,token,device,count,counters,visitOnce,storeReceipt,receipt,receiptLink,reviews,launch};
 })();
