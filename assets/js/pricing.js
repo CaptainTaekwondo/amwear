@@ -121,6 +121,7 @@
     out.push("✅ *الإجمالي النهائي:* " + formatNum(t.total) + " " + (c.currency || "ج"));
     out.push("");
     out.push("🚚 *التوصيل:* " + deliveryNote(order.customer.gov, order.customer.city));
+    out.push("💵 *الدفع:* عند الاستلام");
     return out.join("\n");
   }
 
