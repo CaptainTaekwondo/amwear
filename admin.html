@@ -144,6 +144,7 @@ const fmtDate = v => { const d = new Date(v); return isNaN(d) ? String(v||"").sl
 const fmtTime = v => { const t = String(v||""); const m = t.match(/(\d{1,2}:\d{2})/); if(m) return m[1]; const d = new Date(v); return isNaN(d) ? "" : d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}); };
 
 let DATA = null;
+let CNT_INIT = {};
 
 async function api(payload){
   const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload), cache:"no-store"});
@@ -196,6 +197,7 @@ function render(){
   $("stockNow").textContent = fmt(DATA.stock);
   const ct = DATA.counters || {visits:0,likes:0,shares:0};
   $("cntVisits").value = ct.visits; $("cntLikes").value = ct.likes; $("cntShares").value = ct.shares; $("cntPurchases").value = ct.purchases;
+  CNT_INIT = { visits: String(ct.visits), likes: String(ct.likes), shares: String(ct.shares), purchases: String(ct.purchases) };
   const form=$("newReview"), prior=form.elements.code.value, products=DATA.catalogProducts||[];
   form.elements.code.replaceChildren(...products.map(p=>new Option(p.name,p.code)));
   if(products.some(p=>p.code===prior))form.elements.code.value=prior;
@@ -340,9 +342,17 @@ async function loadAff(which){
 }
 
 $("cntSave").onclick = async e => {
-  const b = e.currentTarget; b.disabled = true; setMsg("cntMsg","جارٍ الحفظ...","");
-  try{ const r = await api({action:"setCounters", pass, visits:$("cntVisits").value, likes:$("cntLikes").value, shares:$("cntShares").value, purchases:$("cntPurchases").value});
-    if(r&&r.ok){ setMsg("cntMsg","اتحفظ ✓","ok"); await load(); } else setMsg("cntMsg", r&&r.error==="bad_value" ? "اكتب رقم صحيح من صفر وطالع" : "متحفظش","err"); }
+  const b = e.currentTarget;
+  const payload = {action:"setCounters", pass};
+  let changed = 0;
+  for(const [key, id] of [["visits","cntVisits"],["likes","cntLikes"],["shares","cntShares"],["purchases","cntPurchases"]]){
+    const v = $(id).value.trim();
+    if(v !== "" && v !== (CNT_INIT[key] || "")){ payload[key] = v; changed++; }
+  }
+  if(!changed){ setMsg("cntMsg","مفيش رقم اتغير — الأرقام زي ما هي",""); return; }
+  b.disabled = true; setMsg("cntMsg","جارٍ الحفظ...","");
+  try{ const r = await api(payload);
+    if(r&&r.ok){ setMsg("cntMsg","اتحفظ ✓ (غيّرت "+changed+" رقم)","ok"); await load(); } else setMsg("cntMsg", r&&r.error==="bad_value" ? "اكتب رقم صحيح من صفر وطالع" : "متحفظش","err"); }
   catch(err){ setMsg("cntMsg","مش قادر أوصل للسيرفر","err"); }
   finally{ b.disabled = false; }
 };
