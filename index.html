@@ -303,6 +303,13 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .lsum .row.grand b{font-family:var(--disp);font-size:20px;font-weight:800}
 .lsum .row.save b{color:var(--gold);font-weight:700}
 .lsum .row.wait b{color:var(--muted);font-weight:400}
+.oline{border:1px solid var(--rule);padding:14px;margin:0 0 10px;display:grid;gap:10px;background:#0d0d0d}
+.oline__n{margin:0;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:600}
+.oline__f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.oline__f label{display:grid;gap:5px;min-width:0}
+.oline__f span{font-size:10.5px;color:var(--muted)}
+.oline__f select{width:100%;height:42px;background:#111;color:var(--ink);border:1px solid var(--rule-strong);border-radius:var(--r);padding:0 8px;font-family:var(--body);font-size:12.5px}
+@media(max-width:420px){ .oline__f{grid-template-columns:1fr 1fr} .oline__f label:last-child{grid-column:1/-1} }
 .hero__price small.hero__stock{color:var(--gold);font-weight:700;margin-top:4px}
 .hero__stock[hidden],.offers__stock[hidden]{display:none}
 .offers__stock{font-size:12.5px;color:var(--gold);font-weight:600;margin:14px 0 0}
@@ -637,7 +644,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <div class="orderSec__card">
 
     <h2 class="order__title" id="oTitle">بيانات الطلب</h2>
-    <div class="product__sizes orderSec__sizes" id="oSizes" role="radiogroup" aria-label="المقاس"></div>
+    <div id="oLines"></div>
     <form id="orderForm" novalidate>
       <label class="fld"><span>الاسم بالكامل *</span><input id="oName" type="text" autocomplete="name" required minlength="3" maxlength="60" placeholder="مثال: محمد أحمد"></label>
       <label class="fld"><span>رقم التليفون *</span><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx" dir="ltr"></label>
@@ -809,7 +816,28 @@ for (let r=0; r<3; r++){
 
 /* ===== صفحة المنتج ===== */
 const prod = document.getElementById("product");
-let state = {size:null, qty:1, look:0, color:"white", model:"boy", face:"front"};
+let state = {size:null, qty:1, look:0, color:"white", model:"boy", face:"front", lines:[{m:"boy",c:"white",s:null}]};
+const modelName = id => (AMW.models.find(m => m.id === id) || AMW.models[0]).name;
+const colorName = id => (AMW.colors.find(c => c.id === id) || AMW.colors[0]).name;
+function syncLines(n){
+  n = Math.max(1, Math.min(20, n));
+  while (state.lines.length < n) { const last = state.lines[state.lines.length-1] || {m:state.model,c:state.color,s:state.size}; state.lines.push({m:last.m, c:last.c, s:last.s}); }
+  if (state.lines.length > n) state.lines.length = n;
+  state.qty = n;
+  state.model = state.lines[0].m; state.color = state.lines[0].c; state.size = state.lines[0].s;
+}
+function renderLines(){
+  const box = document.getElementById("oLines"); if (!box) return;
+  box.innerHTML = state.lines.map((l,i) => `
+    <div class="oline">
+      <p class="oline__n">القطعة ${i+1}</p>
+      <div class="oline__f">
+        <label><span>الموديل</span><select data-i="${i}" data-k="m">${AMW.models.map(m=>`<option value="${m.id}"${l.m===m.id?" selected":""}>${m.name}</option>`).join("")}</select></label>
+        <label><span>اللون</span><select data-i="${i}" data-k="c">${AMW.colors.map(c=>`<option value="${c.id}"${l.c===c.id?" selected":""}>${c.name}</option>`).join("")}</select></label>
+        <label><span>المقاس</span><select data-i="${i}" data-k="s"><option value="">اختار المقاس</option>${AMW.sizes.map(x=>`<option value="${x}"${l.s===x?" selected":""}>${x} — ${AMW.sizeW[x]}</option>`).join("")}</select></label>
+      </div>
+    </div>`).join("");
+}
 var STOCK = null;
 function renderProduct(){
   const t = totals(state.qty);
@@ -860,6 +888,7 @@ function renderProduct(){
   ["pSizes","oSizes"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = sizesHtml; });
   const pick = document.getElementById("pPick");
   if (pick) pick.textContent = state.size ? `اخترت ${state.size} — ${AMW.sizeW[state.size].replace(" كجم","").replace("–"," إلى ")} كجم` : "اختار مقاسك الأول.";
+  renderLines();
   renderOrderSummary();
 }
 function renderOrderSummary(){
@@ -872,10 +901,9 @@ function renderOrderSummary(){
   const t = totals(qty);
   const sizeTxt = cart.length ? cart.map(it => `${it.size} ×${it.qty}`).join("، ") : (state.size || "لسه ما اختارتش");
   const stockTxt = STOCK === null ? "" : (STOCK <= 0 ? "خلص المخزون" : (STOCK <= 12 ? `آخر ${fmt(STOCK)} قطعة` : `فاضل ${fmt(STOCK)} قطعة`));
+  const pieces = state.lines.map((l,i) => `<div class="row ${l.s ? "" : "wait"}"><span>القطعة ${i+1}</span><b>${modelName(l.m)} · ${colorName(l.c)} · ${l.s || "اختار المقاس"}</b></div>`).join("");
   const base = `
-    <div class="row"><span>الموديل</span><b>${mod.name}</b></div>
-    <div class="row"><span>اللون</span><b>${col.name}</b></div>
-    <div class="row ${state.size || cart.length ? "" : "wait"}"><span>المقاس</span><b>${sizeTxt}</b></div>
+    ${cart.length ? `<div class="row"><span>المقاس</span><b>${sizeTxt}</b></div>` : pieces}
     <div class="row"><span>عدد القطع</span><b>${fmt(qty)}</b></div>
     <div class="row"><span>سعر القطعة</span><b>${fmt(t.unit)} ج</b></div>
     <div class="row grand"><span>الإجمالي</span><b>${fmt(t.total)} ج</b></div>
@@ -886,11 +914,18 @@ function renderOrderSummary(){
 function openProduct(idx){ state.look = idx; renderProduct(); document.getElementById("product").scrollIntoView({behavior:"smooth", block:"start"}); }
 const pCloseEl = document.getElementById("pClose"); if (pCloseEl) pCloseEl.onclick = () => { const p=document.getElementById("product"); if(p) p.scrollIntoView({behavior:"smooth"}); };
 document.getElementById("pNext").onclick = () => { state.look = (state.look+1) % AMW.looks.length; renderProduct(); };
-document.getElementById("pSizes").addEventListener("click", e => { const b = e.target.closest(".size"); if (!b) return; state.size = b.dataset.size; renderProduct(); });
-document.addEventListener("click", e => { const b = e.target.closest("#oSizes .size"); if (!b) return; state.size = b.dataset.size; renderProduct(); });
-document.getElementById("pColors").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.color = b.dataset.color; renderProduct(); });
-document.getElementById("pModels").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.model = b.dataset.model; state.face = "front"; renderProduct(); });
-document.getElementById("pRail").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.model = b.dataset.m; state.face = b.dataset.f; renderProduct(); });
+document.getElementById("pSizes").addEventListener("click", e => { const b = e.target.closest(".size"); if (!b) return; state.size = b.dataset.size; state.lines[0].s = b.dataset.size; renderProduct(); });
+document.addEventListener("change", e => {
+  const sel = e.target.closest("#oLines select"); if (!sel) return;
+  const i = +sel.dataset.i, k = sel.dataset.k, line = state.lines[i];
+  if (!line) return;
+  line[k] = sel.value || (k === "s" ? null : line[k]);
+  if (i === 0) { state.model = line.m; state.color = line.c; state.size = line.s; renderProduct(); }
+  else renderOrderSummary();
+});
+document.getElementById("pColors").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.color = b.dataset.color; state.lines[0].c = b.dataset.color; renderProduct(); });
+document.getElementById("pModels").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.model = b.dataset.model; state.lines[0].m = b.dataset.model; state.face = "front"; renderProduct(); });
+document.getElementById("pRail").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.model = b.dataset.m; state.lines[0].m = b.dataset.m; state.face = b.dataset.f; renderProduct(); });
 (function(){
   const st = document.getElementById("pStage");
   if (!st) return;
@@ -930,11 +965,12 @@ document.getElementById("pRail").addEventListener("click", e => { const b = e.ta
   if ("requestIdleCallback" in window) requestIdleCallback(preload, {timeout: 4000}); else setTimeout(preload, 2500);
 })();
 
-document.getElementById("qMinus").onclick = () => { state.qty = Math.max(1, state.qty-1); renderProduct(); };
-document.getElementById("qPlus").onclick = () => { state.qty = Math.min(20, state.qty+1); renderProduct(); };
+document.getElementById("qMinus").onclick = () => { syncLines(state.qty-1); renderProduct(); };
+document.getElementById("qPlus").onclick = () => { syncLines(state.qty+1); renderProduct(); };
 document.getElementById("pAdd").onclick = () => {
-  if (!state.size) { document.getElementById("pSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:320}); return; }
-  if (addToCart(state.size, state.qty)) {
+  if (state.lines.some(l => !l.s)) { document.getElementById("pSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:320}); return; }
+  const ok = state.lines.map(l => addToCart(l.s, 1)).some(Boolean);   // كل قطعة بسطرها في السلة
+  if (ok) {
     const c = document.getElementById("cartCount");
     c.animate([{transform:"scale(1)"},{transform:"scale(1.4)"},{transform:"scale(1)"}],{duration:420});
     document.getElementById("drawer").hidden = false; renderCart();
@@ -1030,7 +1066,7 @@ renderProduct();
   };
   box.addEventListener("click", e => {
     const b = e.target.closest(".tier"); if (!b) return;
-    state.qty = Math.max(1, Math.min(3, +b.dataset.qty));
+    syncLines(Math.max(1, Math.min(3, +b.dataset.qty)));
     paint(); renderProduct();
     const order = document.getElementById("order");
     if (order) order.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
@@ -1155,7 +1191,9 @@ const ORDER_KEY = "amwear.orders";
 let orderToken = newToken();
 function orderSummary(){
   const t = totals(cart.length ? cartQty() : state.qty);
-  const sizes = cart.length ? cart.map(it => `${it.size} (${AMW.sizeW[it.size] || ""}) ×${it.qty}`).join("، ") : (state.size ? `${state.size} (${AMW.sizeW[state.size] || ""}) ×${state.qty}` : "");
+  const sizes = cart.length
+    ? cart.map(it => `${it.size} (${AMW.sizeW[it.size] || ""}) ×${it.qty}`).join("، ")
+    : state.lines.map((l,i) => `${i+1}) ${modelName(l.m)} ${colorName(l.c)} ${l.s || "—"} (${AMW.sizeW[l.s] || ""})`).join(" · ");
   return {t, sizes};
 }
 function openOrder(){
@@ -1187,13 +1225,22 @@ document.getElementById("orderForm").addEventListener("submit", async e => {
     bad.focus();
     return;
   }
+  if (!cart.length && state.lines.some(l => !l.s)) {
+    msg.className = "fmsg is-err";
+    msg.textContent = "اختار المقاس لكل قطعة الأول.";
+    const firstEmpty = document.querySelector('#oLines select[data-k="s"][value=""]') || document.querySelector('#oLines select[data-k="s"]');
+    if (firstEmpty) firstEmpty.focus();
+    return;
+  }
   const {t, sizes} = orderSummary();
   const payload = {
     action:"order", token:orderToken,
     name:f.name.value.trim(), phone:f.phone.value.trim(), gov:f.gov.value,
     address:f.addr.value.trim(), note:document.getElementById("oNote").value.trim(),
-    size:sizes, color:(AMW.colors.find(c=>c.id===state.color)||AMW.colors[0]).name + " · موديل " + (AMW.models.find(m=>m.id===state.model)||AMW.models[0]).name,
-    items:(cart.length ? cart.map(it => ({size:it.size, qty:it.qty})) : (state.size ? [{size:state.size, qty:state.qty}] : [])), qty:t.q, unit:t.unit, total:t.total
+    size:sizes,
+    color:(cart.length ? (AMW.colors.find(c=>c.id===state.color)||AMW.colors[0]).name : (new Set(state.lines.map(l=>colorName(l.c))).size > 1 ? "مختلط" : colorName(state.lines[0].c))),
+    items:(cart.length ? cart.map(it => ({size:it.size, qty:it.qty})) : state.lines.filter(l=>l.s).map(l => ({size:l.s, qty:1, model:modelName(l.m), color:colorName(l.c)}))),
+    qty:t.q, unit:t.unit, total:t.total
   };
   const btn = document.getElementById("oSend");
   btn.disabled = true; btn.textContent = "جارٍ تسجيل الطلب...";
