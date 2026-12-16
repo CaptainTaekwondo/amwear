@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>window.__BUILD="202612161816";</script>
+<script>window.__BUILD="202612161817";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
@@ -444,7 +444,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
     <div class="product__price">
       <span class="product__now" id="pNow">999</span><span>ج</span>
       <s class="product__was" id="pWas">1,200 ج</s>
-      <span class="product__save" id="pSave">توفر 201 ج</span>
+      <span class="product__save" id="pSave">توفير 201 ج</span>
     </div>
     <p class="product__tiers" id="pTiers">قطعة واحدة 999 ج · قطعتين 899 ج للقطعة · 3 قطع أو أكثر 799 ج للقطعة</p>
     <div class="product__colors" id="pColors" role="radiogroup" aria-label="اللون"></div>
@@ -779,7 +779,7 @@ const totals = q => { const unit = unitPrice(q), total = unit*q, basis = q*AMW.c
 const t1 = totals(1);
 document.getElementById("pNow").textContent = fmt(t1.unit);
 document.getElementById("pWas").textContent = fmt(AMW.compareAt) + " ج";
-document.getElementById("pSave").textContent = `توفر ${fmt(AMW.compareAt - t1.unit)} ج للقطعة`;
+document.getElementById("pSave").textContent = `توفير ${fmt(AMW.compareAt - t1.unit)} ج للقطعة`;
 
 /* ===== الهيرو ===== */
 const film = document.getElementById("film");
@@ -860,7 +860,7 @@ function renderProduct(){
   const col = AMW.colors.find(c => c.id === state.color) || AMW.colors[0];
   const mod = AMW.models.find(m => m.id === state.model) || AMW.models[0];
   document.getElementById("pNow").textContent = fmt(t.unit);
-  document.getElementById("pSave").textContent = `توفر ${fmt(AMW.compareAt - t.unit)} ج للقطعة`;
+  document.getElementById("pSave").textContent = `توفير ${fmt(AMW.compareAt - t.unit)} ج للقطعة`;
   const bbP = document.getElementById("bbPrice");
   if (bbP) bbP.textContent = fmt(t.unit) + " ج";
   document.getElementById("qVal").textContent = state.qty;
@@ -921,7 +921,7 @@ function renderOrderSummary(){
     <div class="row"><span>عدد القطع</span><b>${fmt(qty)}</b></div>
     <div class="row"><span>سعر القطعة</span><b>${fmt(t.unit)} ج</b></div>
     <div class="row grand"><span>الإجمالي</span><b>${fmt(t.total)} ج</b></div>
-    <div class="row save"><span>الوفر</span><b>${fmt(t.save)} ج</b></div>`;
+    <div class="row save"><span>التوفير</span><b>${fmt(t.save)} ج</b></div>`;
   if (box) box.innerHTML = base + (stockTxt ? `<div class="row ${STOCK<=12?"low":""}"><span>المخزون</span><b>${stockTxt}</b></div>` : "") + `<div class="row"><span>الدفع</span><b>عند الاستلام</b></div>`;
   if (live) live.innerHTML = `<div class="lsum__head"><span>ملخص طلبك</span><span>${AMW.name}</span></div>` + base;
 }
