@@ -72,6 +72,7 @@
       <div class="hero__copy">
         <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> رياضي · تصميم سويسري · FASHION FOR ALL</p>
         <h1 class="hero__title">ترنج On الرياضي<br><span class="hl">تصميم سويسري فاخر</span></h1>
+        <p class="hero__badges"><span class="badge-stock" id="stockBadgeHero">الكمية محدودة</span></p>
         <p class="hero__lede">إطلالة رياضية تجمع بين الأناقة العصرية والستايل الشبابي المميز. تصميم مستوحى من الطابع الرياضي السويسري، بتفاصيل انسيابية وخطوط جانبية أنيقة، مع جاكيت بسوستة كاملة وكابيشو، وبنطلون رياضي متناسق يكمل الإطلالة.</p>
 
         <div class="price-hero">
@@ -86,6 +87,11 @@
             <span>3 قطع أو أكثر <b id="tier3">699ج</b> للقطعة</span>
           </div>
         </div>
+
+        <p class="deal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          العرض ساري لمدة ٢٤ ساعة · <b class="deal__time" id="dealTimerHero">24:00:00</b>
+        </p>
 
         <div class="hero__cta">
           <a class="btn btn--primary" href="#product">اطلب الآن
@@ -159,6 +165,7 @@
 
           <div class="field">
             <span class="field__label">اللون</span>
+            <p class="buybox__stock"><span class="badge-stock" id="stockBadge">الكمية محدودة</span></p>
             <div class="swatches" id="colorPicker" role="radiogroup" aria-label="اللون"></div>
           </div>
 
@@ -207,6 +214,28 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title">منتجاتنا</h2>
+        <p class="section__sub">بنكبر بالراحة — كل منتج جديد بيظهر هنا لوحده.</p>
+      </div>
+      <div class="products" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="section section--alt" id="reviews" hidden>
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title">آراء العملاء</h2>
+        <p class="section__sub">كلام حقيقي من ناس اشتروا فعلًا.</p>
+      </div>
+      <div class="reviews" id="reviewsGrid"></div>
     </div>
   </section>
 
@@ -334,6 +363,11 @@
   </section>
 
 </main>
+
+<div class="dealbar" id="dealBar" role="status">
+  <span class="dealbar__txt">العرض ساري لمدة ٢٤ ساعة · <b class="deal__time" id="dealTimerBar">24:00:00</b></span>
+  <a class="dealbar__btn" href="#product">اطلب دلوقتي</a>
+</div>
 
 <footer class="footer">
   <div class="wrap footer__grid">
