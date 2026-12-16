@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>window.__BUILD="202612161817";</script>
+<script>window.__BUILD="202612161819";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
@@ -395,7 +395,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
         <div><dt>عدد القطع</dt><dd id="sumCount">0</dd></div>
         <div><dt>سعر القطعة</dt><dd id="sumUnit">—</dd></div>
         <div><dt>الإجمالي قبل الخصم</dt><dd id="sumBase">—</dd></div>
-        <div class="totals__save"><dt>الخصم</dt><dd id="sumSave">—</dd></div>
+        <div class="totals__save"><dt>وفّر</dt><dd id="sumSave">—</dd></div>
         <div class="totals__grand"><dt>الإجمالي</dt><dd id="sumTotal">—</dd></div>
       </dl>
       <button class="btn" type="button" id="cartOrder">أكمل الطلب</button>
@@ -444,7 +444,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
     <div class="product__price">
       <span class="product__now" id="pNow">999</span><span>ج</span>
       <s class="product__was" id="pWas">1,200 ج</s>
-      <span class="product__save" id="pSave">توفير 201 ج</span>
+      <span class="product__save" id="pSave">وفّر 201 ج</span>
     </div>
     <p class="product__tiers" id="pTiers">قطعة واحدة 999 ج · قطعتين 899 ج للقطعة · 3 قطع أو أكثر 799 ج للقطعة</p>
     <div class="product__colors" id="pColors" role="radiogroup" aria-label="اللون"></div>
@@ -472,14 +472,14 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
         <span class="tier__label">قطعة واحدة</span>
         <span class="tier__price">999 <i>ج</i></span>
         <s class="tier__was">1,200 ج</s>
-        <span class="tier__save">توفير 201 ج للقطعة</span>
+        <span class="tier__save">وفّر 201 ج للقطعة</span>
         <span class="tier__unit">سعر القطعة</span>
       </button>
       <button class="tier" type="button" data-qty="2" aria-pressed="false">
         <span class="tier__label">قطعتين</span>
         <span class="tier__price">899 <i>ج</i></span>
         <s class="tier__was">1,200 ج</s>
-        <span class="tier__save">توفير 301 ج للقطعة</span>
+        <span class="tier__save">وفّر 301 ج للقطعة</span>
         <span class="tier__unit">سعر القطعة</span>
       </button>
       <button class="tier tier--best" type="button" data-qty="3" aria-pressed="false">
@@ -487,7 +487,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
         <span class="tier__label">3 قطع</span>
         <span class="tier__price">799 <i>ج</i></span>
         <s class="tier__was">1,200 ج</s>
-        <span class="tier__save">توفير 401 ج للقطعة</span>
+        <span class="tier__save">وفّر 401 ج للقطعة</span>
         <span class="tier__unit">سعر القطعة</span>
       </button>
     </div>
@@ -555,7 +555,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 <section class="wall" id="wall">
   <div class="wall__head">
     <h2 class="wall__title">حيطة<br>اللوكس</h2>
-    <p class="wall__note">اسحب كل صف — كل لوك بيفتح على صفحته: الصور، المقاسات، السعر، والتوفير.</p>
+    <p class="wall__note">اسحب كل صف — كل لوك بيفتح على صفحته: الصور، المقاسات، والسعر، وقد إيه بتوفّر.</p>
   </div>
   <div class="rows" id="rows"></div>
 </section>
@@ -779,7 +779,7 @@ const totals = q => { const unit = unitPrice(q), total = unit*q, basis = q*AMW.c
 const t1 = totals(1);
 document.getElementById("pNow").textContent = fmt(t1.unit);
 document.getElementById("pWas").textContent = fmt(AMW.compareAt) + " ج";
-document.getElementById("pSave").textContent = `توفير ${fmt(AMW.compareAt - t1.unit)} ج للقطعة`;
+document.getElementById("pSave").textContent = `وفّر ${fmt(AMW.compareAt - t1.unit)} ج للقطعة`;
 
 /* ===== الهيرو ===== */
 const film = document.getElementById("film");
@@ -860,7 +860,7 @@ function renderProduct(){
   const col = AMW.colors.find(c => c.id === state.color) || AMW.colors[0];
   const mod = AMW.models.find(m => m.id === state.model) || AMW.models[0];
   document.getElementById("pNow").textContent = fmt(t.unit);
-  document.getElementById("pSave").textContent = `توفير ${fmt(AMW.compareAt - t.unit)} ج للقطعة`;
+  document.getElementById("pSave").textContent = `وفّر ${fmt(AMW.compareAt - t.unit)} ج للقطعة`;
   const bbP = document.getElementById("bbPrice");
   if (bbP) bbP.textContent = fmt(t.unit) + " ج";
   document.getElementById("qVal").textContent = state.qty;
@@ -921,7 +921,7 @@ function renderOrderSummary(){
     <div class="row"><span>عدد القطع</span><b>${fmt(qty)}</b></div>
     <div class="row"><span>سعر القطعة</span><b>${fmt(t.unit)} ج</b></div>
     <div class="row grand"><span>الإجمالي</span><b>${fmt(t.total)} ج</b></div>
-    <div class="row save"><span>التوفير</span><b>${fmt(t.save)} ج</b></div>`;
+    <div class="row save"><span>وفّر</span><b>${fmt(t.save)} ج</b></div>`;
   if (box) box.innerHTML = base + (stockTxt ? `<div class="row ${STOCK<=12?"low":""}"><span>المخزون</span><b>${stockTxt}</b></div>` : "") + `<div class="row"><span>الدفع</span><b>عند الاستلام</b></div>`;
   if (live) live.innerHTML = `<div class="lsum__head"><span>ملخص طلبك</span><span>${AMW.name}</span></div>` + base;
 }
@@ -998,7 +998,7 @@ document.getElementById("pAdd").onclick = () => {
 document.getElementById("pWa").onclick = () => {
   if (!state.size) { document.getElementById("pSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:320}); return; }
   const t = totals(state.qty);
-  const msg = `*طلب جديد من AM WEAR*\n\n*المنتج:* ${AMW.name}\n*المقاس:* ${state.size}\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*الخصم:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل\n\nعايز أأكد الطلب 🙏`;
+  const msg = `*طلب جديد من AM WEAR*\n\n*المنتج:* ${AMW.name}\n*المقاس:* ${state.size}\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*وفّر:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل\n\nعايز أأكد الطلب 🙏`;
   location.href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 
@@ -1066,7 +1066,7 @@ document.getElementById("cartBody").addEventListener("click", e => {
 document.getElementById("cartWa").onclick = () => {
   const t = totals(cartQty());
   const lines = cart.map((it, i) => `${i+1}) ${AMW.name} — مقاس ${it.size}\n   ${it.qty} × ${fmt(t.unit)} ج = ${fmt(it.qty * t.unit)} ج`).join("\n");
-  const msg = `*طلب جديد من AM WEAR*\n\n${lines}\n\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*الخصم:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل`;
+  const msg = `*طلب جديد من AM WEAR*\n\n${lines}\n\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*وفّر:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل`;
   location.href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 renderCart();
