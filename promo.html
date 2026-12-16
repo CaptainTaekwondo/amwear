@@ -2,8 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>window.__BUILD="20261216225941";</script>
+<script>window.__BUILD="20261216230421";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
+<script>try{if(localStorage.getItem("amwear.theme")!=="night")document.documentElement.dataset.theme="day";}catch(e){document.documentElement.dataset.theme="day";}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — بوابة المسوّق</title>
 <meta name="robots" content="noindex,nofollow">
@@ -15,27 +16,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap');
 :root{--paper:#0A0A0A;--card:#101010;--ink:#F2F0EA;--muted:#807C74;--gold:#FCC400;--gold-deep:#FCB800;
 --rule:rgba(242,240,234,.14);--rule-strong:rgba(242,240,234,.28);--pad:clamp(18px,4vw,48px);--r:2px;
+--gold-btn:#FCC400;--field:#0b0b0a;--bar-bg:rgba(8,8,8,.96);--sum-border:rgba(252,196,0,.4);--sum-bg:rgba(252,196,0,.06);--ok:#3fbf7f;--err:#e0322f;
 --disp:'Noto Kufi Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,sans-serif}
+:root[data-theme="day"]{--gold-btn:#FCC400;--paper:#fff;--card:#faf8f2;--ink:#0b0b0b;--muted:#575044;--gold:#715500;--gold-deep:#5c4500;--rule:rgba(62,44,12,.19);--rule-strong:rgba(62,44,12,.52);--field:#fff;--bar-bg:rgba(255,255,255,.96);--sum-border:rgba(113,85,0,.45);--sum-bg:rgba(252,196,0,.16);--ok:#1c6b45;--err:#a22921;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);overflow-x:clip}
 body{font-family:var(--body);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0}
 .wrap{max-width:720px;margin:0 auto;padding:0 var(--pad) 60px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;border-bottom:1px solid var(--rule);padding-inline:var(--pad);background:rgba(8,8,8,.96);position:sticky;top:0;z-index:20}
-.bar b{font-family:var(--disp);letter-spacing:.22em;font-size:14px;display:flex;align-items:center;gap:9px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;border-bottom:1px solid var(--rule);padding-inline:var(--pad);background:var(--bar-bg);position:sticky;top:0;z-index:20}
+.bar b{font-family:var(--disp);letter-spacing:.22em;font-size:14px;display:flex;align-items:center;gap:9px;white-space:nowrap;flex:0 0 auto}
 .bar img{width:26px;height:26px;border-radius:50%}
-.bar span{font-size:12px;color:var(--muted)}
+.bar span{font-size:12px;color:var(--muted);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .card{border:1px solid var(--rule);background:var(--card);border-radius:var(--r);padding:16px;margin-top:16px}
 h1{font-size:22px;margin:22px 0 4px}
 h2{font-size:15px;color:var(--gold);margin:0 0 10px}
 p.sub{color:var(--muted);font-size:13.5px;margin:0 0 4px}
 label{display:block;font-size:11.5px;color:var(--muted);margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule-strong);border-radius:var(--r);background:#0b0b0a;color:var(--ink);font:inherit;font-weight:500}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule-strong);border-radius:var(--r);background:var(--field);color:var(--ink);font:inherit;font-weight:500}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
 .colors{display:flex;gap:8px}
-.colors button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:1.5px solid var(--rule-strong);background:#111;color:var(--ink);font:inherit;font-weight:700;font-size:13px;border-radius:var(--r);cursor:pointer}
+.colors button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:1.5px solid var(--rule-strong);background:var(--field);color:var(--ink);font:inherit;font-weight:700;font-size:13px;border-radius:var(--r);cursor:pointer}
 .colors button.is-on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(252,196,0,.3)}
 .colors img{width:30px;height:30px;object-fit:cover;border-radius:4px}
 .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -44,18 +47,19 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
 .sizes button span{display:block;font-size:10px;color:var(--muted);font-weight:400}
 .sizes button.is-on{border-color:var(--gold);background:rgba(252,196,0,.1)}
 .sizes button.is-on span{color:var(--gold)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border:0;border-radius:var(--r);background:var(--gold);color:#141310;font:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border:0;border-radius:var(--r);background:var(--gold-btn);color:#141310;font:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-top:16px}
 .btn--ghost{background:transparent;border:1.5px solid var(--rule-strong);color:var(--ink)}
 .fmsg{min-height:20px;font-size:13px;font-weight:700;margin:8px 0 0}
-.fmsg.err{color:#e0322f}.fmsg.ok{color:#3fbf7f}
+.fmsg.err{color:var(--err)}.fmsg.ok{color:var(--ok)}
 .hide{display:none!important}
-.sum{border:1px solid rgba(252,196,0,.4);background:rgba(252,196,0,.06);border-radius:var(--r);padding:12px;margin-top:14px;font-size:13.5px}
+.sum{border:1px solid var(--sum-border);background:var(--sum-bg);border-radius:var(--r);padding:12px;margin-top:14px;font-size:13.5px}
 .sum b{color:var(--gold)}
 .note{font-size:12px;color:var(--muted);margin-top:14px}
+.theme-btn{flex:0 0 auto;background:transparent;border:1.5px solid var(--rule-strong);color:var(--ink);font:700 12px var(--body);padding:6px 10px;border-radius:var(--r);cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="bar"><b><img src="assets/img/amwear-mark.png" alt="">AM WEAR</b><span id="whoami">بوابة المسوّق</span></div>
+<div class="bar"><b><img src="assets/img/amwear-mark.png" alt="">AM WEAR</b><span id="whoami">بوابة المسوّق</span><button class="theme-btn" id="themeBtn" type="button" aria-pressed="true">لوك تاني</button></div>
 
 <div class="wrap">
   <!-- بوابة الكود -->
@@ -231,5 +235,6 @@ $("againBtn").addEventListener("click", () => { $("done").classList.add("hide");
   }
 })();
 </script>
+<script>(function(){var tb=document.getElementById('themeBtn'),root=document.documentElement;var sync=function(){if(tb)tb.setAttribute('aria-pressed',String(root.dataset.theme==='day'));};sync();if(tb)tb.onclick=function(){var day=root.dataset.theme!=='day';if(day)root.dataset.theme='day';else delete root.dataset.theme;try{localStorage.setItem('amwear.theme',day?'day':'night');}catch(e){}sync();};})();</script>
 </body>
 </html>
