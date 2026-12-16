@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>window.__BUILD="202612161820";</script>
+<script>window.__BUILD="202612161823";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
@@ -78,7 +78,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .marquee span{font-family:var(--disp);font-weight:700;font-size:11.5px;letter-spacing:.32em;color:rgba(255,255,255,.82)}
 .marquee i{font-style:normal;color:var(--gold);font-size:11px}
 @media(prefers-reduced-motion:no-preference){
-  .marquee__track{animation:mq 32s linear infinite}
+  .marquee__track{animation:mq 18s cubic-bezier(.4,0,.6,1) infinite}
   .hero__line{animation:riseIn .5s ease both}
   .hero__cut img{animation:cutIn .5s ease both}
   @keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
@@ -377,6 +377,22 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
   .product__stage img{object-position:center bottom}
 }
 
+/* ===== طبقة الحركة ===== */
+@media (prefers-reduced-motion: no-preference){
+  .rev{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .rev.in{opacity:1;transform:none}
+  #pStage{transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+  #pStage.is-tilt{transition:transform .12s linear}
+  .hero__cut img,.hero__body{will-change:transform}
+  .tier,.offers__card,.review{transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,border-color .3s ease}
+  @media (hover:hover){
+    .tier:hover,.offers__card:hover{transform:translateY(-6px);box-shadow:0 20px 44px -20px rgba(252,196,0,.42);border-color:rgba(252,196,0,.45)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -14px rgba(252,196,0,.55)}
+  }
+  .btn{transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease}
+  .color-btn:active,.size:active{transform:scale(.97)}
+}
+@media (prefers-reduced-motion: reduce){ .rev{opacity:1!important;transform:none!important} }
 </style>
 </head>
 <body>
@@ -415,7 +431,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
     <h1 class="hero__line">الترنج <em>السويسري</em>.<br><span class="out">خفيف</span>، دافي، وبيتحرك معاك.</h1>
     <p class="hero__sub">قطعتين — جاكيت وبنطلون — بخامة وتر بروف ووش سويسري. بتتلبس في التمرين وفي الخروج، ومش بتحتاج تتدلع عليها.</p>
     <div class="hero__cta">
-      <span class="hero__price">999 ج<small>للقطعة · بدل 1,200</small><small class="hero__stock" id="hStock">المخزون</small></span>
+      <span class="hero__price"><span id="hPriceNum">999</span> ج<small>للقطعة · بدل 1,200</small><small class="hero__stock" id="hStock">المخزون</small></span>
       <div class="hero__count" id="hCount" hidden>
         <span class="hero__count__lbl">العرض ينتهي بعد</span>
         <b id="hCountVal">—</b>
@@ -1367,6 +1383,71 @@ function paintStock(n){
   tick();
 })();
 
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  /* ١) ظهور الأقسام */
+  var secs = [].slice.call(document.querySelectorAll("section:not(.hero), .tier, .offers__card"));
+  if ("IntersectionObserver" in window) {
+    secs.forEach(function(el,i){ el.classList.add("rev"); el.style.transitionDelay = (Math.min(i,6)*45)+"ms"; });
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
+    secs.forEach(function(el){ io.observe(el); });
+  }
+  /* ٢) باراللاكس الهيرو */
+  var cut = document.querySelector(".hero__cut img"), body = document.querySelector(".hero__body"), raf = null;
+  function parallax(){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = null;
+      var y = window.scrollY || 0;
+      if (y > 1400) return;
+      if (cut) cut.style.transform = "translate3d(0," + (y*0.14).toFixed(1) + "px,0)";
+      if (body) body.style.transform = "translate3d(0," + (y*0.045).toFixed(1) + "px,0)";
+    });
+  }
+  window.addEventListener("scroll", parallax, {passive:true}); parallax();
+  /* ٣) ميلان ٣د للستيدج (ماوس فقط، ومش وقت الهولد أو السحب) */
+  var stage = document.getElementById("pStage");
+  if (stage && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    var down = false, raf2 = null;
+    stage.addEventListener("pointerdown", function(){ down = true; stage.classList.remove("is-tilt"); stage.style.transform = ""; }, {passive:true});
+    window.addEventListener("pointerup", function(){ down = false; }, {passive:true});
+    stage.addEventListener("pointermove", function(e){
+      if (down || e.pointerType === "touch") return;
+      if (raf2) return;
+      raf2 = requestAnimationFrame(function(){
+        raf2 = null;
+        var r = stage.getBoundingClientRect();
+        var px = (e.clientX - r.left)/r.width - 0.5, py = (e.clientY - r.top)/r.height - 0.5;
+        stage.classList.add("is-tilt");
+        stage.style.transform = "perspective(900px) rotateY(" + (px*7).toFixed(2) + "deg) rotateX(" + (-py*7).toFixed(2) + "deg)";
+      });
+    }, {passive:true});
+    stage.addEventListener("pointerleave", function(){ stage.classList.remove("is-tilt"); stage.style.transform = ""; });
+  }
+  /* ٤) الأرقام تعدّ لفوق */
+  function countUp(el, to, suffix){
+    if (!el) return;
+    var start = null, dur = 900, from = 0;
+    function step(ts){
+      if (!start) start = ts;
+      var k = Math.min(1, (ts - start)/dur);
+      var v = Math.round(from + (to - from) * (1 - Math.pow(1-k, 3)));
+      el.textContent = v.toLocaleString("en-US") + (suffix || "");
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var heroPrice = document.getElementById("hPriceNum");
+  if (heroPrice && "IntersectionObserver" in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { countUp(heroPrice, 999); io2.unobserve(e.target); } });
+    }, {threshold:0.4});
+    io2.observe(heroPrice);
+  }
+})();
 </script>
 </body>
 </html>
