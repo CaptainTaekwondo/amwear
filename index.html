@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>window.__BUILD="202612161819";</script>
+<script>window.__BUILD="202612161820";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
@@ -320,6 +320,10 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .cPick__b.is-on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(252,196,0,.3)}
 .color-btn img.swatch{width:22px;height:22px;object-fit:cover;border-radius:50%;display:block}
 .hero__price small.hero__stock{color:var(--gold);font-weight:700;margin-top:4px}
+.hero__count{display:inline-flex;align-items:center;gap:10px;margin:2px 0 14px;padding:8px 14px;border:1px solid rgba(252,196,0,.45);border-radius:999px;background:rgba(252,196,0,.07)}
+.hero__count[hidden]{display:none}
+.hero__count__lbl{font-size:12px;color:var(--muted);font-weight:600}
+.hero__count b{font-family:var(--disp);font-size:15px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
 .hero__stock[hidden],.offers__stock[hidden]{display:none}
 .offers__stock{font-size:12.5px;color:var(--gold);font-weight:600;margin:14px 0 0}
 .offers__in,.feats__in{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
@@ -411,7 +415,11 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
     <h1 class="hero__line">الترنج <em>السويسري</em>.<br><span class="out">خفيف</span>، دافي، وبيتحرك معاك.</h1>
     <p class="hero__sub">قطعتين — جاكيت وبنطلون — بخامة وتر بروف ووش سويسري. بتتلبس في التمرين وفي الخروج، ومش بتحتاج تتدلع عليها.</p>
     <div class="hero__cta">
-      <span class="hero__price">999 ج<small>للقطعة · بدل 1,200</small><small class="hero__stock" id="hStock" hidden></small></span>
+      <span class="hero__price">999 ج<small>للقطعة · بدل 1,200</small><small class="hero__stock" id="hStock">المخزون</small></span>
+      <div class="hero__count" id="hCount" hidden>
+        <span class="hero__count__lbl">العرض ينتهي بعد</span>
+        <b id="hCountVal">—</b>
+      </div>
       <a class="btn btn--ghost" href="#product">شوف المنتج</a>
       <a class="btn btn--gold" href="#order">اطلب الآن</a>
     </div>
@@ -824,6 +832,25 @@ for (let r=0; r<3; r++){
   row.addEventListener("click", e => { const b = e.target.closest(".look"); if (b) openProduct(+b.dataset.idx); });
 }
 
+const COUNTDOWN_END = "";   // حط هنا موعد انتهاء العرض بالشكل 2026-12-20T23:59:00+02:00 — وهي فاضية العداد بيختفي
+/* ===== العداد التنازلي ===== */
+(function(){
+  const box = document.getElementById("hCount"); if (!box) return;
+  if (!COUNTDOWN_END) return;
+  const end = new Date(COUNTDOWN_END).getTime();
+  if (!isFinite(end) || end <= Date.now()) return;
+  const val = document.getElementById("hCountVal");
+  box.hidden = false;
+  const tick = () => {
+    const d = end - Date.now();
+    if (d <= 0) { box.hidden = true; clearInterval(timer); return; }
+    const sec = Math.floor(d / 1000);
+    const dd = Math.floor(sec / 86400), hh = Math.floor(sec % 86400 / 3600), mm = Math.floor(sec % 3600 / 60), ss = sec % 60;
+    const two = n => String(n).padStart(2, "0");
+    val.textContent = (dd > 0 ? `${fmt(dd)} يوم · ` : "") + `${two(hh)}:${two(mm)}:${two(ss)}`;
+  };
+  tick(); const timer = setInterval(tick, 1000);
+})();
 /* ===== صفحة المنتج ===== */
 const prod = document.getElementById("product");
 let state = {size:null, qty:1, look:0, color:"black", model:"boy", face:"front", lines:[{c:"black",s:null}]};
@@ -1295,7 +1322,7 @@ function paintStock(n){
   const el = document.getElementById("pStock");
   const add = document.getElementById("pAdd"), wa = document.getElementById("pWa");
   const el2 = document.getElementById("pStock2");
-  if (n === null || n === undefined) { ["bbStock","hStock","ofStock"].forEach(id => { const el0 = document.getElementById(id); if (el0) { el0.textContent = ""; el0.hidden = true; } }); if (el2) { el2.textContent = ""; el2.className = "product__stockline"; } if (el) { el.textContent = ""; el.className = "product__stock"; } renderOrderSummary(); return; }
+  if (n === null || n === undefined) { ["bbStock","ofStock"].forEach(id => { const el0 = document.getElementById(id); if (el0) { el0.textContent = ""; el0.hidden = true; } }); const hs = document.getElementById("hStock"); if (hs) { hs.textContent = "المخزون"; hs.hidden = false; } if (el2) { el2.textContent = ""; el2.className = "product__stockline"; } if (el) { el.textContent = ""; el.className = "product__stock"; } renderOrderSummary(); return; }
   const stockWords = n <= 0 ? "خلص المخزون" : (n <= 12 ? "آخر " + fmt(n) + " قطعة" : "فاضل " + fmt(n) + " قطعة");
   ["bbStock","hStock","ofStock"].forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = stockWords; el.hidden = false; } });
   if (el2) {
