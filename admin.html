@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AM WEAR — لوحة التحكم</title>
+<style>
+:root{--ink:#0b0b0b;--paper:#121210;--gold:#c9a227;--rule:#2a2a26;--soft:#e8e6df;--muted:#9a978d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--soft);font-family:"Cairo",system-ui,Arial,sans-serif;font-weight:600}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.brand{font-weight:800;font-size:18px;letter-spacing:0}
+.brand i{color:var(--gold);font-style:normal}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 6px;font-weight:800}
+h2{font-size:16px;margin:0 0 12px;font-weight:800;color:var(--gold)}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule);border-radius:10px;background:#0b0b0a;color:var(--soft);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;border:0;background:var(--gold);color:#141310;font-weight:800;cursor:pointer}
+.btn--ghost{background:transparent;border:1.5px solid var(--rule);color:var(--soft)}
+.btn--sm{padding:7px 12px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#0b0b0a;border:1px solid var(--rule);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:20px;font-weight:800}
+.stat span{font-size:12px;color:var(--muted)}
+.order{border:1px solid var(--rule);border-radius:12px;padding:12px;margin-bottom:10px;background:#0b0b0a}
+.order__head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.order__no{font-weight:800;color:var(--gold)}
+.order__meta{font-size:13px;color:var(--muted);line-height:1.8}
+.order__body{font-size:14px;line-height:1.9}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:9px 16px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--soft);font-weight:800;cursor:pointer}
+.tab.is-on{background:var(--gold);color:#141310;border-color:var(--gold)}
+.hide{display:none!important}
+.msg{min-height:18px;font-size:13.5px;font-weight:700}
+.msg.err{color:#e0322f}.msg.ok{color:#3fbf7f}
+.empty{color:var(--muted);font-weight:600}
+.login{max-width:380px;margin:12vh auto 0}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">AM WEAR <i>· لوحة التحكم</i></div><button class="btn btn--ghost btn--sm hide" id="out">خروج</button></div>
+
+  <div class="card login" id="loginBox">
+    <h1>دخول الإدارة</h1>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 12px">اكتب كلمة السر بتاعة المتجر.</p>
+    <input id="pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
+    <div class="row" style="margin-top:10px"><button class="btn" id="loginBtn">دخول</button></div>
+    <p class="msg" id="loginMsg"></p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="tabs">
+      <button class="tab is-on" data-tab="orders">الطلبات</button>
+      <button class="tab" data-tab="stock">المخزون</button>
+      <button class="tab" data-tab="comments">التعليقات</button>
+    </div>
+
+    <div class="card" id="statsCard"><div class="stats" id="stats"></div></div>
+
+    <div id="tab-orders">
+      <div class="card"><h2>الطلبات</h2><div id="orders"></div></div>
+    </div>
+
+    <div id="tab-stock" class="hide">
+      <div class="card"><h2>المخزون</h2>
+        <p>المخزون الحالي: <b id="stockNow">—</b> قطعة</p>
+        <label style="display:grid;gap:6px">ضبط المخزون<input id="stockVal" type="number" min="0" max="9999" inputmode="numeric"></label>
+        <div class="row" style="margin-top:10px"><button class="btn" id="stockSave">حفظ الرقم</button></div>
+        <p class="msg" id="stockMsg"></p>
+      </div>
+    </div>
+
+    <div id="tab-comments" class="hide">
+      <div class="card"><h2>التعليقات</h2><div id="comments"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbyLxRQcBqvFr3Wb1WOpTZa1Xv8WsN8aJsj4A6JCdvanAFlb0ZAEMSk1o8RLKbP_tvcoIg/exec";
+const KEY = "amwear.admin.pass";
+let pass = "";
+try { pass = localStorage.getItem(KEY) || ""; } catch(e){}
+const $ = id => document.getElementById(id);
+const esc = t => String(t==null?"":t).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt = n => Number(n||0).toLocaleString("en-US");
+let DATA = null;
+
+async function api(payload){
+  const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload), cache:"no-store"});
+  if(!r.ok) throw new Error("http_"+r.status);
+  return r.json();
+}
+function setMsg(el, text, cls){ const e=$(el); e.textContent=text||""; e.className="msg "+(cls||""); }
+
+async function load(){
+  setMsg("loginMsg","جارٍ التحميل...","");
+  try{
+    const r = await api({action:"admin", pass});
+    if(!r || !r.ok){ if(r && r.error==="auth"){ logout(); setMsg("loginMsg","كلمة السر غلط","err"); return; } throw new Error("bad"); }
+    DATA = r; render();
+    $("loginBox").classList.add("hide"); $("app").classList.remove("hide"); $("out").classList.remove("hide");
+    setMsg("loginMsg","","");
+  }catch(e){ setMsg("loginMsg","مش قادر أوصل للسيرفر — جرّب تاني","err"); }
+}
+function logout(){ pass=""; try{localStorage.removeItem(KEY);}catch(e){} $("app").classList.add("hide"); $("loginBox").classList.remove("hide"); $("out").classList.add("hide"); }
+
+function render(){
+  const s = DATA.stats || {};
+  $("stats").innerHTML = `
+    <div class="stat"><b>${fmt(s.todayCount)}</b><span>طلبات النهاردة</span></div>
+    <div class="stat"><b>${fmt(s.todayTotal)} ج</b><span>مبيعات النهاردة</span></div>
+    <div class="stat"><b>${fmt(s.allTotal)} ج</b><span>إجمالي المبيعات</span></div>
+    <div class="stat"><b>${fmt(DATA.stock)}</b><span>المخزون · ${fmt(DATA.likes)} لايك</span></div>`;
+  const st = ["جديد","تم التواصل","تم الشحن","تم التسليم","ملغي"];
+  $("orders").innerHTML = (DATA.orders||[]).length ? DATA.orders.map(o => `
+    <div class="order">
+      <div class="order__head">
+        <span class="order__no">${esc(o.orderNo)}</span>
+        <span class="order__meta">${esc(o.date)} · ${esc(o.time)}</span>
+      </div>
+      <div class="order__body">
+        <b>${esc(o.name)}</b> · <span dir="ltr">${esc(o.phone)}</span><br>
+        ${esc(o.gov)} — ${esc(o.address)}<br>
+        ${esc(o.size)} · ${esc(o.color||"—")} · عدد ${fmt(o.qty)} · <b>${fmt(o.total)} ج</b>
+      </div>
+      <div class="row" style="margin-top:8px;align-items:center">
+        <select data-status="${esc(o.orderNo)}" style="max-width:190px">${st.map(x=>`<option${x===o.status?" selected":""}>${x}</option>`).join("")}</select>
+        <button class="btn btn--sm" data-save="${esc(o.orderNo)}">حفظ الحالة</button>
+      </div>
+    </div>`).join("") : '<p class="empty">لسه مفيش طلبات.</p>';
+  $("stockNow").textContent = fmt(DATA.stock);
+  const cs = (DATA.comments||[]).filter(c => c.status !== "معتمد" && c.status !== "مرفوض");
+  $("comments").innerHTML = cs.length ? cs.map(c => `
+    <div class="order">
+      <div class="order__head"><b>${esc(c.name||"زائر")}</b><span class="order__meta">${esc(c.date)} · ${esc(c.time)}</span></div>
+      <div class="order__body">${esc(c.text)}</div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn btn--sm" data-mod="approve" data-row="${c.row}">موافقة</button>
+        <button class="btn btn--sm btn--ghost" data-mod="reject" data-row="${c.row}">رفض</button>
+      </div>
+    </div>`).join("") : '<p class="empty">مفيش تعليقات بانتظار المراجعة.</p>';
+}
+
+$("loginBtn").onclick = () => {
+  const v = $("pass").value.trim();
+  if(!v){ setMsg("loginMsg","اكتب كلمة السر","err"); return; }
+  pass = v; try{localStorage.setItem(KEY,v);}catch(e){} load();
+};
+$("pass").addEventListener("keydown", e => { if(e.key==="Enter") $("loginBtn").click(); });
+$("out").onclick = logout;
+
+document.addEventListener("click", async e => {
+  const tab = e.target.closest("[data-tab]");
+  if(tab){ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("is-on", t===tab));
+    ["orders","stock","comments"].forEach(n => $("tab-"+n).classList.toggle("hide", n!==tab.dataset.tab)); return; }
+  const save = e.target.closest("[data-save]");
+  if(save){
+    const no = save.dataset.save;
+    const sel = document.querySelector('[data-status="'+no+'"]');
+    save.disabled = true; save.textContent = "جارٍ الحفظ...";
+    try{ const r = await api({action:"setStatus", pass, orderNo:no, status:sel.value}); if(r&&r.ok){ save.textContent="تم ✓"; await load(); } else save.textContent="فشل"; }
+    catch(err){ save.textContent="فشل"; }
+    save.disabled = false; return;
+  }
+  const mod = e.target.closest("[data-mod]");
+  if(mod){
+    mod.disabled = true;
+    try{ const r = await api({action:"modComment", pass, row:mod.dataset.row, action:mod.dataset.mod}); if(r&&r.ok) await load(); }
+    catch(err){}
+    mod.disabled = false; return;
+  }
+});
+$("stockSave").onclick = async () => {
+  const v = parseInt($("stockVal").value,10);
+  if(!(v>=0)){ setMsg("stockMsg","اكتب رقم صحيح","err"); return; }
+  setMsg("stockMsg","جارٍ الحفظ...","");
+  try{ const r = await api({action:"adminStock", pass, value:v});
+    if(r&&r.ok){ setMsg("stockMsg","تم الحفظ ✓","ok"); await load(); } else setMsg("stockMsg","فشل الحفظ","err"); }
+  catch(e){ setMsg("stockMsg","مش قادر أوصل للسيرفر","err"); }
+};
+
+if(pass) load();
+</script>
+</body>
+</html>
