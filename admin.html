@@ -91,6 +91,9 @@ try { pass = localStorage.getItem(KEY) || ""; } catch(e){}
 const $ = id => document.getElementById(id);
 const esc = t => String(t==null?"":t).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fmt = n => Number(n||0).toLocaleString("en-US");
+const fmtDate = v => { const d = new Date(v); return isNaN(d) ? String(v||"").slice(0,10) : d.toLocaleDateString("en-CA"); };
+const fmtTime = v => { const t = String(v||""); const m = t.match(/(\d{1,2}:\d{2})/); if(m) return m[1]; const d = new Date(v); return isNaN(d) ? "" : d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}); };
+
 let DATA = null;
 
 async function api(payload){
@@ -113,7 +116,11 @@ async function load(){
 function logout(){ pass=""; try{localStorage.removeItem(KEY);}catch(e){} $("app").classList.add("hide"); $("loginBox").classList.remove("hide"); $("out").classList.add("hide"); }
 
 function render(){
-  const s = DATA.stats || {};
+  const today = new Date().toLocaleDateString("en-CA");
+  const os = DATA.orders || [];
+  const s = { todayCount: os.filter(o=>fmtDate(o.date)===today).length,
+              todayTotal: os.filter(o=>fmtDate(o.date)===today).reduce((n,o)=>n+(o.total||0),0),
+              allTotal: os.reduce((n,o)=>n+(o.total||0),0) };
   $("stats").innerHTML = `
     <div class="stat"><b>${fmt(s.todayCount)}</b><span>طلبات النهاردة</span></div>
     <div class="stat"><b>${fmt(s.todayTotal)} ج</b><span>مبيعات النهاردة</span></div>
@@ -124,7 +131,7 @@ function render(){
     <div class="order">
       <div class="order__head">
         <span class="order__no">${esc(o.orderNo)}</span>
-        <span class="order__meta">${esc(o.date)} · ${esc(o.time)}</span>
+        <span class="order__meta">${esc(fmtDate(o.date))} · ${esc(fmtTime(o.time))}</span>
       </div>
       <div class="order__body">
         <b>${esc(o.name)}</b> · <span dir="ltr">${esc(o.phone)}</span><br>
@@ -140,7 +147,7 @@ function render(){
   const cs = (DATA.comments||[]).filter(c => c.status !== "معتمد" && c.status !== "مرفوض");
   $("comments").innerHTML = cs.length ? cs.map(c => `
     <div class="order">
-      <div class="order__head"><b>${esc(c.name||"زائر")}</b><span class="order__meta">${esc(c.date)} · ${esc(c.time)}</span></div>
+      <div class="order__head"><b>${esc(c.name||"زائر")}</b><span class="order__meta">${esc(fmtDate(c.date))} · ${esc(fmtTime(c.time))}</span></div>
       <div class="order__body">${esc(c.text)}</div>
       <div class="row" style="margin-top:8px">
         <button class="btn btn--sm" data-mod="approve" data-row="${c.row}">موافقة</button>
