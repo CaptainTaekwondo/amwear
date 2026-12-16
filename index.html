@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>window.__BUILD="202612161813";</script>
+<script>window.__BUILD="202612161816";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
@@ -310,11 +310,15 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .pieceRows[hidden]{display:none}
 .oline{border:1px solid var(--rule);padding:14px;margin:0 0 10px;display:grid;gap:10px;background:#0d0d0d}
 .oline__n{margin:0;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:600}
-.oline__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.oline__f{display:grid;grid-template-columns:1fr;gap:8px}
 .oline__f label{display:grid;gap:5px;min-width:0}
 .oline__f span{font-size:10.5px;color:var(--muted)}
 .oline__f select{width:100%;height:42px;background:#111;color:var(--ink);border:1px solid var(--rule-strong);border-radius:var(--r);padding:0 8px;font-family:var(--body);font-size:12.5px}
-@media(max-width:420px){ .oline__f{grid-template-columns:1fr 1fr} }
+.cPick{display:flex;gap:8px}
+.cPick__b{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 8px;border:1.5px solid var(--rule-strong);border-radius:10px;background:#111;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.cPick__b img{width:32px;height:32px;object-fit:cover;border-radius:7px;display:block}
+.cPick__b.is-on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(252,196,0,.3)}
+.color-btn img.swatch{width:22px;height:22px;object-fit:cover;border-radius:50%;display:block}
 .hero__price small.hero__stock{color:var(--gold);font-weight:700;margin-top:4px}
 .hero__stock[hidden],.offers__stock[hidden]{display:none}
 .offers__stock{font-size:12.5px;color:var(--gold);font-weight:600;margin:14px 0 0}
@@ -837,7 +841,7 @@ function renderLines(){
     <div class="oline">
       <p class="oline__n">القطعة ${i+1}</p>
       <div class="oline__f">
-        <label><span>اللون</span><select data-i="${i}" data-k="c">${AMW.colors.map(c=>`<option value="${c.id}"${l.c===c.id?" selected":""}>${c.name}</option>`).join("")}</select></label>
+        <label><span>اللون</span><div class="cPick">${AMW.colors.map(c=>`<button type="button" class="cPick__b${l.c===c.id?" is-on":""}" data-i="${i}" data-c="${c.id}"><img src="${AMW.modelImg("boy",c.id,"front")}" alt="${c.name}" loading="lazy"><b>${c.name}</b></button>`).join("")}</div></label>
         <label><span>المقاس</span><select data-i="${i}" data-k="s"><option value="">اختار المقاس</option>${AMW.sizes.map(x=>`<option value="${x}"${l.s===x?" selected":""}>${x} — ${AMW.sizeW[x]}</option>`).join("")}</select></label>
       </div>
     </div>`).join("");
@@ -892,7 +896,7 @@ function renderProduct(){
     }).join("");
   }
   document.getElementById("pColors").innerHTML = AMW.colors.map(c =>
-    `<button class="color-btn${state.color===c.id?" is-on":""}" type="button" data-color="${c.id}" role="radio" aria-checked="${state.color===c.id}"><i style="background:${c.id==="black"?"#111":"#f4f2ec"}"></i>${c.name}</button>`).join("");
+    `<button class="color-btn${state.color===c.id?" is-on":""}" type="button" data-color="${c.id}" role="radio" aria-checked="${state.color===c.id}"><img class="swatch" src="${AMW.modelImg("boy",c.id,"front")}" alt="" loading="lazy">${c.name}</button>`).join("");
   const sizesHtml = AMW.sizes.map(x =>
     `<button class="size${state.size===x?" is-on":""}" type="button" data-size="${x}" role="radio" aria-checked="${state.size===x}"><b dir="ltr">${x}</b><span>${AMW.sizeW[x]}</span></button>`).join("");
   ["pSizes","oSizes"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = sizesHtml; });
@@ -932,6 +936,12 @@ document.addEventListener("change", e => {
   line[k] = sel.value || (k === "s" ? null : line[k]);
   if (i === 0) { state.color = line.c; state.size = line.s; renderProduct(); }
   else renderOrderSummary();
+});
+document.addEventListener("click", e => {
+  const cb = e.target.closest(".cPick__b"); if (!cb) return;
+  const i = +cb.dataset.i, line = state.lines[i]; if (!line) return;
+  line.c = cb.dataset.c;
+  if (i === 0) { state.color = line.c; renderProduct(); } else renderOrderSummary();
 });
 document.getElementById("pColors").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.color = b.dataset.color; state.lines[0].c = b.dataset.color; renderProduct(); });
 document.getElementById("pRail").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.model = b.dataset.m; state.face = b.dataset.f; renderProduct(); });
