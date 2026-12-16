@@ -363,8 +363,8 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <dl class="totals">
         <div><dt>عدد القطع</dt><dd id="sumCount">0</dd></div>
         <div><dt>سعر القطعة</dt><dd id="sumUnit">—</dd></div>
-        <div><dt>بدل شراء منفصل</dt><dd id="sumBase">—</dd></div>
-        <div class="totals__save"><dt>التوفير</dt><dd id="sumSave">—</dd></div>
+        <div><dt>الإجمالي قبل الخصم</dt><dd id="sumBase">—</dd></div>
+        <div class="totals__save"><dt>الخصم</dt><dd id="sumSave">—</dd></div>
         <div class="totals__grand"><dt>الإجمالي</dt><dd id="sumTotal">—</dd></div>
       </dl>
       <button class="btn" type="button" id="cartOrder">أكمل الطلب</button>
@@ -738,8 +738,8 @@ const AMW = {
 };
 const fmt = n => n.toLocaleString("en-US");
 const unitPrice = q => (AMW.tiers.find(t => q >= t.min) || AMW.tiers[2]).price;
-const totals = q => { const unit = unitPrice(q), total = unit*q, basis = q===1?AMW.compareAt:q*AMW.base;
-  return {q,unit,total,basis,save:basis-total,label:q===1?`توفر ${fmt(basis-total)} ج`:`توفر ${fmt(basis-total)} ج عن شراء ${q===2?"قطعتين منفصلين":q+" قطع منفصلة"}`}; };
+const totals = q => { const unit = unitPrice(q), total = unit*q, basis = q*AMW.compareAt;
+  return {q,unit,total,basis,save:basis-total,label:`${fmt(basis-total)} ج`}; };
 
 /* ===== الأرقام تتكتب في HTML من الأول ===== */
 const t1 = totals(1);
@@ -924,7 +924,7 @@ document.getElementById("pAdd").onclick = () => {
 document.getElementById("pWa").onclick = () => {
   if (!state.size) { document.getElementById("pSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:320}); return; }
   const t = totals(state.qty);
-  const msg = `*طلب جديد من AM WEAR*\n\n*المنتج:* ${AMW.name}\n*المقاس:* ${state.size}\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*التوفير:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل\n\nعايز أأكد الطلب 🙏`;
+  const msg = `*طلب جديد من AM WEAR*\n\n*المنتج:* ${AMW.name}\n*المقاس:* ${state.size}\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*الخصم:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل\n\nعايز أأكد الطلب 🙏`;
   location.href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 
@@ -992,7 +992,7 @@ document.getElementById("cartBody").addEventListener("click", e => {
 document.getElementById("cartWa").onclick = () => {
   const t = totals(cartQty());
   const lines = cart.map((it, i) => `${i+1}) ${AMW.name} — مقاس ${it.size}\n   ${it.qty} × ${fmt(t.unit)} ج = ${fmt(it.qty * t.unit)} ج`).join("\n");
-  const msg = `*طلب جديد من AM WEAR*\n\n${lines}\n\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*التوفير:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل`;
+  const msg = `*طلب جديد من AM WEAR*\n\n${lines}\n\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*الخصم:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل`;
   location.href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 renderCart();
