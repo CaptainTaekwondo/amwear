@@ -115,7 +115,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .product__save{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:2px 8px;border-radius:var(--r);font-size:11.5px;font-weight:600;letter-spacing:.06em}
 .product__tiers{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.9}
 .product__models,.product__colors,.product__sizes{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
-.product__colors[hidden]{display:none}
+.product__colors[hidden],.product__models[hidden],.product__sizes[hidden],.product__pick[hidden]{display:none}
 .color-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:var(--r);
   background:transparent;color:var(--soft);font-family:var(--body);font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
 .color-btn i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
@@ -303,6 +303,8 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .lsum .row.grand b{font-family:var(--disp);font-size:20px;font-weight:800}
 .lsum .row.save b{color:var(--gold);font-weight:700}
 .lsum .row.wait b{color:var(--muted);font-weight:400}
+.pieceRows{margin:16px 0 0}
+.pieceRows[hidden]{display:none}
 .oline{border:1px solid var(--rule);padding:14px;margin:0 0 10px;display:grid;gap:10px;background:#0d0d0d}
 .oline__n{margin:0;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:600}
 .oline__f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -443,6 +445,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
     <div class="product__sizes" id="pSizes" role="radiogroup" aria-label="المقاس"></div>
     <p class="product__pick" id="pPick" aria-live="polite">اختار مقاسك الأول.</p>
     <div class="product__qty"><button type="button" id="qMinus" aria-label="تقليل">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="زيادة">+</button></div>
+    <div class="pieceRows" id="pLines" hidden></div>
     <div class="product__actions">
       <button class="btn" type="button" id="pAdd">أضف للسلة</button>
       <button class="btn btn--wa" type="button" id="pWa">اطلب على واتساب</button>
@@ -483,6 +486,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       </button>
     </div>
     <div class="lsum" id="ofSum" aria-live="polite"></div>
+    <div class="pieceRows" id="ofLines" hidden></div>
     <p class="offers__foot">الاختيار بيحدد عدد القطع في الطلب، والسعر اللي تحت هو اللي هتدفعه بالظبط.</p>
   </div>
 </section>
@@ -644,7 +648,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <div class="orderSec__card">
 
     <h2 class="order__title" id="oTitle">بيانات الطلب</h2>
-    <div id="oLines"></div>
+    <div class="pieceRows" id="oLines"></div>
     <form id="orderForm" novalidate>
       <label class="fld"><span>الاسم بالكامل *</span><input id="oName" type="text" autocomplete="name" required minlength="3" maxlength="60" placeholder="مثال: محمد أحمد"></label>
       <label class="fld"><span>رقم التليفون *</span><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx" dir="ltr"></label>
@@ -741,13 +745,13 @@ const AMW = {
   name:"الترنج السويسري",
   compareAt:1200, base:999, tiers:[{min:3,price:799},{min:2,price:899},{min:1,price:999}],
   sizes:["L","XL","2XL","3XL"],
-  sizeW:{L:"٦٠–٧٠ كجم",XL:"٧٠–٨٠ كجم","2XL":"٨٠–٩٠ كجم","3XL":"٩٠–١٠٠ كجم"},
+  sizeW:{L:"\u2066٦٠–٧٠\u2069 كجم",XL:"\u2066٧٠–٨٠\u2069 كجم","2XL":"\u2066٨٠–٩٠\u2069 كجم","3XL":"\u2066٩٠–١٠٠\u2069 كجم"},
   whatsapp:"201031441064",
   /* فيلم الهيرو: حط مسار mp4 هنا (16:9) وبيتسحب بالسكرول تلقائيًا، ولو مش موجود بتفضل الصورة */
   heroVideo:"",
   models:[{id:"boy",name:"ولد"},{id:"girl",name:"بنت"},{id:"couples",name:"الكابلز"}],
   colors:[{id:"white",name:"أبيض"},{id:"black",name:"أسود"}],
-  modelImg:(m,c,side) => (m === "couples" ? `assets/img/model/couples-${c === "black" ? "black" : "white"}.jpg` : `assets/img/model/${m}-${c}-${side}.jpg`),
+  modelImg:(m,c,side) => (m === "couples" ? `assets/img/model/couples-${c === "black" ? "white" : "black"}.jpg` : `assets/img/model/${m}-${c}-${side}.jpg`),
   looks:[
     {img:"assets/img/model/boy-white-front.jpg",label:"أبيض · أمامي"},
     {img:"assets/img/model/boy-white-back.jpg",label:"أبيض · خلفي"},
@@ -816,7 +820,7 @@ for (let r=0; r<3; r++){
 
 /* ===== صفحة المنتج ===== */
 const prod = document.getElementById("product");
-let state = {size:null, qty:1, look:0, color:"white", model:"boy", face:"front", lines:[{m:"boy",c:"white",s:null}]};
+let state = {size:null, qty:1, look:0, color:"black", model:"boy", face:"front", lines:[{m:"boy",c:"black",s:null}]};
 const modelName = id => (AMW.models.find(m => m.id === id) || AMW.models[0]).name;
 const colorName = id => (AMW.colors.find(c => c.id === id) || AMW.colors[0]).name;
 function syncLines(n){
@@ -827,8 +831,7 @@ function syncLines(n){
   state.model = state.lines[0].m; state.color = state.lines[0].c; state.size = state.lines[0].s;
 }
 function renderLines(){
-  const box = document.getElementById("oLines"); if (!box) return;
-  box.innerHTML = state.lines.map((l,i) => `
+  const html = state.lines.map((l,i) => `
     <div class="oline">
       <p class="oline__n">القطعة ${i+1}</p>
       <div class="oline__f">
@@ -837,6 +840,14 @@ function renderLines(){
         <label><span>المقاس</span><select data-i="${i}" data-k="s"><option value="">اختار المقاس</option>${AMW.sizes.map(x=>`<option value="${x}"${l.s===x?" selected":""}>${x} — ${AMW.sizeW[x]}</option>`).join("")}</select></label>
       </div>
     </div>`).join("");
+  const multi = state.lines.length > 1;
+  [["oLines", true], ["pLines", multi], ["ofLines", multi]].forEach(([id, show]) => {
+    const el = document.getElementById(id); if (!el) return;
+    el.hidden = !show;
+    el.innerHTML = show ? html : "";
+  });
+  // في بانل المنتج: لما يبقى فيه أكتر من قطعة، السطور هي اللي بتحدد اللون والمقاس
+  ["pModels","pColors","pSizes","pPick"].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = multi; });
 }
 var STOCK = null;
 function renderProduct(){
@@ -916,7 +927,7 @@ const pCloseEl = document.getElementById("pClose"); if (pCloseEl) pCloseEl.oncli
 document.getElementById("pNext").onclick = () => { state.look = (state.look+1) % AMW.looks.length; renderProduct(); };
 document.getElementById("pSizes").addEventListener("click", e => { const b = e.target.closest(".size"); if (!b) return; state.size = b.dataset.size; state.lines[0].s = b.dataset.size; renderProduct(); });
 document.addEventListener("change", e => {
-  const sel = e.target.closest("#oLines select"); if (!sel) return;
+  const sel = e.target.closest(".pieceRows select"); if (!sel) return;
   const i = +sel.dataset.i, k = sel.dataset.k, line = state.lines[i];
   if (!line) return;
   line[k] = sel.value || (k === "s" ? null : line[k]);
