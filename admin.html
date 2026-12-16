@@ -85,6 +85,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
         <label style="display:grid;gap:6px">زيارات<input id="cntVisits" type="number" min="0" max="1000000000" inputmode="numeric"></label>
         <label style="display:grid;gap:6px">إعجابات<input id="cntLikes" type="number" min="0" max="1000000000" inputmode="numeric"></label>
         <label style="display:grid;gap:6px">مشاركات<input id="cntShares" type="number" min="0" max="1000000000" inputmode="numeric"></label>
+        <label style="display:grid;gap:6px">عدد عمليات الشراء<input id="cntPurchases" type="number" min="0" max="1000000000" inputmode="numeric"></label>
         <div class="row" style="margin-top:10px"><button class="btn" id="cntSave">حفظ الأرقام</button></div>
         <p class="msg" id="cntMsg"></p>
       </div>
@@ -179,7 +180,7 @@ function render(){
     </div>`).join("") : '<p class="empty">لسه مفيش طلبات.</p>';
   $("stockNow").textContent = fmt(DATA.stock);
   const ct = DATA.counters || {visits:0,likes:0,shares:0};
-  $("cntVisits").value = ct.visits; $("cntLikes").value = ct.likes; $("cntShares").value = ct.shares;
+  $("cntVisits").value = ct.visits; $("cntLikes").value = ct.likes; $("cntShares").value = ct.shares; $("cntPurchases").value = ct.purchases;
   const form=$("newReview"), prior=form.elements.code.value, products=DATA.catalogProducts||[];
   form.elements.code.replaceChildren(...products.map(p=>new Option(p.name,p.code)));
   if(products.some(p=>p.code===prior))form.elements.code.value=prior;
@@ -306,7 +307,7 @@ async function loadAff(which){
 
 $("cntSave").onclick = async e => {
   const b = e.currentTarget; b.disabled = true; setMsg("cntMsg","جارٍ الحفظ...","");
-  try{ const r = await api({action:"setCounters", pass, visits:$("cntVisits").value, likes:$("cntLikes").value, shares:$("cntShares").value});
+  try{ const r = await api({action:"setCounters", pass, visits:$("cntVisits").value, likes:$("cntLikes").value, shares:$("cntShares").value, purchases:$("cntPurchases").value});
     if(r&&r.ok){ setMsg("cntMsg","اتحفظ ✓","ok"); await load(); } else setMsg("cntMsg", r&&r.error==="bad_value" ? "اكتب رقم صحيح من صفر وطالع" : "متحفظش","err"); }
   catch(err){ setMsg("cntMsg","مش قادر أوصل للسيرفر","err"); }
   finally{ b.disabled = false; }

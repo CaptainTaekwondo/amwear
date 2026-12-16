@@ -15,7 +15,7 @@ async function home(){
 }
 async function paintCounters(){
  const box=$('#counters');if(!box)return;
- const set=c=>{if(!c)return;for(const [k,v] of [['visits',c.visits],['likes',c.likes],['shares',c.shares]]){const el=box.querySelector(`[data-count-${k}]`);if(el)el.textContent=S.fmt(v||0);}};
+ const set=c=>{if(!c)return;for(const [k,v] of [['visits',c.visits],['likes',c.likes],['shares',c.shares],['purchases',c.purchases]]){const el=box.querySelector(`[data-count-${k}]`);if(el)el.textContent=S.fmt(v||0);}};
  const liked=()=>{try{return localStorage.getItem('amwear.liked')==='1';}catch(e){return false;}};
  const mark=v=>{try{if(v)localStorage.setItem('amwear.liked','1');else localStorage.removeItem('amwear.liked');}catch(e){}};
  const like=box.querySelector('#likeBtn'),shareBtn=box.querySelector('#shareSite'),note=box.querySelector('#countersMsg');
