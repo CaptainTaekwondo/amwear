@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>window.__BUILD="202612161824";</script>
+<script>window.__BUILD="202612161825";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
@@ -307,6 +307,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .lsum .row.grand b{font-family:var(--disp);font-size:20px;font-weight:800}
 .lsum .row.save b{color:var(--gold);font-weight:700}
 .product__colors--tight{margin-top:10px}
+.stage__hint--after{margin-top:12px;text-align:center}
 .lsum .row.wait b{color:var(--muted);font-weight:400}
 .pieceRows{margin:16px 0 0}
 .pieceRows[hidden]{display:none}
@@ -460,10 +461,10 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
     <img id="pImg" src="assets/img/model/boy-white-front.jpg" alt="الترنج السويسري — ولد، أبيض" draggable="false" fetchpriority="high">
     <img id="pImgB" src="assets/img/model/boy-white-back.jpg" alt="الترنج السويسري — ظهر الموديل" draggable="false">
   </div>
-  <p class="stage__hint" id="pHint">اضغط باستمرار على الصورة لمشاهدة الظهر · اسحب لتغيير الموديل</p>
   <div class="rail" id="pRail" role="group" aria-label="صور المنتج"></div>
   <div class="product__colors product__colors--tight" id="pColors" role="radiogroup" aria-label="اللون"></div>
   <div class="product__sizes" id="pSizes" role="radiogroup" aria-label="المقاس"></div>
+  <p class="stage__hint stage__hint--after" id="pHint">اضغط باستمرار على الصورة لمشاهدة الظهر</p>
   </div>
   <div class="product__panel">
     <button class="product__close" id="pClose" aria-label="إغلاق">×</button>
@@ -922,8 +923,8 @@ function renderProduct(){
   A.alt = `${AMW.name} — ${mod.name}${single ? "" : "، " + col.name}`;
   const hint = document.getElementById("pHint");
   if (hint) hint.textContent = isCouple
-    ? "اضغط باستمرار على الصورة تتفرج على اللون التاني · اسحب لتغيير الصورة"
-    : "اضغط باستمرار على الصورة لمشاهدة الظهر · اسحب لتغيير الصورة";
+    ? "اضغط باستمرار على الصورة تتفرج على اللون التاني"
+    : "اضغط باستمرار على الصورة لمشاهدة الظهر";
   if (single) { A.classList.add("is-photo"); B.classList.add("is-photo"); } else { A.classList.remove("is-photo"); B.classList.remove("is-photo"); }
   const rail = document.getElementById("pRail");
   if (rail) {
