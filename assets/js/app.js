@@ -169,6 +169,15 @@
     set("heroNow", AMW.formatNum(one));
     set("heroWas", money(was));
     set("unitPriceWas", money(was));
+    var t1 = AMW.totals([{ qty: 1 }]);
+    var saveOne = t1.displaySave;
+    var tag = function (id, txt) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (txt) { el.textContent = txt; el.hidden = false; } else { el.hidden = true; }
+    };
+    tag("heroSave", saveOne > 0 ? t1.saveLabel : "");
+    tag("unitSave", saveOne > 0 ? t1.saveLabel : "");
     set("tier2", AMW.formatNum(two) + CFG.currency);
     set("tier3", AMW.formatNum(three) + CFG.currency);
   }
@@ -216,7 +225,8 @@
     grid.innerHTML = plans.map(function (p) {
       var unit = AMW.unitPrice(p.qty);
       var total = unit * p.qty;
-      var save = p.qty * compare - total;
+      var t = AMW.totals([{ qty: p.qty }]);
+      var save = t.displaySave;
       return '' +
         '<article class="offer' + (p.hot ? " offer--hot" : "") + '">' +
           (p.hot ? '<span class="offer__flag">الأكثر طلبًا</span>' : "") +
@@ -225,9 +235,10 @@
           '<p class="offer__sub">' + p.sub + "</p>" +
           '<p class="offer__price"><b>' + AMW.formatNum(unit) + "</b><span>" + CFG.currency + " / القطعة</span>" +
             '<s class="offer__was">' + AMW.formatNum(compare) + "</s></p>" +
-          '<p class="offer__total">الإجمالي: <b>' + AMW.formatNum(total) + " " + CFG.currency + "</b></p>" +
+          '<p class="offer__total">الإجمالي: <b>' + AMW.formatNum(total) + " " + CFG.currency + "</b>" +
+            (save > 0 ? ' <s class="offer__total-was">بدل ' + AMW.formatNum(t.saveBasisTotal) + " " + CFG.currency + "</s>" : "") + "</p>" +
           (save > 0
-            ? '<p class="offer__save">توفير ' + AMW.formatNum(save) + " " + CFG.currency + "</p>"
+            ? '<p class="offer__save">' + t.saveLabel + "</p>"
             : '<p class="offer__save offer__save--muted">السعر الأساسي</p>') +
           '<button class="btn ' + (p.hot ? "btn--dark" : "btn--ghost") + ' btn--block" type="button" data-offer-qty="' + p.qty + '">اختار العرض</button>' +
         "</article>";
@@ -305,9 +316,10 @@
     $("#sumCount").textContent = t.count + " قطعة";
     $("#sumUnit").innerHTML = AMW.formatNum(t.unit) + " " + CFG.currency +
       ' <s class="was" id="sumUnitWas">' + AMW.formatNum(t.compareAt) + " " + CFG.currency + "</s>";
-    $("#sumBase").textContent = AMW.formatNum(t.base) + " " + CFG.currency;
-    $("#sumSave").textContent = t.savings > 0 ? "−" + AMW.formatNum(t.savings) + " " + CFG.currency : "0 " + CFG.currency;
-    $("#sumTotal").textContent = AMW.formatNum(t.total) + " " + CFG.currency;
+    $("#sumBase").textContent = AMW.formatNum(t.saveBasisTotal) + " " + CFG.currency;
+    $("#sumSave").textContent = t.displaySave > 0 ? "−" + AMW.formatNum(t.displaySave) + " " + CFG.currency : "0 " + CFG.currency;
+    $("#sumTotal").innerHTML = AMW.formatNum(t.total) + " " + CFG.currency +
+      (t.displaySave > 0 ? ' <span class="save-tag save-tag--sm">' + t.saveLabel + "</span>" : "");
 
     $$("[data-inc]", body).forEach(function (b) {
       b.addEventListener("click", function () {
@@ -363,8 +375,8 @@
         '<div><span>عدد القطع</span><b>' + t.count + "</b></div>" +
         '<div><span>سعر القطعة</span><b>' + AMW.formatNum(t.unit) + " " + CFG.currency +
           ' <s class="was">' + AMW.formatNum(t.compareAt) + " " + CFG.currency + "</s></b></div>" +
-        '<div><span>السعر قبل الخصم</span><b>' + AMW.formatNum(t.compareTotal) + " " + CFG.currency + "</b></div>" +
-        (t.savings > 0 ? '<div class="review__save"><span>التوفير</span><b>−' + AMW.formatNum(t.savings) + " " + CFG.currency + "</b></div>" : "") +
+        '<div><span>' + (t.count > 1 ? "شراء منفصل" : "السعر قبل الخصم") + "</span><b>" + AMW.formatNum(t.saveBasisTotal) + " " + CFG.currency + "</b></div>" +
+        (t.displaySave > 0 ? '<div class="review__save"><span>' + t.saveLabel + "</span><b>−" + AMW.formatNum(t.displaySave) + " " + CFG.currency + "</b></div>" : "") +
         '<div class="review__grand"><span>الإجمالي</span><b>' + AMW.formatNum(t.total) + " " + CFG.currency + "</b></div>" +
       "</div>";
   }
@@ -847,7 +859,7 @@
       '<ul class="done__items">' + rows + '</ul>' +
       '<div class="done__row"><span>عدد القطع</span><b>' + t.count + '</b></div>' +
       '<div class="done__row"><span>سعر القطعة</span><b>' + AMW.formatNum(t.unit) + ' ' + CFG.currency + '</b></div>' +
-      (t.savings > 0 ? '<div class="done__row"><span>التوفير</span><b>' + AMW.formatNum(t.savings) + ' ' + CFG.currency + '</b></div>' : '') +
+      (t.displaySave > 0 ? '<div class="done__row"><span>التوفير</span><b>' + t.saveLabel + '</b></div>' : '') +
       '<div class="done__row done__row--total"><span>الإجمالي</span><b>' + AMW.formatNum(t.total) + ' ' + CFG.currency + '</b></div>' +
       '<div class="done__row"><span>الاسم</span><b>' + customer.name + '</b></div>' +
       '<div class="done__row"><span>الموبايل</span><b class="latin">' + customer.phone + '</b></div>' +

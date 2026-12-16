@@ -45,6 +45,17 @@
     var compareAt = compareAtPrice();
     var compareTotal = count * compareAt;
     var total = count * unit;
+    /* التوفير المعروض: القطعة الواحدة بتتقارن بالسعر الأصلي 1,200،
+       ومن قطعتين وطالع بتتقارن بشراء نفس الكمية بسعر القطعة الواحدة (base). */
+    var basePrice = unitPrice(1);
+    var singleTotal = count * basePrice;
+    var saveVsSingle = Math.max(0, singleTotal - total);
+    var displaySave = count === 1 ? Math.max(0, compareAt - unit) : saveVsSingle;
+    var saveBasisTotal = count === 1 ? compareAt : singleTotal;
+    var saveLabel = count === 1
+      ? "توفر " + formatNum(displaySave) + " ج"
+      : "توفر " + formatNum(displaySave) + " ج عن شراء " +
+        (count === 2 ? "قطعتين منفصلين" : count + " قطع منفصلة");
     return {
       count: count,
       unit: unit,
@@ -53,6 +64,11 @@
       base: compareTotal,
       total: total,
       savings: Math.max(0, compareTotal - total),
+      displaySave: displaySave,
+      saveBasisTotal: saveBasisTotal,
+      saveLabel: displaySave > 0 ? saveLabel : "",
+      singleTotal: singleTotal,
+      basePrice: basePrice,
       discountPct: compareTotal > 0 ? Math.round(((compareTotal - total) / compareTotal) * 100) : 0
     };
   }
@@ -115,8 +131,9 @@
     out.push("🏷️ *سعر القطعة:* " + formatNum(t.unit) + " " + (c.currency || "ج") +
       (t.compareAt > t.unit ? " (بدل " + formatNum(t.compareAt) + " " + (c.currency || "ج") + ")" : ""));
     if (t.savings > 0) {
-      out.push("🧾 *السعر قبل الخصم:* " + formatNum(t.compareTotal || t.base) + " " + (c.currency || "ج"));
-      out.push("🎁 *التوفير:* " + formatNum(t.savings) + " " + (c.currency || "ج"));
+      out.push("🧾 *سعر الشراء منفصل:* " + formatNum(t.saveBasisTotal || t.compareTotal || t.base) + " " + (c.currency || "ج"));
+      out.push("🎁 *التوفير:* " + formatNum(t.displaySave || t.savings) + " " + (c.currency || "ج") +
+        (t.count > 1 ? " (عن شراء " + t.count + " قطع منفصلة)" : " (بدل " + formatNum(t.compareAt) + " " + (c.currency || "ج") + ")"));
     }
     out.push("✅ *الإجمالي النهائي:* " + formatNum(t.total) + " " + (c.currency || "ج"));
     out.push("");
