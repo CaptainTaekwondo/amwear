@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>window.__BUILD="20261216231443";</script>
+<script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
+<script>try{if(localStorage.getItem("amwear.theme")!=="night")document.documentElement.dataset.theme="day";}catch(e){document.documentElement.dataset.theme="day";}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AM WEAR — بوابة المسوّق</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="صفحة تسجيل أوردرات المسوّقين.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/fav-32.png">
+<link rel="apple-touch-icon" href="assets/img/fav-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap');
+:root{--paper:#0A0A0A;--card:#101010;--ink:#F2F0EA;--muted:#807C74;--gold:#FCC400;--gold-deep:#FCB800;
+--rule:rgba(242,240,234,.14);--rule-strong:rgba(242,240,234,.28);--pad:clamp(18px,4vw,48px);--r:2px;
+--gold-btn:#FCC400;--field:#0b0b0a;--bar-bg:rgba(8,8,8,.96);--sum-border:rgba(252,196,0,.4);--sum-bg:rgba(252,196,0,.06);--ok:#3fbf7f;--err:#e0322f;
+--disp:'Noto Kufi Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,sans-serif}
+:root[data-theme="day"]{--gold-btn:#FCC400;--paper:#fff;--card:#faf8f2;--ink:#0b0b0b;--muted:#575044;--gold:#715500;--gold-deep:#5c4500;--rule:rgba(62,44,12,.19);--rule-strong:rgba(62,44,12,.52);--field:#fff;--bar-bg:rgba(255,255,255,.96);--sum-border:rgba(113,85,0,.45);--sum-bg:rgba(252,196,0,.16);--ok:#1c6b45;--err:#a22921;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);overflow-x:clip}
+body{font-family:var(--body);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 var(--pad) 60px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;border-bottom:1px solid var(--rule);padding-inline:var(--pad);background:var(--bar-bg);position:sticky;top:0;z-index:20}
+.bar b{font-family:var(--disp);letter-spacing:.22em;font-size:14px;display:flex;align-items:center;gap:9px;white-space:nowrap;flex:0 0 auto}
+.bar img{width:26px;height:26px;border-radius:50%}
+.bar span{font-size:12px;color:var(--muted);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.card{border:1px solid var(--rule);background:var(--card);border-radius:var(--r);padding:16px;margin-top:16px}
+h1{font-size:22px;margin:22px 0 4px}
+h2{font-size:15px;color:var(--gold);margin:0 0 10px}
+p.sub{color:var(--muted);font-size:13.5px;margin:0 0 4px}
+label{display:block;font-size:11.5px;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule-strong);border-radius:var(--r);background:var(--field);color:var(--ink);font:inherit;font-weight:500}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.colors{display:flex;gap:8px}
+.colors button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:1.5px solid var(--rule-strong);background:var(--field);color:var(--ink);font:inherit;font-weight:700;font-size:13px;border-radius:var(--r);cursor:pointer}
+.colors button.is-on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(252,196,0,.3)}
+.colors img{width:30px;height:30px;object-fit:cover;border-radius:4px}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sizes button{padding:9px 4px;border:1.5px solid var(--rule-strong);background:transparent;color:var(--ink);font:inherit;font-weight:700;border-radius:var(--r);cursor:pointer;line-height:1.35}
+.sizes button b{display:block;font-family:var(--disp);font-size:14px}
+.sizes button span{display:block;font-size:10px;color:var(--muted);font-weight:400}
+.sizes button.is-on{border-color:var(--gold);background:rgba(252,196,0,.1)}
+.sizes button.is-on span{color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border:0;border-radius:var(--r);background:var(--gold-btn);color:#141310;font:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-top:16px}
+.btn--ghost{background:transparent;border:1.5px solid var(--rule-strong);color:var(--ink)}
+.fmsg{min-height:20px;font-size:13px;font-weight:700;margin:8px 0 0}
+.fmsg.err{color:var(--err)}.fmsg.ok{color:var(--ok)}
+.hide{display:none!important}
+.sum{border:1px solid var(--sum-border);background:var(--sum-bg);border-radius:var(--r);padding:12px;margin-top:14px;font-size:13.5px}
+.sum b{color:var(--gold)}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.theme-btn{flex:0 0 auto;background:transparent;border:1.5px solid var(--rule-strong);color:var(--ink);font:700 12px var(--body);padding:6px 10px;border-radius:var(--r);cursor:pointer;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="bar"><b><img src="assets/img/amwear-mark.png" alt="">AM WEAR</b><span id="whoami">بوابة المسوّق</span><button class="theme-btn" id="themeBtn" type="button" aria-pressed="true">لوك تاني</button></div>
+
+<div class="wrap">
+  <!-- بوابة الكود -->
+  <div id="gate">
+    <h1>بوابة المسوّق</h1>
+    <p class="sub">اكتب كود المسوّق بتاعك عشان تدخل وتسجل أوردر.</p>
+    <div class="card">
+      <label>كود المسوّق</label>
+      <input id="codeInput" placeholder="مثال: AHMED" autocomplete="off" style="text-transform:uppercase">
+      <button class="btn" id="codeBtn">دخول</button>
+      <p class="fmsg" id="gateMsg"></p>
+    </div>
+    <p class="note">الكود بيتحدد من الكابتن. لو مش معاك كود، كلّمه.</p>
+  </div>
+
+  <!-- فورم الأوردر -->
+  <div id="app" class="hide">
+    <h1>تسجيل أوردر</h1>
+    <p class="sub">اكتب بيانات العميل، اختار اللون والمقاس، وحدد سعر البيع.</p>
+
+    <div class="card">
+      <h2>بيانات العميل</h2>
+      <div class="row">
+        <div><label>اسم العميل</label><input id="cName" autocomplete="off"></div>
+        <div><label>رقم الموبايل</label><input id="cPhone" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <div class="row">
+        <div><label>منطقة التوصيل</label><select id="cGov"></select><small>التوصيل حالياً في المحلة الكبرى وسمنود وطنطا وأبو علي بس.</small></div>
+        <div><label>سعر البيع (ج)</label><input id="cPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="مثال: 799"></div>
+      </div>
+      <label>العنوان بالتفصيل</label>
+      <textarea id="cAddr" rows="2"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>اللون والمقاس</h2>
+      <label>اللون</label>
+      <div class="colors" id="colors"></div>
+      <label>المقاس</label>
+      <div class="sizes" id="sizes"></div>
+    </div>
+
+    <div class="sum" id="sumBox">اختار اللون والمقاس واكتب السعر عشان يظهر الملخص.</div>
+
+    <button class="btn" id="sendBtn">تسجيل الأوردر</button>
+    <p class="fmsg" id="fmsg"></p>
+    <div class="card hide" id="done"><h3 style="color:var(--gold)">تم تسجيل الأوردر ✓</h3><p id="doneTxt" style="margin:6px 0 0;font-size:14px"></p></div>
+    <button class="btn btn--ghost" id="againBtn" style="display:none">تسجيل أوردر تاني</button>
+  </div>
+</div>
+
+<script src="assets/shop/store.js"></script>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbwuTycx5OagPzfmwlE4c7TCTlHKKh613zKg4IISZqbHUNnJqVr5Prtj4frl1EBGwQSASA/exec";
+const CODE_KEY = "amwear.repcode";
+const AMW = {
+  colors:[{id:"white",name:"أبيض"},{id:"black",name:"أسود"}],
+  sizes:["L","XL","2XL","3XL"],
+  sizeW:{L:"٦٠–٧٠ كجم",XL:"٧٠–٨٠ كجم","2XL":"٨٠–٩٠ كجم","3XL":"٩٠–١٠٠ كجم"},
+  img:(c) => `assets/img/model/boy-${c}-front.jpg`
+};
+const GOVS = ["المحلة الكبرى","سمنود","طنطا","أبو علي"];
+const fmt = n => Number(n).toLocaleString("en-US");
+const $ = id => document.getElementById(id);
+
+let rep = { code:"", name:"", mode:"fixed", value:0 };
+let state = { color:"black", size:null };
+let token = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+const api = async (body) => {
+  const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body), cache:"no-store"});
+  return r.json();
+};
+
+function renderColors(){
+  $("colors").innerHTML = AMW.colors.map(c =>
+    `<button type="button" data-c="${c.id}" class="${state.color===c.id?"is-on":""}"><img src="${AMW.img(c.id)}" alt="" loading="lazy">${c.name}</button>`).join("");
+}
+function renderSizes(){
+  $("sizes").innerHTML = AMW.sizes.map(s =>
+    `<button type="button" data-s="${s}" class="${state.size===s?"is-on":""}"><b dir="ltr">${s}</b><span>${AMW.sizeW[s]}</span></button>`).join("");
+}
+function renderSum(){
+  const price = parseFloat($("cPrice").value) || 0;
+  const col = AMW.colors.find(c => c.id === state.color).name; const fee=SHOP.fee($("cGov").value);
+  let commission = 0;
+  if (price > 0) commission = rep.mode === "percent" ? Math.round(price * rep.value / 100) : rep.value;
+  $("sumBox").innerHTML = `القطعة: ${col} · ${state.size || "اختار المقاس"} · السعر <b>${price ? fmt(price) + " ج" : "—"}</b><br>`
+    + `الكود: <b dir="ltr">${rep.code}</b> · عمولتك على الأوردر: <b>${fmt(commission)} ج</b>`
+    + (rep.mode === "percent" ? ` <span style="color:var(--muted)">(${rep.value}% من سعر البيع)</span>` : ` <span style="color:var(--muted)">(ثابت للأوردر)</span>`) + (fee===null?"":`<br>التوصيل: ${fee===0?"مجاني":SHOP.money(fee)} · الإجمالي: ${SHOP.money(price+fee)}`);
+}
+$("colors").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if(!b) return; state.color = b.dataset.c; renderColors(); renderSum(); });
+$("sizes").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if(!b) return; state.size = b.dataset.s; renderSizes(); renderSum(); });
+$("cPrice").addEventListener("input", renderSum);
+
+$("cGov").addEventListener("change",renderSum);SHOP.catalog().then(renderSum).catch(()=>{});
+$("cGov").innerHTML = `<option value="">اختار المنطقة</option>` + GOVS.map(g => `<option value="${g}">${g}</option>`).join("") + `<option value="" disabled>باقي المناطق — قريبًا</option>`;
+
+function enter(code){
+  rep = { code, name: rep.name || "", mode: rep.mode || "fixed", value: rep.value || 0 };
+  $("gate").classList.add("hide");
+  $("app").classList.remove("hide");
+  $("whoami").textContent = "مسوّق: " + code + (rep.name ? " · " + rep.name : "");
+  renderColors(); renderSizes(); renderSum();
+}
+
+$("codeBtn").addEventListener("click", async () => {
+  const code = ($("codeInput").value || "").trim().toUpperCase();
+  const msg = $("gateMsg");
+  if (!/^[A-Z0-9_-]{2,20}$/.test(code)) { msg.className = "fmsg err"; msg.textContent = "اكتب كود صحيح."; return; }
+  $("codeBtn").disabled = true; $("codeBtn").textContent = "جارٍ التحقق...";
+  try{
+    const r = await api({ action:"affCheck", code });
+    if (r && r.ok) {
+      rep = { code: r.code, name: r.name || "", mode: r.mode, value: r.value };
+      try { localStorage.setItem(CODE_KEY, code); } catch(e){}
+      msg.className = "fmsg"; msg.textContent = "";
+      enter(code);
+    } else {
+      msg.className = "fmsg err";
+      msg.textContent = "الكود مش موجود. راجع الكود مع الكابتن.";
+    }
+  }catch(e){ msg.className = "fmsg err"; msg.textContent = "مش قادر أوصل للسيرفر."; }
+  $("codeBtn").disabled = false; $("codeBtn").textContent = "دخول";
+});
+
+$("sendBtn").addEventListener("click", async () => {
+  const msg = $("fmsg");
+  const name = $("cName").value.trim(), phone = $("cPhone").value.replace(/\D/g,""), gov = $("cGov").value,
+        addr = $("cAddr").value.trim(), price = parseFloat($("cPrice").value);
+  if (name.length < 3) { msg.className="fmsg err"; msg.textContent="اكتب اسم العميل كامل."; return; }
+  if (!/^01[0125][0-9]{8}$/.test(phone)) { msg.className="fmsg err"; msg.textContent="رقم الموبايل مش صح."; return; }
+  if (!GOVS.includes(gov)) { msg.className="fmsg err"; msg.textContent="اختار المنطقة."; return; }
+  if (addr.length < 10) { msg.className="fmsg err"; msg.textContent="العنوان ناقص."; return; }
+  if (!state.size) { msg.className="fmsg err"; msg.textContent="اختار المقاس."; return; }
+  if (!(price > 0)) { msg.className="fmsg err"; msg.textContent="اكتب سعر البيع."; return; }
+
+  const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "جارٍ التسجيل...";
+  msg.className = "fmsg"; msg.textContent = "";
+  const colName = AMW.colors.find(c => c.id === state.color).name;
+  try{
+    const r = await api({
+      action:"order", token, ref: rep.code, path:"direct",
+      name, phone, gov, address: addr, note: "أوردر مسوّق",
+      size: state.size, color: colName,
+      items:[{ size: state.size, qty: 1, color: colName }],
+      qty: 1, unit: price, total: price
+    });
+    if (r && r.ok) {
+      token = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      $("done").classList.remove("hide");
+      $("doneTxt").textContent = `رقم الأوردر ${r.orderNo} — الإجمالي ${fmt(r.total)} ج. المخزون المتبقي ${fmt(r.stock)} قطعة.`;
+      $("againBtn").style.display = "flex";
+      $("cName").value = ""; $("cPhone").value = ""; $("cAddr").value = ""; $("cPrice").value = "";
+      $("cGov").value = ""; state.size = null; renderSizes(); renderSum();
+    } else {
+      msg.className = "fmsg err";
+      msg.textContent = (r && r.message) ? r.message : "مش قادر أسجل الأوردر — جرّب تاني.";
+    }
+  }catch(e){ msg.className = "fmsg err"; msg.textContent = "الشبكة واقفة — جرّب تاني."; }
+  btn.disabled = false; btn.textContent = "تسجيل الأوردر";
+});
+$("againBtn").addEventListener("click", () => { $("done").classList.add("hide"); $("againBtn").style.display = "none"; });
+
+/* دخول تلقائي لو الكود محفوظ */
+(function(){
+  let saved = "";
+  try { saved = localStorage.getItem(CODE_KEY) || ""; } catch(e){}
+  if (saved) {
+    api({ action:"affCheck", code: saved }).then(r => {
+      if (r && r.ok) { rep = { code:r.code, name:r.name||"", mode:r.mode, value:r.value }; enter(r.code); }
+    }).catch(()=>{});
+  }
+})();
+</script>
+<script>(function(){var tb=document.getElementById('themeBtn'),root=document.documentElement;var sync=function(){if(tb)tb.setAttribute('aria-pressed',String(root.dataset.theme==='day'));};sync();if(tb)tb.onclick=function(){var day=root.dataset.theme!=='day';if(day)root.dataset.theme='day';else delete root.dataset.theme;try{localStorage.setItem('amwear.theme',day?'day':'night');}catch(e){}sync();};})();</script>
+</body>
+</html>

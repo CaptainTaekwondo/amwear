@@ -12,6 +12,22 @@ async function home(){
  $('#catalog').innerHTML=products.map(p=>`<article class="product"><a class="photo" href="${E(S.url(p))}"><img src="${E(pic(p))}" alt="${E(p.name)}" referrerpolicy="no-referrer"></a><div class="cardbody"><h2>${E(p.name)}</h2><p class="price"><strong>${M(p.price)}</strong>${p.was?`<s>${M(p.was)}</s>`:''}</p><a class="btn" href="${E(S.url(p))}">شوف المنتج</a></div></article>`).join('');
  }catch(e){msg.textContent='تعذر تحميل المنتجات دلوقتي. جرّب تحديث الصفحة.';}
  paintCounters();
+ refBox();
+}
+function refBox(){
+ const box=$('#refbox'),toggle=$('#refToggle'),panel=$('#refPanel'),input=$('#refInput'),save=$('#refSave'),msg=$('#refMsg');
+ if(!box)return;
+ const paint=()=>{const code=S.ref();if(code){msg.className='refbox__msg ok';msg.textContent='كود المسوّق: '+code+' ✓';panel.hidden=true;toggle.setAttribute('aria-expanded','false');}else{msg.className='refbox__msg';msg.textContent='';}};
+ paint();
+ toggle.onclick=()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)input.focus();};
+ save.onclick=async()=>{const code=input.value.trim().toUpperCase();
+  if(!/^[A-Z0-9_-]{2,20}$/.test(code)){msg.className='refbox__msg err';msg.textContent='اكتب الكود صح.';return;}
+  save.disabled=true;msg.className='refbox__msg';msg.textContent='بنأكد الكود…';
+  try{const r=await S.request('affCheck',{code});
+   if(r&&r.ok){S.setRef(code);input.value='';paint();}
+   else{msg.className='refbox__msg err';msg.textContent='الكود مش موجود. راجع الكود مع الكابتن.';}
+  }catch(e){msg.className='refbox__msg err';msg.textContent='مش قادر أوصل للسيرفر. جرّب تاني.';}
+  finally{save.disabled=false;}};
 }
 async function paintCounters(){
  const box=$('#counters');if(!box)return;

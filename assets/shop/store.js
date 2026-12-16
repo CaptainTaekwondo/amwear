@@ -9,6 +9,7 @@ const safeImg=v=>{const s=String(v||'');return (/^assets\/img\/[A-Za-z0-9_/.-]+$
 const fmt=n=>Number(n).toLocaleString('en-US'), money=n=>fmt(n)+' ج';
 const swissRef=new URL(location.href).searchParams.get('ref');if(swissRef&&/^[A-Z0-9_-]{2,20}$/i.test(swissRef))try{localStorage.setItem('amwear.ref',swissRef.toUpperCase());}catch(e){}
 function ref(){try{return localStorage.getItem('amwear.ref')||'';}catch(e){return '';}}
+function setRef(code){var c=String(code||'').trim().toUpperCase();if(!/^[A-Z0-9_-]{2,20}$/.test(c))return false;try{localStorage.setItem('amwear.ref',c);return true;}catch(e){return false;}}
 function readCart(){
  const newer=val(localStorage,KEY);if(Array.isArray(newer))return newer.filter(x=>x&&typeof x.code==='string'&&typeof x.size==='string'&&typeof x.color==='string'&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=30);
  const old=val(localStorage,OLD), moved=Array.isArray(old)?old.filter(x=>x&&['L','XL','2XL','3XL'].includes(x.size)&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=30).map(x=>({code:SWISS,name:'الترنج السويسري',size:x.size,color:String(x.img||'').includes('-white-')?'أبيض':'أسود',qty:x.qty,img:safeImg(x.img)})):[];
@@ -71,5 +72,5 @@ function paintPromoClock(){const el=document.querySelector('[data-promo-clock]')
 }
 function showClock(){paintPromoClock();if(!document.querySelector('[data-promo-clock]'))return;setInterval(paintPromoClock,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){paintPromoClock();request('promoClock').then(r=>{if(r.ok)applyPromoClock(r.end);}).catch(()=>{});}});}
 function launch(){setTimeout(visitOnce,1200);showClock();const count=document.querySelector('[data-cart-count]');if(count){const paint=()=>count.textContent=qty(readCart());paint();window.addEventListener('shopcart',paint);window.addEventListener('storage',paint);}toggleTheme(document.querySelector('[data-theme-toggle]'));}
-window.SHOP={SWISS,esc,safeImg,fmt,money,readCart,writeCart,qty,add,request,catalog,fee,url,group,ref,token,device,count,counters,visitOnce,storeReceipt,receipt,receiptLink,reviews,launch};
+window.SHOP={SWISS,esc,safeImg,fmt,money,readCart,writeCart,qty,add,request,catalog,fee,url,group,ref,setRef,token,device,count,counters,visitOnce,storeReceipt,receipt,receiptLink,reviews,launch};
 })();

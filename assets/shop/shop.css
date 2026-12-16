@@ -16,3 +16,12 @@
 .trust-badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0}
 .trust-badges li{display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--border);background:var(--panel);font-size:13px;color:var(--text)}
 .trust-badges li::before{content:"✓";color:var(--accent);font-weight:800}
+.refbox{margin:18px 0 0;padding:14px;border:1px solid var(--border);background:var(--panel)}
+.refbox__toggle{background:none;border:0;padding:0;color:var(--accent);font:700 14px var(--sans);text-decoration:underline;cursor:pointer}
+.refbox__panel{display:grid;gap:8px;margin-top:12px}
+.refbox__panel label{font-size:13px;color:var(--muted)}
+.refbox__panel input{width:100%;max-width:260px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);padding:8px 10px}
+.refbox__panel .btn{width:max-content}
+.refbox__msg{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:0}
+.refbox__msg.ok{color:var(--accent);font-weight:700}
+.refbox__msg.err{color:var(--err);font-weight:700}
