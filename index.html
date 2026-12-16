@@ -46,22 +46,32 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .bar__cart{background:var(--ink);color:var(--gold-ink);border-color:var(--ink)}
 .logo-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden}
 .heroTrack{position:relative;height:auto}
-.hero{position:relative;min-height:100svh;padding-top:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;background:var(--hero);overflow:hidden}
-.hero__film{position:absolute;inset:0;z-index:0}
-.hero__film img,.hero__film video{width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:.92}
-.hero__film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.85) 100%)}
-.hero__nav{display:none;position:relative;z-index:2;align-items:center;justify-content:space-between;padding:22px var(--pad) 0}
-.hero__mark{display:flex;align-items:center;gap:12px}
-.hero__logo{width:38px;height:38px;border:1px solid rgba(255,255,255,.35)}
-.hero__mark-tx{display:flex;flex-direction:column;line-height:1.1;font-family:var(--disp);font-weight:800;font-size:14px;letter-spacing:.24em}
-.hero__mark-tx i{font-style:normal;font-family:var(--body);font-weight:400;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.72);margin-top:5px}
-.hero__nav nav{display:flex;gap:26px}
-.hero__nav nav a{font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.78);font-weight:500}
-.hero__nav nav a:hover{color:#fff}
-.hero__body{position:relative;z-index:2;align-self:end;padding:0 var(--pad) clamp(28px,6vh,72px);max-width:min(760px,100%);width:100%}
-.hero__line{font-family:var(--disp);font-weight:700;font-size:clamp(26px,3.6vw,46px);line-height:1.28;margin:14px 0 10px;overflow-wrap:break-word}
-.hero__sub{font-size:clamp(14px,1.2vw,16.5px);color:rgba(255,255,255,.74);max-width:46ch;margin:0 0 22px;font-weight:300;line-height:1.9}
-.hero__cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;background:#080808;padding-top:60px}
+.hero__bg{position:absolute;inset:0;z-index:0}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.55;filter:saturate(.9)}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,6,.72) 0%,rgba(6,6,6,.86) 55%,rgba(6,6,6,.97) 100%)}
+.hero__body{position:relative;z-index:2;grid-column:1;align-self:center;padding:clamp(24px,4vh,56px) clamp(20px,4vw,64px) clamp(24px,4vh,56px) clamp(20px,4vw,56px);max-width:760px;width:100%}
+.hero__line{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.6vw,76px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 14px;overflow-wrap:anywhere}
+.hero__line em{font-style:normal;color:var(--gold)}
+.hero__line .out{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.78)}
+.hero__sub{font-size:clamp(14px,1.2vw,16.5px);color:rgba(255,255,255,.72);max-width:44ch;margin:0 0 24px;font-weight:300;line-height:1.9}
+.hero__cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:4}
+.hero__price{font-family:var(--disp);font-weight:800;font-size:clamp(26px,2.6vw,34px)}
+.hero__price small{font-family:var(--body);font-weight:400;font-size:12px;color:var(--muted);display:block;letter-spacing:.08em;margin-top:2px;padding-inline-end:6px}
+.hero__cut{position:absolute;z-index:3;bottom:0;left:0;height:calc(100svh - 64px);width:min(46vw,640px);display:flex;align-items:flex-end;justify-content:center;pointer-events:none;overflow:hidden}
+.hero__cut img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom center}
+.marquee{overflow:hidden;border-block:1px solid var(--rule);background:#0a0a0a}
+.marquee__track{display:flex;align-items:center;gap:26px;padding:11px 0;white-space:nowrap;width:max-content;will-change:transform}
+.marquee span{font-family:var(--disp);font-weight:700;font-size:11.5px;letter-spacing:.32em;color:rgba(255,255,255,.82)}
+.marquee i{font-style:normal;color:var(--gold);font-size:11px}
+@media(prefers-reduced-motion:no-preference){
+  .marquee__track{animation:mq 32s linear infinite}
+  .hero__line{animation:riseIn .5s ease both}
+  .hero__cut img{animation:cutIn .5s ease both}
+  @keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
+  @keyframes riseIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+  @keyframes cutIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+}
 .hero__price{font-family:var(--disp);font-weight:800;font-size:clamp(26px,2.6vw,34px)}
 .hero__price small{font-family:var(--body);font-weight:400;font-size:12px;color:var(--muted);display:block;letter-spacing:.08em;margin-top:2px}
 .hero__word{display:none}
@@ -239,6 +249,14 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .fab:hover{border-color:var(--gold)}
 /* ===== موبايل ===== */
 @media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:52px}
+  .hero__bg{display:none}
+  .hero__body{align-self:start;padding:clamp(14px,3vh,28px) var(--pad) 40vh}
+  .hero__line{font-size:clamp(28px,8.6vw,40px);line-height:1.08}
+  .hero__cta{gap:12px}
+  .hero__cut{height:52vh;width:min(94vw,470px);left:50%;transform:translateX(-50%);overflow:hidden}
+  .hero__cut{width:min(86vw,430px);left:50%;transform:translateX(-50%)}
+  .hero__cut img{transform:none}
   .product{grid-template-columns:1fr;padding-top:clamp(28px,6vw,56px);gap:22px}
   .product.is-on{grid-template-columns:1fr}
   .product__stage{aspect-ratio:4/5}
@@ -265,11 +283,6 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .buybar .btn{height:44px;padding:0 22px;font-size:13px}
 @media(min-width:901px){
   .buybar{display:none!important}
-  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr;align-items:center;gap:0}
-  .hero__film{position:relative;inset:auto;grid-area:1 / 2 / 2 / 3;height:100svh;min-height:100svh;min-width:0;overflow:hidden;display:block;align-self:stretch;background:url("assets/img/model/couples.jpg") center right/contain no-repeat}
-  .hero__film img{display:none}
-  .hero__film::after{display:none}
-  .hero__body{grid-column:1;grid-row:1;align-self:center;max-width:620px;padding-inline:clamp(32px,5vw,80px)}
   .product__stage{aspect-ratio:auto;height:min(76vh,780px)}
   .product__stage img{object-position:center bottom}
 }
@@ -306,17 +319,10 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 </div>
 
 <section class="hero" id="top">
-  <div class="hero__film" id="film">
-    <video id="filmVideo" muted playsinline preload="none" poster="assets/img/model/couples.jpg" aria-hidden="true"></video>
-    <img id="filmImg" src="assets/img/model/couples.jpg" alt="الترنج السويسري من AM WEAR" width="1198" height="1280" fetchpriority="high">
-  </div>
-  <div class="hero__nav">
-    <span class="hero__mark"><span class="logo-badge hero__logo"><img src="assets/img/amwear-mark.png" alt="AM WEAR" width="38" height="38"></span><span class="hero__mark-tx">AM WEAR<i>هدوم لاعيبة · المحلة</i></span></span>
-    <nav><a href="#product">المنتج</a><a href="#brand">إحنا مين</a><a href="#spec">المواصفات</a><a href="#reviews">آراء العملاء</a><a href="#order">اطلب</a></nav>
-  </div>
+  <div class="hero__bg" aria-hidden="true"><img src="assets/img/model/couples.jpg" alt=""></div>
   <div class="hero__body">
     <p class="eyebrow">DROP 001 — 2026 · <b>SWISS DESIGN</b></p>
-    <h1 class="hero__line">الترنج السويسري.<br>خفيف، دافي، وبيتحرك معاك.</h1>
+    <h1 class="hero__line">الترنج <em>السويسري</em>.<br><span class="out">خفيف</span>، دافي، وبيتحرك معاك.</h1>
     <p class="hero__sub">قطعتين — جاكيت وبنطلون — بخامة وتر بروف ووش سويسري. بتتلبس في التمرين وفي الخروج، ومش بتحتاج تتدلع عليها.</p>
     <div class="hero__cta">
       <span class="hero__price">٩٩٩ ج<small>للقطعة · بدل ١٢٠٠</small></span>
@@ -324,7 +330,17 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <a class="btn btn--ghost" href="#order">اطلب الآن</a>
     </div>
   </div>
+  <div class="hero__cut" aria-hidden="true"><img src="assets/img/model/boy-white-front.png" alt=""></div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>AM WEAR</span><i>·</i><span>SWISS DESIGN</span><i>·</i><span>DROP 001</span><i>·</i>
+    <span>AM WEAR</span><i>·</i><span>SWISS DESIGN</span><i>·</i><span>DROP 001</span><i>·</i>
+    <span>AM WEAR</span><i>·</i><span>SWISS DESIGN</span><i>·</i><span>DROP 001</span><i>·</i>
+    <span>AM WEAR</span><i>·</i><span>SWISS DESIGN</span><i>·</i><span>DROP 001</span><i>·</i>
+  </div>
+</div>
 
 <section class="product" id="product" aria-labelledby="pName">
   <div class="product__media">
@@ -630,14 +646,15 @@ document.getElementById("pSave").textContent = t1.label;
 const film = document.getElementById("film");
 const video = document.getElementById("filmVideo"), filmImg = document.getElementById("filmImg");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (AMW.heroVideo) {
+if (AMW.heroVideo && video && film) {
   video.src = AMW.heroVideo;
   video.addEventListener("loadeddata", () => film.classList.add("has-video"));
   video.addEventListener("error", () => film.classList.remove("has-video"));
 }
 function onScroll(){
   const y = window.scrollY;
-  if (!reduce && film) film.style.transform = window.matchMedia("(min-width:901px)").matches ? "none" : `translate3d(0,${(y*0.12).toFixed(1)}px,0)`;
+  const hb = document.querySelector(".hero__bg img");
+  if (!reduce && hb && y < window.innerHeight * 1.2) hb.style.transform = `translate3d(0,${Math.min(y * 0.06, 26).toFixed(1)}px,0) scale(1.03)`;
   const bar = document.getElementById("bar");
   if (bar) bar.classList.toggle("is-on", y > 40);
 }
