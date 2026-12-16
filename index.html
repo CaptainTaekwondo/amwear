@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="AM WEAR">
 <meta property="og:title" content="AM WEAR — الترنج السويسري | Drop 001">
 <meta property="og:description" content="الترنج السويسري من AM WEAR — 999 ج للقطعة، 899 من قطعتين، 799 من 3 قطع. الدفع عند الاستلام.">
-<meta property="og:image" content="https://captaintaekwondo.github.io/amwear/assets/img/model/couples.jpg">
+<meta property="og:image" content="https://captaintaekwondo.github.io/amwear/assets/img/model/couples-white.jpg">
 <meta property="og:url" content="https://captaintaekwondo.github.io/amwear/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/fav-32.png">
@@ -374,7 +374,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 </div>
 
 <section class="hero" id="top">
-  <div class="hero__bg" aria-hidden="true"><img src="assets/img/model/couples.jpg" alt=""></div>
+  <div class="hero__bg" aria-hidden="true"><img src="assets/img/model/couples-white.jpg" alt=""></div>
   <div class="hero__body">
     <p class="eyebrow">DROP 001 — 2026 · <b>SWISS DESIGN</b></p>
     <h1 class="hero__line">الترنج <em>السويسري</em>.<br><span class="out">خفيف</span>، دافي، وبيتحرك معاك.</h1>
@@ -403,7 +403,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
     <img id="pImg" src="assets/img/model/boy-white-front.jpg" alt="الترنج السويسري — ولد، أبيض" draggable="false" fetchpriority="high">
     <img id="pImgB" src="assets/img/model/boy-white-back.jpg" alt="الترنج السويسري — ظهر الموديل" draggable="false">
   </div>
-  <p class="stage__hint">اضغط باستمرار على الصورة لمشاهدة الظهر · اسحب لتغيير الموديل</p>
+  <p class="stage__hint" id="pHint">اضغط باستمرار على الصورة لمشاهدة الظهر · اسحب لتغيير الموديل</p>
   <div class="rail" id="pRail" role="group" aria-label="صور المنتج"></div>
   </div>
   <div class="product__panel">
@@ -722,7 +722,7 @@ const AMW = {
   heroVideo:"",
   models:[{id:"boy",name:"ولد"},{id:"girl",name:"بنت"},{id:"couples",name:"الكابلز"}],
   colors:[{id:"white",name:"أبيض"},{id:"black",name:"أسود"}],
-  modelImg:(m,c,side) => (m === "couples" ? "assets/img/model/couples.jpg" : `assets/img/model/${m}-${c}-${side}.jpg`),
+  modelImg:(m,c,side) => (m === "couples" ? `assets/img/model/couples-${c === "black" ? "black" : "white"}.jpg` : `assets/img/model/${m}-${c}-${side}.jpg`),
   looks:[
     {img:"assets/img/model/boy-white-front.jpg",label:"أبيض · أمامي"},
     {img:"assets/img/model/boy-white-back.jpg",label:"أبيض · خلفي"},
@@ -732,7 +732,7 @@ const AMW = {
     {img:"assets/img/model/girl-white-back.jpg",label:"بنت · أبيض · خلفي"},
     {img:"assets/img/model/girl-black-front.jpg",label:"بنت · أسود · أمامي"},
     {img:"assets/img/model/girl-black-back.jpg",label:"بنت · أسود · خلفي"},
-    {img:"assets/img/model/couples.jpg",label:"الاتنين مع بعض"}
+    {img:"assets/img/model/couples-white.jpg",label:"الاتنين مع بعض"}
   ],
 };
 const fmt = n => n.toLocaleString("en-US");
@@ -804,10 +804,17 @@ function renderProduct(){
   const single = !!mod.single;
   st.classList.toggle("is-single", single);
   st.classList.toggle("show-back", state.face === "back");
-  const fs = AMW.modelImg(mod.id, col.id, "front"), bs = AMW.modelImg(mod.id, col.id, "back");
+  const isCouple = mod.id === "couples";
+  const otherCol = AMW.colors.find(c => c.id !== col.id) || col;   // الكابلز: الهولد بيقلب اللونين
+  const fs = AMW.modelImg(mod.id, col.id, "front");
+  const bs = isCouple ? AMW.modelImg(mod.id, otherCol.id, "front") : AMW.modelImg(mod.id, col.id, "back");
   if (A.getAttribute("src") !== fs) A.setAttribute("src", fs);
   if (B.getAttribute("src") !== bs) B.setAttribute("src", bs);
   A.alt = `${AMW.name} — ${mod.name}${single ? "" : "، " + col.name}`;
+  const hint = document.getElementById("pHint");
+  if (hint) hint.textContent = isCouple
+    ? "اضغط باستمرار على الصورة تتفرج على اللون التاني · اسحب لتغيير الموديل"
+    : "اضغط باستمرار على الصورة لمشاهدة الظهر · اسحب لتغيير الموديل";
   if (single) { A.classList.add("is-photo"); B.classList.add("is-photo"); } else { A.classList.remove("is-photo"); B.classList.remove("is-photo"); }
   const rail = document.getElementById("pRail");
   if (rail) {
@@ -820,14 +827,12 @@ function renderProduct(){
     ];
     rail.innerHTML = views.map(v => {
       const on = state.model === v.m && (v.m === "couples" || state.face === v.f);
-      const src = AMW.modelImg(v.m, v.c || "white", v.f);
+      const src = AMW.modelImg(v.m, v.c || state.color, v.f);
       return `<button type="button" class="${on ? "is-on" : ""}" data-m="${v.m}" data-f="${v.f}" aria-label="${v.t}" aria-pressed="${on}"><img src="${src}" alt="${v.t}" loading="lazy"></button>`;
     }).join("");
   }
   document.getElementById("pModels").innerHTML = AMW.models.map(m =>
     `<button class="color-btn${state.model===m.id?" is-on":""}" type="button" data-model="${m.id}" role="radio" aria-checked="${state.model===m.id}">${m.name}</button>`).join("");
-  const colBox = document.getElementById("pColors");
-  if (colBox) colBox.hidden = state.model === "couples";   // الكابلز صورة واحدة، مفيش اختيار لون
   document.getElementById("pColors").innerHTML = AMW.colors.map(c =>
     `<button class="color-btn${state.color===c.id?" is-on":""}" type="button" data-color="${c.id}" role="radio" aria-checked="${state.color===c.id}"><i style="background:${c.id==="black"?"#111":"#f4f2ec"}"></i>${c.name}</button>`).join("");
   const sizesHtml = AMW.sizes.map(x =>
