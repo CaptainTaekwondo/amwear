@@ -109,6 +109,21 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
     </div>
 
     <div id="tab-affr" class="hide">
+      <div class="card"><h2>إضافة مسوّق</h2>
+        <div class="row">
+          <div><label>اسم المسوّق</label><input id="affName" maxlength="40" autocomplete="off"></div>
+          <div><label>رقم تليفونه</label><input id="affPhone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off"></div>
+        </div>
+        <div class="row">
+          <div><label>نوع العمولة</label><select id="affModeSel"><option value="percent">نسبة % من مبيعاته</option><option value="fixed">مبلغ ثابت لكل أوردر</option></select></div>
+          <div><label>قيمة العمولة</label><input id="affValue" type="number" min="0" step="1" inputmode="numeric" placeholder="مثال: 50"></div>
+        </div>
+        <label>كود المسوّق (سيبه فاضي ونعمله إحنا)</label>
+        <input id="affCode" dir="ltr" maxlength="20" placeholder="AMW-M-XXXX" autocomplete="off">
+        <div class="row" style="margin-top:10px"><button class="btn" id="affAdd" type="button">حفظ وإظهار الرابط</button></div>
+        <p class="msg" id="affAddMsg"></p>
+        <div id="affNewLink" class="hide" style="margin-top:6px"></div>
+      </div>
       <div class="card"><h2>إحالة</h2>
         <p style="color:var(--muted);font-size:13px;margin:0 0 12px">المسوّق بيبعت لينك الموقع بكوده <span dir="ltr" style="color:var(--gold)">?ref=CODE</span>، والزبون بيشتري بسعر الموقع. المسوّق بياخد العمولة المحددة له بس.</p>
         <div id="affrList"></div>
@@ -228,6 +243,23 @@ document.addEventListener("click", async e => {
     catch(err){ del.textContent = "فشل"; }
     del.disabled = false; return;
   }
+  const affCopy = e.target.closest("[data-aff-copy]");
+  if(affCopy){
+    const link = "https://amwear.pages.dev/?ref=" + encodeURIComponent(affCopy.dataset.affCopy);
+    try{ await navigator.clipboard.writeText(link); affCopy.textContent = "اتنسخ ✓"; }
+    catch(err){ affCopy.textContent = "منع النسخ"; }
+    setTimeout(()=>{ affCopy.textContent = "نسخ"; }, 2200);
+    return;
+  }
+  const affDel = e.target.closest("[data-aff-del]");
+  if(affDel){
+    const code = affDel.dataset.affDel;
+    if(!confirm("تحذف المسوّق " + code + "؟ الأوردرات القديمة بتفضل في تاب الطلبات.")) return;
+    affDel.disabled = true; affDel.textContent = "جارٍ الحذف...";
+    try{ const r = await api({action:"delAff", pass, code}); if(r && r.ok){ await loadAff("affr"); await loadAff("affd"); return; } affDel.textContent = "فشل"; }
+    catch(err){ affDel.textContent = "فشل"; }
+    affDel.disabled = false; return;
+  }
   const affSave = e.target.closest("[data-aff-save]");
   if(affSave){
     const code = affSave.dataset.affSave;
@@ -265,7 +297,7 @@ async function loadAff(which){
       <div class="order">
         <div class="order__head">
           <span class="order__no" dir="ltr">${esc(a.code)}</span>
-          <span class="order__meta">${esc(a.name || "—")}${a.phone ? " · " + esc(a.phone) : ""}</span>
+          <span class="order__meta">${a.active === false ? "مسوّق محذوف (الأوردرات القديمة لسه محسوبة)" : esc(a.name || "—")}${a.active !== false && a.phone ? " · " + esc(a.phone) : ""}</span>
         </div>
         <div class="order__body">
           عدد الأوردرات: <b>${fmt(a.orders)}</b> · إجمالي المبيعات: <b>${fmt(a.sales)} ج</b><br>
@@ -279,18 +311,20 @@ async function loadAff(which){
             <option value="percent"${a.mode==="percent"?" selected":""}>عمولة نسبة %</option>
           </select>
           <input data-aff-value="${esc(a.code)}" type="number" min="0" step="1" value="${a.value}" style="max-width:90px">
-          <button class="btn btn--sm" data-aff-save="${esc(a.code)}">حفظ</button>
+          <button class="btn btn--sm" data-aff-save="${esc(a.code)}">حفظ</button><button class="btn btn--sm" data-aff-del="${esc(a.code)}" type="button">حذف</button>
           <span class="msg" data-aff-msg="${esc(a.code)}"></span>
         </div>
       </div>` : `
       <div class="order">
         <div class="order__head">
           <span class="order__no" dir="ltr">${esc(a.code)}</span>
-          <span class="order__meta">${esc(a.name || "—")}${a.phone ? " · " + esc(a.phone) : ""}</span>
+          <span class="order__meta">${a.active === false ? "مسوّق محذوف (الأوردرات القديمة لسه محسوبة)" : esc(a.name || "—")}${a.active !== false && a.phone ? " · " + esc(a.phone) : ""}</span>
         </div>
         <div class="order__body">
           عدد الأوردرات: <b>${fmt(a.orders)}</b> · إجمالي المبيعات: <b>${fmt(a.sales)} ج</b><br>
-          العمولة: <b style="color:var(--gold)">${fmt(a.commission)} ج</b> · المستحق له: <b style="color:var(--gold)">${fmt(a.commission)} ج</b>
+          العمولة: <b style="color:var(--gold)">${fmt(a.commission)} ج</b> · المستحق له: <b style="color:var(--gold)">${fmt(a.commission)} ج</b><br>
+          ${a.active === false ? '' : `اللينك: <span dir="ltr" style="color:var(--gold);word-break:break-all">https://amwear.pages.dev/?ref=${esc(a.code)}</span>
+          <button class="btn btn--sm" data-aff-copy="${esc(a.code)}" type="button">نسخ</button>`}
         </div>
         <div class="row" style="margin-top:8px;align-items:center">
           <select data-aff-mode="${esc(a.code)}" style="max-width:140px">
@@ -298,7 +332,7 @@ async function loadAff(which){
             <option value="percent"${a.mode==="percent"?" selected":""}>عمولة نسبة %</option>
           </select>
           <input data-aff-value="${esc(a.code)}" type="number" min="0" step="1" value="${a.value}" style="max-width:90px">
-          <button class="btn btn--sm" data-aff-save="${esc(a.code)}">حفظ</button>
+          <button class="btn btn--sm" data-aff-save="${esc(a.code)}">حفظ</button><button class="btn btn--sm" data-aff-del="${esc(a.code)}" type="button">حذف</button>
           <span class="msg" data-aff-msg="${esc(a.code)}"></span>
         </div>
       </div>`).join("") : '<p class="empty">مفيش بيانات لسه.</p>';
@@ -322,6 +356,32 @@ $("stockSave").onclick = async () => {
 };
 
 
+$("affAdd").onclick = async e => {
+  const b = e.currentTarget, msg = $("affAddMsg"), box = $("affNewLink");
+  const name = $("affName").value.trim(), phone = $("affPhone").value.replace(/\D/g,""),
+        mode = $("affModeSel").value, value = $("affValue").value, code = $("affCode").value.trim();
+  if(name.length < 2){ setMsg("affAddMsg","اكتب اسم المسوّق","err"); return; }
+  if(!/^01[0125][0-9]{8}$/.test(phone)){ setMsg("affAddMsg","رقم التليفون مش صح","err"); return; }
+  if(!(parseFloat(value) >= 0)){ setMsg("affAddMsg","اكتب قيمة العمولة","err"); return; }
+  b.disabled = true; setMsg("affAddMsg","جارٍ الحفظ...","");
+  try{
+    const r = await api({action:"addAffiliate", pass, name, phone, mode, value, code});
+    if(r && r.ok){
+      setMsg("affAddMsg","اتحفظ ✓","ok");
+      box.classList.remove("hide");
+      box.innerHTML = '<p style="font-size:13px;margin:0 0 4px">رابط '+esc(r.name)+' (كود <span dir="ltr">'+esc(r.code)+'</span>):</p>'+
+        '<p dir="ltr" style="color:var(--gold);word-break:break-all;font-size:13px;margin:0 0 8px">'+esc(r.link)+'</p>'+
+        '<button class="btn btn--sm" id="affCopyNew" type="button">نسخ الرابط</button>';
+      $("affCopyNew").onclick = async () => { try{ await navigator.clipboard.writeText(r.link); $("affCopyNew").textContent = "اتنسخ ✓"; }catch(err){ $("affCopyNew").textContent = "منع النسخ"; } };
+      $("affName").value = ""; $("affPhone").value = ""; $("affValue").value = ""; $("affCode").value = "";
+      await loadAff("affr"); await loadAff("affd");
+    } else {
+      const map = {bad_name:"اكتب اسم المسوّق", bad_phone:"رقم التليفون مش صح", bad_value:"قيمة العمولة مش صح", bad_code:"الكود فيه حروف مش مسموحة", code_taken:"الكود ده مستخدم، جرّب كود تاني"};
+      setMsg("affAddMsg", (r && map[r.error]) || "متحفظش", "err");
+    }
+  }catch(err){ setMsg("affAddMsg","مش قادر أوصل للسيرفر","err"); }
+  finally{ b.disabled = false; }
+};
 async function boot(){
   try{
     const st = await api({action:"adminState"});
