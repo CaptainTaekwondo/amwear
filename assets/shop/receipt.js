@@ -38,7 +38,8 @@ function primeReceipt(r){receiptBlob(r).catch(()=>{});}
 async function downloadReceipt(r){try{const blob=await receiptBlob(r),a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=fileName(r);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}catch(e){alert('التحميل ما اكتملش. جرّب تاني.');}}
 const STORE_WA='201031441064';
 const shareText=r=>`فاتورة AM WEAR\nكود البيعة: ${r.orderNo}\nالإجمالي: ${M(r.total)}`;
-function fallbackShare(r){downloadReceipt(r);const a=document.createElement('a');a.href=`https://wa.me/${STORE_WA}?text=`+encodeURIComponent(shareText(r));a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();}
-async function shareReceipt(r){try{const blob=await receiptBlob(r),file=new File([blob],fileName(r),{type:'image/png'}),data={files:[file],text:shareText(r)};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return 'shared';}catch(e){if(e&&e.name==='AbortError')return 'canceled';}}fallbackShare(r);return 'fallback';}catch(e){alert('المشاركة ما اكتملتش. جرّب تحمّل الصورة.');return 'error';}}
+const bumpShare=()=>{try{SHOP.count('share').catch(()=>{});}catch(e){}};
+function fallbackShare(r){bumpShare();downloadReceipt(r);const a=document.createElement('a');a.href=`https://wa.me/${STORE_WA}?text=`+encodeURIComponent(shareText(r));a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();}
+async function shareReceipt(r){try{const blob=await receiptBlob(r),file=new File([blob],fileName(r),{type:'image/png'}),data={files:[file],text:shareText(r)};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);bumpShare();return 'shared';}catch(e){if(e&&e.name==='AbortError')return 'canceled';}}fallbackShare(r);return 'fallback';}catch(e){alert('المشاركة ما اكتملتش. جرّب تحمّل الصورة.');return 'error';}}
 Object.assign(window,{receiptMarkup,receiptPNG,downloadReceipt,shareReceipt,primeReceipt,invoiceNotice:notice});
 })();

@@ -28,6 +28,11 @@ function group(lines,products){
  return {priced,total,saved,blocked};
 }
 function token(){const a=crypto.getRandomValues(new Uint8Array(16));return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');}
+const DEVICE='amwear.device', LIKED='amwear.liked', VISIT='amwear.visitSession';
+function device(){let d='';try{d=localStorage.getItem(DEVICE)||'';}catch(e){}if(!/^[A-Za-z0-9_-]{6,60}$/.test(d)){d=token();try{localStorage.setItem(DEVICE,d);}catch(e){}}return d;}
+const count=metric=>request('count',{metric,device:device()});
+const counters=()=>request('counters');
+function visitOnce(){try{if(sessionStorage.getItem(VISIT))return;sessionStorage.setItem(VISIT,'1');}catch(e){}count('visit').catch(()=>{});}
 function storeReceipt(r){return put(sessionStorage,RECEIPT,r);}
 const receipt=()=>val(sessionStorage,RECEIPT);
 function receiptLink(r){return 'invoice.html#'+encodeURIComponent(r.orderNo);}
@@ -65,6 +70,6 @@ function paintPromoClock(){const el=document.querySelector('[data-promo-clock]')
  el.hidden=false;
 }
 function showClock(){paintPromoClock();if(!document.querySelector('[data-promo-clock]'))return;setInterval(paintPromoClock,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){paintPromoClock();request('promoClock').then(r=>{if(r.ok)applyPromoClock(r.end);}).catch(()=>{});}});}
-function launch(){showClock();const count=document.querySelector('[data-cart-count]');if(count){const paint=()=>count.textContent=qty(readCart());paint();window.addEventListener('shopcart',paint);window.addEventListener('storage',paint);}toggleTheme(document.querySelector('[data-theme-toggle]'));}
-window.SHOP={SWISS,esc,safeImg,fmt,money,readCart,writeCart,qty,add,request,catalog,fee,url,group,ref,token,storeReceipt,receipt,receiptLink,reviews,launch};
+function launch(){visitOnce();showClock();const count=document.querySelector('[data-cart-count]');if(count){const paint=()=>count.textContent=qty(readCart());paint();window.addEventListener('shopcart',paint);window.addEventListener('storage',paint);}toggleTheme(document.querySelector('[data-theme-toggle]'));}
+window.SHOP={SWISS,esc,safeImg,fmt,money,readCart,writeCart,qty,add,request,catalog,fee,url,group,ref,token,device,count,counters,visitOnce,storeReceipt,receipt,receiptLink,reviews,launch};
 })();

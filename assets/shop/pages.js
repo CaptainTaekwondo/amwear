@@ -11,6 +11,24 @@ async function home(){
  try{const products=await S.catalog();msg.hidden=products.length>0;if(!products.length){msg.textContent='مفيش منتجات ظاهرة دلوقتي.';return;}
  $('#catalog').innerHTML=products.map(p=>`<article class="product"><a class="photo" href="${E(S.url(p))}"><img src="${E(pic(p))}" alt="${E(p.name)}" referrerpolicy="no-referrer"></a><div class="cardbody"><h2>${E(p.name)}</h2><p class="price"><strong>${M(p.price)}</strong>${p.was?`<s>${M(p.was)}</s>`:''}</p><a class="btn" href="${E(S.url(p))}">شوف المنتج</a></div></article>`).join('');
  }catch(e){msg.textContent='تعذر تحميل المنتجات دلوقتي. جرّب تحديث الصفحة.';}
+ paintCounters();
+}
+async function paintCounters(){
+ const box=$('#counters');if(!box)return;
+ const set=c=>{if(!c)return;for(const [k,v] of [['visits',c.visits],['likes',c.likes],['shares',c.shares]]){const el=box.querySelector(`[data-count-${k}]`);if(el)el.textContent=S.fmt(v||0);}};
+ const liked=()=>{try{return localStorage.getItem('amwear.liked')==='1';}catch(e){return false;}};
+ const mark=v=>{try{if(v)localStorage.setItem('amwear.liked','1');else localStorage.removeItem('amwear.liked');}catch(e){}};
+ const like=box.querySelector('#likeBtn'),shareBtn=box.querySelector('#shareSite'),note=box.querySelector('#countersMsg');
+ const paintLike=()=>{if(!like)return;like.textContent=liked()?'معجب ✓':'أعجبني';like.disabled=liked();};
+ try{const r=await S.counters();if(r&&r.ok)set(r.counters);}catch(e){}
+ paintLike();
+ if(like)like.onclick=async()=>{like.disabled=true;try{const r=await S.count('like');if(r&&r.counters)set(r.counters);if(r&&r.ok)mark(true);}catch(e){}paintLike();};
+ if(shareBtn)shareBtn.onclick=async()=>{
+  const link=location.origin+location.pathname.replace(/[^/]*$/,'');
+  const bump=async text=>{try{const r=await S.count('share');if(r&&r.counters)set(r.counters);}catch(e){}if(note)note.textContent=text;};
+  if(navigator.share){try{await navigator.share({title:'AM WEAR',url:link});await bump('اتفتح شير الموبايل.');return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(link);await bump('اللينك اتنسخ.');}catch(e){if(note)note.textContent='انسخ اللينك من شريط العنوان.';}
+ };
 }
 async function item(){
  const msg=$('#itemMsg'), out=$('#item'), code=String(new URL(location.href).searchParams.get('product')||'').toUpperCase();

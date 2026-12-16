@@ -80,6 +80,14 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
     </div>
 
     <div id="tab-stock" class="hide"><div class="card"><h2>عداد العرض</h2><p>يبدأ ١٢ ساعة لكل الزوار. بيبدأ دورة جديدة بعد ١٢ ساعة من غير تغيير الأسعار.</p><button type="button" class="btn" id="startPromoClock">ابدأ عرض جديد</button><p id="promoClockMsg" role="status"></p></div>
+      <div class="card"><h2>العداد</h2>
+        <p>رقم البداية لكل عداد. العداد بيكمل زيادة حقيقية من الزوار بعد كده، والقيمة الافتراضية صفر.</p>
+        <label style="display:grid;gap:6px">زيارات<input id="cntVisits" type="number" min="0" max="1000000000" inputmode="numeric"></label>
+        <label style="display:grid;gap:6px">إعجابات<input id="cntLikes" type="number" min="0" max="1000000000" inputmode="numeric"></label>
+        <label style="display:grid;gap:6px">مشاركات<input id="cntShares" type="number" min="0" max="1000000000" inputmode="numeric"></label>
+        <div class="row" style="margin-top:10px"><button class="btn" id="cntSave">حفظ الأرقام</button></div>
+        <p class="msg" id="cntMsg"></p>
+      </div>
       <div class="card"><h2>المخزون</h2>
         <p>المخزون الحالي: <b id="stockNow">—</b> قطعة</p>
         <label style="display:grid;gap:6px">ضبط المخزون<input id="stockVal" type="number" min="0" max="9999" inputmode="numeric"></label>
@@ -170,6 +178,8 @@ function render(){
       </div>
     </div>`).join("") : '<p class="empty">لسه مفيش طلبات.</p>';
   $("stockNow").textContent = fmt(DATA.stock);
+  const ct = DATA.counters || {visits:0,likes:0,shares:0};
+  $("cntVisits").value = ct.visits; $("cntLikes").value = ct.likes; $("cntShares").value = ct.shares;
   const form=$("newReview"), prior=form.elements.code.value, products=DATA.catalogProducts||[];
   form.elements.code.replaceChildren(...products.map(p=>new Option(p.name,p.code)));
   if(products.some(p=>p.code===prior))form.elements.code.value=prior;
@@ -294,6 +304,13 @@ async function loadAff(which){
   }catch(e){ box.innerHTML = '<p class="empty">مش قادر أوصل للسيرفر</p>'; }
 }
 
+$("cntSave").onclick = async e => {
+  const b = e.currentTarget; b.disabled = true; setMsg("cntMsg","جارٍ الحفظ...","");
+  try{ const r = await api({action:"setCounters", pass, visits:$("cntVisits").value, likes:$("cntLikes").value, shares:$("cntShares").value});
+    if(r&&r.ok){ setMsg("cntMsg","اتحفظ ✓","ok"); await load(); } else setMsg("cntMsg", r&&r.error==="bad_value" ? "اكتب رقم صحيح من صفر وطالع" : "متحفظش","err"); }
+  catch(err){ setMsg("cntMsg","مش قادر أوصل للسيرفر","err"); }
+  finally{ b.disabled = false; }
+};
 $("stockSave").onclick = async () => {
   const v = parseInt($("stockVal").value,10);
   if(!(v>=0)){ setMsg("stockMsg","اكتب رقم صحيح","err"); return; }
