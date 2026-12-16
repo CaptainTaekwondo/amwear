@@ -646,9 +646,102 @@
     renderSizeChart();
     renderSizes();
     renderOffers();
+    renderStock();
+    renderDeal();
+    renderProducts();
+    renderReviews();
     renderCart();
     renderBuySummary();
     bind();
+  }
+
+
+  /* ---------- بادج الكمية المحدودة ---------- */
+  function stockText(product) {
+    var st = product && product.stock;
+    if (typeof st === "number" && st > 0) return "فاضل " + AMW.formatNum(st) + " قطعة فقط";
+    return "الكمية محدودة";
+  }
+
+  function renderStock() {
+    var txt = stockText(AMW.PRODUCTS[0]);
+    ["stockBadge", "stockBadgeHero"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    });
+  }
+
+  /* ---------- العداد التنازلي (٢٤ ساعة لكل زائر) ---------- */
+  var DEAL_KEY = "amw.dealStart";
+
+  function dealEnd() {
+    var span = (AMW.DEAL_HOURS || 24) * 3600 * 1000;
+    var start = 0;
+    try { start = parseInt(localStorage.getItem(DEAL_KEY) || "0", 10); } catch (e) { start = 0; }
+    if (!start || isNaN(start)) start = Date.now();
+    if (Date.now() >= start + span) start = Date.now();
+    try { localStorage.setItem(DEAL_KEY, String(start)); } catch (e) {}
+    return start + span;
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function renderDeal() {
+    var end = dealEnd();
+    var els = ["dealTimerHero", "dealTimerBar"]
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    if (!els.length) return;
+    function tick() {
+      if (Date.now() >= end) end = dealEnd();
+      var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      var txt = pad2(Math.floor(s / 3600)) + ":" + pad2(Math.floor((s % 3600) / 60)) + ":" + pad2(s % 60);
+      els.forEach(function (el) { el.textContent = txt; });
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------- شبكة المنتجات ---------- */
+  function renderProducts() {
+    var grid = $("#productsGrid");
+    if (!grid) return;
+    var prices = (AMW.PRICING.tiers || []).map(function (t) { return t.price; }).concat([AMW.PRICING.base]);
+    var minPrice = Math.min.apply(null, prices);
+    grid.innerHTML = AMW.PRODUCTS.map(function (p) {
+      var imgs = p.images[p.colorIds[0]] || [];
+      var first = imgs[0] || { src: "", alt: p.name };
+      return '<article class="product-card">' +
+        '<a class="product-card__media" href="#product">' +
+          '<img src="' + first.src + '" alt="' + first.alt + '" loading="lazy" decoding="async">' +
+          '<span class="badge-stock badge-stock--card">' + stockText(p) + '</span>' +
+        '</a>' +
+        '<div class="product-card__body">' +
+          '<h3 class="product-card__name">' + p.name + '</h3>' +
+          '<p class="product-card__price">من <b>' + AMW.formatNum(minPrice) + '</b> ' + CFG.currency + ' للقطعة</p>' +
+          '<a class="btn btn--primary btn--block" href="#product">اطلب دلوقتي</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  /* ---------- آراء العملاء ---------- */
+  function renderReviews() {
+    var wrap = $("#reviewsGrid");
+    if (!wrap) return;
+    var sec = document.getElementById("reviews");
+    var list = (AMW.REVIEWS || []).filter(function (r) { return r && r.text; });
+    if (!list.length) { if (sec) sec.hidden = true; wrap.innerHTML = ""; return; }
+    if (sec) sec.hidden = false;
+    wrap.innerHTML = list.map(function (r) {
+      var n = Math.max(0, Math.min(5, r.stars || 0));
+      var stars = n ? new Array(n + 1).join("★") : "";
+      return '<figure class="review">' +
+        (stars ? '<div class="review__stars" aria-label="' + n + ' من 5">' + stars + '</div>' : '') +
+        '<blockquote class="review__text">' + r.text + '</blockquote>' +
+        '<figcaption class="review__who"><b>' + r.name + '</b><span>' + (r.city || "") + '</span></figcaption>' +
+      '</figure>';
+    }).join("");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
