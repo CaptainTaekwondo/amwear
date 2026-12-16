@@ -431,6 +431,7 @@
     var url = AMW.whatsappUrl(msg);
     var win = window.open(url, "_blank", "noopener");
     if (!win) window.location.href = url;
+    showOrderDone(customer, lines, t, msg);
     toast("اتفتحت رسالة واتساب — ابعت الرسالة وبنأكدلك الطلب");
   }
 
@@ -473,6 +474,7 @@
   function openCheckout() {
     if (!state.cart.length) { toast("السلة فاضية — اختار مقاسك الأول"); return; }
     state.lastFocus = document.activeElement;
+    resetOrderDone();
     renderReview();
     updateDeliveryNote();
     modal.hidden = false;
@@ -590,6 +592,8 @@
     });
     $("#mobileBarCart").addEventListener("click", openCart);
 
+    window.addEventListener("hashchange", applyRoute);
+
     // أسئلة شائعة
     $$(".faq__q").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -648,8 +652,10 @@
     renderOffers();
     renderStock();
     renderDeal();
-    renderProducts();
+    renderProducts(null);
     renderReviews();
+    renderNewArrivals();
+    applyRoute();
     renderCart();
     renderBuySummary();
     bind();
@@ -703,12 +709,15 @@
   }
 
   /* ---------- شبكة المنتجات ---------- */
-  function renderProducts() {
+  function renderProducts(filterCat) {
     var grid = $("#productsGrid");
     if (!grid) return;
+    var list = (AMW.PRODUCTS || []).filter(function (p) {
+      return !filterCat || p.category === filterCat;
+    });
     var prices = (AMW.PRICING.tiers || []).map(function (t) { return t.price; }).concat([AMW.PRICING.base]);
     var minPrice = Math.min.apply(null, prices);
-    grid.innerHTML = AMW.PRODUCTS.map(function (p) {
+    grid.innerHTML = list.map(function (p) {
       var imgs = p.images[p.colorIds[0]] || [];
       var first = imgs[0] || { src: "", alt: p.name };
       return '<article class="product-card">' +
@@ -732,7 +741,7 @@
     var sec = document.getElementById("reviews");
     var list = (AMW.REVIEWS || []).filter(function (r) { return r && r.text; });
     if (!list.length) { if (sec) sec.hidden = true; wrap.innerHTML = ""; return; }
-    if (sec) sec.hidden = false;
+    if (sec) { sec.dataset.has = "1"; sec.hidden = false; }
     wrap.innerHTML = list.map(function (r) {
       var n = Math.max(0, Math.min(5, r.stars || 0));
       var stars = n ? new Array(n + 1).join("★") : "";
@@ -742,6 +751,121 @@
         '<figcaption class="review__who"><b>' + r.name + '</b><span>' + (r.city || "") + '</span></figcaption>' +
       '</figure>';
     }).join("");
+  }
+
+
+  /* ---------- وصل حديثًا ---------- */
+  function renderNewArrivals() {
+    var grid = $("#newArrivalsGrid");
+    var sec = document.getElementById("new-arrivals");
+    if (!grid || !sec) return;
+    var list = (AMW.NEW_ARRIVALS || []).filter(Boolean);
+    if (!list.length) { sec.dataset.has = ""; sec.hidden = true; return; }
+    sec.dataset.has = "1";
+    var prices = (AMW.PRICING.tiers || []).map(function (t) { return t.price; }).concat([AMW.PRICING.base]);
+    var minPrice = Math.min.apply(null, prices);
+    grid.innerHTML = list.map(function (p) {
+      var imgs = (p.images && p.colorIds && p.images[p.colorIds[0]]) || [];
+      var first = imgs[0] || { src: "", alt: p.name || "" };
+      return '<article class="product-card">' +
+        '<a class="product-card__media" href="#product">' +
+          '<img src="' + first.src + '" alt="' + first.alt + '" loading="lazy" decoding="async">' +
+          (p.stock ? '<span class="badge-stock badge-stock--card">فاضل ' + AMW.formatNum(p.stock) + ' قطعة فقط</span>' : '') +
+        '</a>' +
+        '<div class="product-card__body">' +
+          '<h3 class="product-card__name">' + (p.name || "") + '</h3>' +
+          '<p class="product-card__price">من <b>' + AMW.formatNum(minPrice) + '</b> ' + CFG.currency + ' للقطعة</p>' +
+          '<a class="btn btn--primary btn--block" href="#product">اطلب دلوقتي</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+    sec.hidden = false;
+  }
+
+  /* ---------- توجيه بسيط بـhash (شغال على GitHub Pages) ---------- */
+  var VIEWS = {
+    home: ["hero", "product", "guarantee", "products", "new-arrivals", "reviews", "why", "offers", "how", "faq", "contact"],
+    products: ["products", "product"],
+    tracksuits: ["products", "product"],
+    offers: ["offers"],
+    contact: ["contact"]
+  };
+  var VIEW_KEYS = ["hero", "product", "guarantee", "products", "new-arrivals", "reviews", "why", "offers", "how", "faq", "contact"];
+
+  function viewEl(key) {
+    return key === "hero" ? document.querySelector(".hero") : document.getElementById(key);
+  }
+
+  function parseRoute() {
+    var h = location.hash || "";
+    if (h.indexOf("#/") !== 0) return null;
+    var name = h.replace(/^#\//, "").replace(/\/+$/, "");
+    if (!name) return "home";
+    return VIEWS[name] ? name : "home";
+  }
+
+  function applyRoute() {
+    var route = parseRoute();
+    if (!route) return;
+    state.route = route;
+    var visible = VIEWS[route] || VIEWS.home;
+    VIEW_KEYS.forEach(function (key) {
+      var el = viewEl(key);
+      if (!el) return;
+      var show = visible.indexOf(key) !== -1;
+      if (key === "new-arrivals") show = show && el.dataset.has === "1";
+      if (key === "reviews") show = show && el.dataset.has === "1";
+      el.hidden = !show;
+    });
+    $$(".nav a[data-nav]").forEach(function (a) {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === route);
+    });
+    renderProducts(route === "tracksuits" ? "ترنجات" : null);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- ملخص الطلب بعد التأكيد ---------- */
+  function newOrderRef() {
+    var d = new Date();
+    var stamp = String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    var rnd = String(Math.floor(Math.random() * 9000) + 1000);
+    return "AMW-" + stamp + "-" + rnd;
+  }
+
+  function showOrderDone(customer, lines, t, msg) {
+    var wrap = $("#orderDone");
+    var body = $("#orderSummary");
+    if (!wrap || !body) return;
+    $("#orderRef").textContent = newOrderRef();
+    var rows = lines.map(function (l) {
+      return '<li><span>' + l.title + ' — ' + l.color + ' — مقاس <b class="latin">' + l.size + '</b></span>' +
+        '<span>' + l.qty + ' × ' + AMW.formatNum(l.unit) + ' ' + CFG.currency + '</span></li>';
+    }).join("");
+    body.innerHTML =
+      '<ul class="done__items">' + rows + '</ul>' +
+      '<div class="done__row"><span>عدد القطع</span><b>' + t.count + '</b></div>' +
+      '<div class="done__row"><span>سعر القطعة</span><b>' + AMW.formatNum(t.unit) + ' ' + CFG.currency + '</b></div>' +
+      (t.savings > 0 ? '<div class="done__row"><span>التوفير</span><b>' + AMW.formatNum(t.savings) + ' ' + CFG.currency + '</b></div>' : '') +
+      '<div class="done__row done__row--total"><span>الإجمالي</span><b>' + AMW.formatNum(t.total) + ' ' + CFG.currency + '</b></div>' +
+      '<div class="done__row"><span>الاسم</span><b>' + customer.name + '</b></div>' +
+      '<div class="done__row"><span>الموبايل</span><b class="latin">' + customer.phone + '</b></div>' +
+      '<div class="done__row"><span>العنوان</span><b>' + customer.gov + ' — ' + customer.city + ' — ' + customer.address + '</b></div>';
+    var again = $("#orderWaAgain");
+    if (again) again.href = AMW.whatsappUrl(msg);
+    wrap.hidden = false;
+    var mBody = document.querySelector(".modal__body");
+    var mFoot = document.querySelector(".modal__foot");
+    if (mBody) mBody.hidden = true;
+    if (mFoot) mFoot.hidden = true;
+  }
+
+  function resetOrderDone() {
+    var wrap = $("#orderDone");
+    if (wrap) wrap.hidden = true;
+    var mBody = document.querySelector(".modal__body");
+    var mFoot = document.querySelector(".modal__foot");
+    if (mBody) mBody.hidden = false;
+    if (mFoot) mFoot.hidden = false;
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
