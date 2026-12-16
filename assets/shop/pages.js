@@ -45,7 +45,7 @@ function checkout(){
  pending=true;BTN.disabled=true;BTN.textContent='بنأكد الطلب…';FEEDBACK.textContent='';
  try{const reply=await S.request('orderV2',{...data,items,token,expectedTotal:Math.round((result.total+fee)*100)/100,ref:S.ref()});if(!reply.ok){FEEDBACK.textContent=reply.message||'الطلب ما اتسجلش. راجع السلة وحاول تاني.';if(['price_changed','stock','bad_item'].includes(reply.error))await refresh();return;}
  const r=reply.receipt;if(!r||!r.orderNo||!Array.isArray(r.lines))throw Error('missing receipt');const held=S.storeReceipt(r);
- $('#deliveryNotice').textContent=invoiceNotice;$('#saleInvoice').innerHTML=receiptMarkup(r);$('#downloadNow').onclick=()=>downloadReceipt(r);const link=$('#receiptPage');link.href=S.receiptLink(r);link.hidden=!held;
+ $('#deliveryNotice').textContent=invoiceNotice;$('#saleInvoice').innerHTML=receiptMarkup(r);primeReceipt(r);$('#downloadNow').onclick=()=>downloadReceipt(r);$('#shareNow').onclick=()=>shareReceipt(r);const link=$('#receiptPage');link.href=S.receiptLink(r);link.hidden=!held;
  const wa=`تأكيد طلب AM WEAR\n${r.orderNo}\n${r.lines.map(l=>`${l.product} · ${l.color} · ${l.size} × ${l.qty}`).join('\n')}\nالتوصيل: ${r.delivery===0?'مجاني':M(r.delivery)}\nالإجمالي: ${M(r.total)}`;$('#saleWa').href='https://wa.me/201031441064?text='+encodeURIComponent(wa);
  S.writeCart([]);try{sessionStorage.removeItem('amwear.pendingSale');}catch(e){}FORM.reset();$('#checkoutIntro').hidden=true;MAIN.hidden=true;$('#success').hidden=false;window.scrollTo(0,0);
  }catch(e){FEEDBACK.textContent='الاتصال وقف قبل ما نتأكد. دوس تأكيد تاني بنفس البيانات، ومش هيتكرر نفس الطلب.';}
@@ -57,8 +57,8 @@ function invoice(){
  const form=$('#findInvoice'), msg=$('#invoiceMsg'), box=$('#invoice');
  const render=code=>{const r=S.receipt();if(!r||r.orderNo!==code){box.hidden=true;form.hidden=false;msg.textContent=code?'الفاتورة دي مش موجودة في جلسة الطلب الحالية.':'';return;}
  msg.textContent='';form.hidden=true;box.hidden=false;
- box.innerHTML=receiptMarkup(r)+'<button id="download" class="btn" type="button">حمّل الفاتورة PDF</button>';
- $('#download').onclick=()=>downloadReceipt(r);
+ box.innerHTML=receiptMarkup(r)+'<div class="actions"><button id="download" class="btn" type="button">حمّل الفاتورة PNG</button><button id="share" class="btn wa" type="button">شارك على واتساب</button></div>';
+ primeReceipt(r);$('#download').onclick=()=>downloadReceipt(r);$('#share').onclick=()=>shareReceipt(r);
  };
  form.onsubmit=e=>{e.preventDefault();render(form.elements.code.value.trim().toUpperCase());};const fromHash=()=>{let hash='';try{hash=decodeURIComponent(location.hash.slice(1));}catch(e){}render(hash.toUpperCase());};window.addEventListener('hashchange',fromHash);fromHash();
 }

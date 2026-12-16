@@ -3,22 +3,9 @@
 const E=v=>SHOP.esc(v), M=n=>SHOP.money(n);
 const notice='سيتم التواصل معك لتأكيد الأوردر بتاعك، وخلال ٤ أيام عمل يوصلك الأوردر.';
 function receiptMarkup(r){return `<div class="receipt-data"><div class="row"><span>كود عملية البيع</span><b dir="ltr">${E(r.orderNo)}</b></div><div class="row"><span>التاريخ والوقت (القاهرة)</span><b dir="ltr">${E(r.date)} ${E(r.time)}</b></div><div class="row"><span>اسم العميل</span><b>${E(r.name)}</b></div><div class="row"><span>التليفون</span><b dir="ltr">${E(r.phone)}</b></div></div><ul class="invoice-rows">${r.lines.map(l=>`<li><div class="row"><b>${E(l.product)}</b><strong>${M(l.total)}</strong></div><small>${E(l.color)} · <bdi>${E(l.size)}</bdi> · ${l.qty} × ${M(l.unit)}</small></li>`).join('')}</ul><div class="row sum"><span>التوصيل</span><b>${r.delivery===0 ? "مجاني" : M(r.delivery)}</b></div><div class="row sum"><span>الإجمالي</span><strong>${M(r.total)}</strong></div>`;}
-const W=1190,H=1684, encoder=new TextEncoder();
-const bytes=s=>encoder.encode(s);
-function jpeg(canvas){return Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.93).split(',')[1]),s=>s.charCodeAt(0));}
-function pdf(images){
- const chunks=[],offsets=[0];let len=0;
- const push=value=>{const v=typeof value==='string'?bytes(value):value;chunks.push(v);len+=v.length;};
- const head=id=>{offsets[id]=len;push(`${id} 0 obj\n`);}; const end=()=>push('\nendobj\n');
- push('%PDF-1.4\n');head(1);push('<< /Type /Catalog /Pages 2 0 R >>');end();
- head(2);push(`<< /Type /Pages /Count ${images.length} /Kids [${images.map((_,i)=>`${3+3*i} 0 R`).join(' ')}] >>`);end();
- images.forEach((im,i)=>{const n=3+i*3;head(n);push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Img ${n+1} 0 R >> >> /Contents ${n+2} 0 R >>`);end();
- head(n+1);push(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.length} >>\nstream\n`);push(im);push('\nendstream');end();
- const stream='q\n595 0 0 842 0 0 cm\n/Img Do\nQ\n';head(n+2);push(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);end();});
- const xref=len;push(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);offsets.slice(1).forEach(o=>push(String(o).padStart(10,'0')+' 00000 n \n'));push(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);return new Blob(chunks,{type:'application/pdf'});
-}
-function sheet(r,lines,num,max){
- const page=document.createElement('canvas');page.width=W;page.height=H;const c=page.getContext('2d');
+const W=1190,H=1684,GAP=48;
+function sheet(r,lines,num,max,scale){
+ const page=document.createElement('canvas');page.width=Math.round(W*scale);page.height=Math.round(H*scale);const c=page.getContext('2d');c.scale(scale,scale);
  const font=(px,weight)=>`${weight} ${px}px 'IBM Plex Sans Arabic', 'Noto Sans Arabic', Arial, sans-serif`;
  const text=(v,x,y,px=30,weight=500,color='#151515',align='right',direction='rtl')=>{c.direction=direction;c.textAlign=align;c.fillStyle=color;c.font=font(px,weight);c.fillText(String(v),x,y);};
  const fit=(v,x,y,width,px=35,weight=700,color='#151515')=>{c.font=font(px,weight);while(px>23&&c.measureText(v).width>width){px--;c.font=font(px,weight);}let s=v;while(s.length>1&&c.measureText(s).width>width)s=s.slice(0,-1);text(s===v?s:s+'…',x,y,px,weight,color);};
@@ -33,13 +20,25 @@ function sheet(r,lines,num,max){
  lines.forEach((l,i)=>{const y=512+i*82;box(72,y,1046,80,i%2?'#faf8f2':'#fff');fit(l.product,1090,y+31,504,33);fit(l.color+'  ·  '+l.size,1090,y+66,470,24,500,'#555044');text(`${l.qty} × ${M(l.unit)}`,510,y+49,30,600);text(M(l.total),100,y+49,31,700,'#151515','left');box(72,y+80,1046,1,'#dfd9c9');});
  if(num===max){const y=535+82*lines.length;box(72,y,1046,86,'#FCC400');text('إجمالي الطلب',1090,y+55,36,700);text(M(r.total),100,y+55,40,700,'#151515','left');text(r.delivery===0?'التوصيل مجاني · الدفع عند الاستلام':`التوصيل ${M(r.delivery)} · الدفع عند الاستلام`,1090,y+130,29,600,'#534b36');}
  fit(notice,1115,1516,1043,31,700,'#423a24');box(72,1542,1046,2,'#dfd9c9');text(`${num} / ${max}`,72,1594,26,600,'#6A6456','left','ltr');text('AM WEAR',1115,1594,27,700,'#413921','right','ltr');
- return jpeg(page);
+ return page;
 }
-async function receiptPDF(r){
+async function receiptPNG(r){
  if(!r||!Array.isArray(r.lines)||!r.lines.length||r.lines.length>30)throw Error('invalid receipt');
  if(document.fonts){await Promise.race([Promise.all([document.fonts.load('700 32px "IBM Plex Sans Arabic"',notice),document.fonts.load('500 32px "IBM Plex Sans Arabic"',notice)]).catch(()=>{}),new Promise(res=>setTimeout(res,1800))]);}
- const out=[],max=Math.ceil(r.lines.length/9);for(let i=0;i<max;i++)out.push(sheet(r,r.lines.slice(i*9,(i+1)*9),i+1,max));return pdf(out);
+ const max=Math.ceil(r.lines.length/9),scale=max>2?1.25:max>1?1.6:2,pages=[];
+ for(let i=0;i<max;i++)pages.push(sheet(r,r.lines.slice(i*9,(i+1)*9),i+1,max,scale));
+ let canvas=pages[0];
+ if(pages.length>1){canvas=document.createElement('canvas');canvas.width=Math.round(W*scale);canvas.height=pages.length*Math.round(H*scale)+(pages.length-1)*Math.round(GAP*scale);const g=canvas.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);pages.forEach((p,i)=>g.drawImage(p,0,i*(Math.round(H*scale)+Math.round(GAP*scale))));}
+ return new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(Error('png failed')),'image/png'));
 }
-async function downloadReceipt(r){try{const blob=await receiptPDF(r), a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=String(r.orderNo).replace(/[^a-zA-Z0-9_-]/g,'')+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}catch(e){alert('التحميل ما اكتملش. جرّب تاني.');}}
-Object.assign(window,{receiptMarkup,receiptPDF,downloadReceipt,invoiceNotice:notice});
+const fileName=r=>String(r.orderNo||'AMW').replace(/[^a-zA-Z0-9_-]/g,'')+'.png';
+let memo={key:'',blob:null,run:null};
+function receiptBlob(r){const key=String(r.orderNo||'');if(memo.key===key&&memo.blob)return Promise.resolve(memo.blob);if(memo.key===key&&memo.run)return memo.run;const run=receiptPNG(r).then(b=>{if(memo.key===key)memo.blob=b;return b;},e=>{if(memo.key===key)memo.run=null;throw e;});memo={key,blob:null,run};return run;}
+function primeReceipt(r){receiptBlob(r).catch(()=>{});}
+async function downloadReceipt(r){try{const blob=await receiptBlob(r),a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=fileName(r);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}catch(e){alert('التحميل ما اكتملش. جرّب تاني.');}}
+const STORE_WA='201031441064';
+const shareText=r=>`فاتورة AM WEAR\nكود البيعة: ${r.orderNo}\nالإجمالي: ${M(r.total)}`;
+function fallbackShare(r){downloadReceipt(r);const a=document.createElement('a');a.href=`https://wa.me/${STORE_WA}?text=`+encodeURIComponent(shareText(r));a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();}
+async function shareReceipt(r){try{const blob=await receiptBlob(r),file=new File([blob],fileName(r),{type:'image/png'}),data={files:[file],text:shareText(r)};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return 'shared';}catch(e){if(e&&e.name==='AbortError')return 'canceled';}}fallbackShare(r);return 'fallback';}catch(e){alert('المشاركة ما اكتملتش. جرّب تحمّل الصورة.');return 'error';}}
+Object.assign(window,{receiptMarkup,receiptPNG,downloadReceipt,shareReceipt,primeReceipt,invoiceNotice:notice});
 })();

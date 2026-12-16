@@ -463,7 +463,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
  #product .stage__hint{margin:3px 0 0;font-size:10px}.product__media{min-width:0}
  #product .product__price{margin:4px 0}.product__qty button{height:30px}
 }
-.clock-digits{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;letter-spacing:0;line-height:1;vertical-align:middle}.clock-digits b{height:26px;min-width:29px;padding:3px;display:inline-grid;place-items:center;font-size:15px;font-weight:700;color:#ffe080;background:linear-gradient(#2b2820,#181610);border:1px solid #79602a;border-top-color:#c79938;border-radius:4px;box-shadow:0 2px 0 #3c2d12,0 4px 6px #0005,inset 0 1px 0 #fff2}.clock-digits i{font-style:normal;color:var(--accent);font-size:13px;font-weight:700;margin:0 1px}.promo-clock [data-clock-expired][hidden],.promo-clock [data-time-label][hidden]{display:none}</style>
+.clock-digits{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;letter-spacing:0;line-height:1;vertical-align:middle}.clock-digits b{height:26px;min-width:29px;padding:3px;display:inline-grid;place-items:center;font-size:15px;font-weight:700;color:#ff3b30;background:linear-gradient(#2b2820,#181610);border:1px solid #79602a;border-top-color:#c79938;border-radius:4px;box-shadow:0 2px 0 #3c2d12,0 4px 6px #0005,inset 0 1px 0 #fff2}.clock-digits i{font-style:normal;color:var(--accent);font-size:13px;font-weight:700;margin:0 1px}.promo-clock [data-clock-expired][hidden],.promo-clock [data-time-label][hidden]{display:none}</style>
 </head>
 <body>
 <div class="crt" aria-hidden="true"><div class="crt__glass"></div><div class="crt__lens"></div></div>
@@ -574,7 +574,8 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <div class="order__tick">✓</div>
       <h3 id="oDoneTitle">تم تسجيل طلبك</h3>
       <p id="oNotice" class="order__fine"></p>
-      <button class="btn btn--gold" id="oPdf" type="button">حمّل الفاتورة PDF</button>
+      <button class="btn btn--gold" id="oPng" type="button">حمّل الفاتورة PNG</button>
+      <button class="btn btn--wa" id="oShare" type="button">شارك على واتساب</button>
       <div id="oInvoice"></div>
       <a class="btn btn--wa" id="oWa" href="#" target="_blank" rel="noopener">ابعته على واتساب</a>
       <button class="btn btn--ghost" id="oFinish" type="button">تم</button>
@@ -1062,7 +1063,9 @@ document.getElementById("orderForm").addEventListener("submit", async e => {
       const done=document.getElementById("oDone");done.hidden=false;
       document.getElementById("oNotice").textContent=invoiceNotice;
       document.getElementById("oInvoice").innerHTML=receiptMarkup(receipt);
-      document.getElementById("oPdf").onclick=()=>downloadReceipt(receipt);
+      primeReceipt(receipt);
+      document.getElementById("oPng").onclick=()=>downloadReceipt(receipt);
+      document.getElementById("oShare").onclick=()=>shareReceipt(receipt);
       const wa=`تأكيد طلب AM WEAR\n${receipt.orderNo}\nالمنتج: ${AMW.name}\nالتوصيل: ${receipt.delivery===0?'مجاني':SHOP.money(receipt.delivery)}\nالإجمالي: ${fmt(receipt.total)} ج`;
       document.getElementById("oWa").href=`https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(wa)}`;
       e.target.reset();
