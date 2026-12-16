@@ -26,6 +26,8 @@
 
 <div class="topbar" role="status">
   <div class="topbar__inner">
+    <span class="topbar__item">الدفع عند الاستلام</span>
+    <span class="topbar__dot" aria-hidden="true"></span>
     <span class="topbar__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg> توصيل مجاني داخل المحلة الكبرى</span>
     <span class="topbar__dot" aria-hidden="true"></span>
     <span class="topbar__item">قطعتين بـ799ج للقطعة</span>
@@ -44,11 +46,12 @@
       </span>
     </a>
 
-    <nav class="nav" aria-label="أقسام الصفحة">
-      <a href="#product">المنتج</a>
-      <a href="#offers">العروض</a>
-      <a href="#how">إزاي تطلب</a>
-      <a href="#faq">أسئلة</a>
+    <nav class="nav" aria-label="أقسام المتجر">
+      <a href="#/" data-nav="home">الرئيسية</a>
+      <a href="#/products" data-nav="products">كل المنتجات</a>
+      <a href="#/tracksuits" data-nav="tracksuits">ترنجات رياضية</a>
+      <a href="#/offers" data-nav="offers">عروض</a>
+      <a href="#/contact" data-nav="contact">تواصل</a>
     </nav>
 
     <div class="header__actions">
@@ -202,6 +205,11 @@
           <button class="btn btn--primary btn--block" type="button" id="addToCart">أضف للسلة</button>
 
           <p class="delivery-pill delivery-pill--sm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4zM4 11h16"/><circle cx="8" cy="17" r="1.5"/></svg>
+            الدفع عند الاستلام
+          </p>
+
+          <p class="delivery-pill delivery-pill--sm">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
             توصيل مجاني داخل المحلة الكبرى — خارجه بنأكد التكلفة على واتساب
           </p>
@@ -217,6 +225,31 @@
     </div>
   </section>
 
+
+  <!-- ================= الضمان ================= -->
+  <section class="section" id="guarantee">
+    <div class="wrap">
+      <div class="guarantee">
+        <p class="guarantee__eyebrow">الجودة أولويتنا عندنا ❤️</p>
+        <p class="guarantee__lead">في AM WEAR، رضاك وثقتك أهم من أي طلب.</p>
+        <ul class="guarantee__list">
+          <li class="guarantee__item guarantee__item--strong">
+            <b>لو المنتج فيه عيب أو غير مطابق للوصف، ارفض الاستلام ومش هتدفع حاجة.</b>
+          </li>
+          <li class="guarantee__item">
+            <span>لو المنتج سليم لكن غيرت رأيك، تقدر ترفض الاستلام مع تحمل تكلفة الإرجاع:</span>
+            <ul class="guarantee__sub">
+              <li>٣٠ جنيه داخل المحلة الكبرى.</li>
+              <li>١٠٠ جنيه خارج المحلة الكبرى.</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="guarantee__foot">إحنا مش هدفنا نبيعك قطعة وخلاص، هدفنا إنك تكون راضي عن اختيارك.</p>
+        <p class="guarantee__brand">AM WEAR — البس اللي يعجبك بالسعر اللي يعجبك.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= PRODUCTS ================= -->
   <section class="section" id="products">
     <div class="wrap">
@@ -225,6 +258,18 @@
         <p class="section__sub">بنكبر بالراحة — كل منتج جديد بيظهر هنا لوحده.</p>
       </div>
       <div class="products" id="productsGrid"></div>
+    </div>
+  </section>
+
+
+  <!-- ================= وصل حديثًا ================= -->
+  <section class="section" id="new-arrivals" hidden>
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title">وصل حديثًا</h2>
+        <p class="section__sub">أحدث اللي نزل عندنا.</p>
+      </div>
+      <div class="products" id="newArrivalsGrid"></div>
     </div>
   </section>
 
@@ -335,6 +380,18 @@
 
       <div class="faq" id="faqList">
         <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false"><span>الدفع بيتم إزاي؟</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a"><p>الدفع عند الاستلام — مش بتدفع أي حاجة قبل ما المنتج يوصلك.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false"><span>الطلب بيوصل في كام يوم؟</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a"><p>التوصيل خلال ٤ أيام عمل.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false"><span>لو المنتج مش عاجبني أو فيه عيب؟</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a"><p>افحص المنتج وقت الاستلام. لو فيه عيب أو غير مطابق للوصف، ارفض الاستلام ومش هتدفع حاجة. ولو المنتج سليم لكن غيرت رأيك، تقدر ترفض الاستلام مع تحمل تكلفة الإرجاع: ٣٠ جنيه داخل المحلة الكبرى، و١٠٠ جنيه خارج المحلة الكبرى. مفيش إرجاع بعد الاستلام.</p></div>
+        </div>
+        <div class="faq__item">
           <button class="faq__q" type="button" aria-expanded="false"><span>هل التوصيل مجاني؟</span><span class="faq__icon" aria-hidden="true"></span></button>
           <div class="faq__a"><p>أيوه — التوصيل مجاني داخل المحلة الكبرى.</p></div>
         </div>
@@ -362,7 +419,32 @@
     </div>
   </section>
 
+
+  <!-- ================= تواصل ================= -->
+  <section class="section" id="contact">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <h2 class="section__title">تواصل معانا</h2>
+        <p class="section__sub">أسرع طريق واتساب — بنرد عليك ونساعدك في المقاس والطلب.</p>
+      </div>
+      <div class="contact">
+        <a class="contact__wa" href="https://wa.me/201031441064" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <span>واتساب: <b dir="ltr">01031441064</b></span>
+        </a>
+        <div class="contact__social">
+          <p class="contact__social-title">شوفنا على السوشيال</p>
+          <p class="contact__social-note">مكان لينكات السوشيال جاهز — بتتحط أول ما توصل من كابتن البراند.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<a class="fab-wa" href="https://wa.me/201031441064" target="_blank" rel="noopener" aria-label="كلمنا على واتساب">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
 
 <div class="dealbar" id="dealBar" role="status">
   <span class="dealbar__txt">العرض ساري لمدة ٢٤ ساعة · <b class="deal__time" id="dealTimerBar">24:00:00</b></span>
@@ -497,6 +579,21 @@
 
       <div class="review" id="checkoutReview" aria-live="polite"></div>
       <p class="review__delivery" id="deliveryNote"></p>
+    </div>
+
+
+    <div class="modal__done" id="orderDone" hidden>
+      <div class="done">
+        <p class="done__badge">تم تجهيز طلبك ✅</p>
+        <p class="done__ref">رقم الطلب عندك: <b id="orderRef" dir="ltr">—</b></p>
+        <p class="done__note">الرقم ده مرجع محلي على جهازك — الطلب بيتأكد لما تبعت رسالة الواتساب.</p>
+        <div class="done__body" id="orderSummary"></div>
+        <a class="btn btn--wa btn--block" id="orderWaAgain" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          ابعت الطلب على واتساب تاني
+        </a>
+        <p class="done__cod">الدفع عند الاستلام · التوصيل خلال ٤ أيام عمل</p>
+      </div>
     </div>
 
     <footer class="modal__foot">
