@@ -141,8 +141,8 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .product__guarantee{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.95}
 .product__guarantee b{color:var(--soft);font-weight:600}
 /* ===== أقسام ===== */
-.brand,.wall,.spec,.reviews,.social,.orderSec,.foot{background:var(--paper);border-top:1px solid var(--rule)}
-.brand__in,.wall__head,.spec__grid,.reviews__in,.social__in,.orderSec__in,.foot__in{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.brand,.spec,.reviews,.social,.orderSec,.foot{background:var(--paper);border-top:1px solid var(--rule)}
+.brand__in,.spec__grid,.reviews__in,.social__in,.orderSec__in,.foot__in{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
 .brand{padding:clamp(56px,8vw,120px) 0}
 .brand__kicker{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
 .brand__title{font-family:var(--disp);font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.3;max-width:22ch}
@@ -152,11 +152,6 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .brand__row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:clamp(32px,5vw,64px)}
 .brand__fact{background:var(--paper);padding:22px 20px;font-size:12px;color:var(--muted);font-weight:400}
 .brand__fact b{display:block;font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px}
-.wall{padding:clamp(48px,7vw,96px) 0 0;overflow:hidden}
-.wall__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(20px,3vw,36px)}
-.wall__title{font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.6vw,34px)}
-.wall__note{margin:0;font-size:12.5px;color:var(--muted);max-width:38ch;line-height:1.9}
-.rows{display:grid;gap:10px;padding-bottom:clamp(40px,6vw,80px)}
 .row{overflow:hidden}
 .row__track{display:flex;gap:10px;will-change:transform;cursor:grab}
 .row.is-drag .row__track{cursor:grabbing}
@@ -223,7 +218,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .order__no b,.order__total b{font-family:var(--disp);color:var(--ink)}
 /* ===== الفوتر ===== */
 .foot{padding:clamp(56px,8vw,100px) 0 0}
-.foot__in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:clamp(24px,4vw,60px);padding-bottom:clamp(40px,6vw,72px)}
+.foot__in{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,4vw,60px);padding-bottom:clamp(40px,6vw,72px)}
 .foot__house{display:grid;gap:14px;align-content:start}
 .foot__logo-img{width:64px;height:64px;border-radius:0;border:1px solid var(--rule)}
 .foot__house .ct-mark{font-family:var(--disp);font-size:12px;letter-spacing:.16em;color:var(--ink);font-weight:700}
@@ -231,7 +226,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .foot h4{font-family:var(--body);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 16px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:13px;color:var(--soft);font-weight:300}
 .foot a:hover{color:var(--gold)}
-.foot__wa{margin-top:6px}
+.foot__wa{margin-top:12px;display:inline-flex;align-items:center;gap:8px}.foot__wa svg{width:18px;height:18px;flex:none}
 .foot__bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:20px var(--pad);font-size:11px;color:var(--muted);letter-spacing:.04em;max-width:var(--maxw);margin:0 auto}
 /* ===== السلة ===== */
 .drawer{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6)}
@@ -404,7 +399,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 <div class="bar" id="bar">
   <span class="bar__mark" style="display:inline-flex;align-items:center;gap:9px"><span class="logo-badge bar__logo"><img src="assets/img/amwear-mark.png" alt="" width="26" height="26"></span>AM WEAR</span>
   <span style="display:flex;gap:10px;align-items:center">
-    <a class="bar__cta" href="#wall">المنتج</a>
+    <a class="bar__cta" href="#product">المنتج</a>
     <button class="bar__cta bar__cart" id="cartOpen" type="button" aria-label="فتح السلة">السلة <span id="cartCount">0</span></button>
   </span>
 </div>
@@ -579,94 +574,30 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
   </div>
 </section>
 
-<section class="wall" id="wall">
-  <div class="wall__head">
-    <h2 class="wall__title">حيطة<br>اللوكس</h2>
-    <p class="wall__note">اسحب كل صف — كل لوك بيفتح على صفحته: الصور، المقاسات، والسعر، وقد إيه بتوفّر.</p>
-  </div>
-  <div class="rows" id="rows"></div>
-</section>
-
-
 <section class="brand" id="brand">
   <div class="brand__in">
     <p class="brand__kicker">إحنا مين</p>
     <h2 class="brand__title">من المحلة — <em>هدوم بتتحرك معاك</em></h2>
     <p class="brand__copy">إحنا من المحلة الكبرى، وكل اللي اتعلمناه على الحلبة حطناه في هدوم اللاعيبة. <b>الترنج ده مش هودي للفلة</b> — ده لبس لاعب بيتنطط ويتحرك ويتعرق فيه، عشان كده القصة واسعة والحركة مفتوحة والقماش بيتنفس.</p>
-    <p class="brand__copy">AM WEAR بتجيب القطعة، وتلبسها للاعب، وتشوفها في التمرين قبل ما تنزل للناس. مفيش قطعة بتخرج من غير ما تتلبس وتتجرب الأول.</p>
-    <div class="brand__row">
-      <div class="brand__fact"><b>المحلة الكبرى</b>الغربية — من هنا بدأنا</div>
-      <div class="brand__fact"><b>لبس لاعبين</b>مش لبس خروجات</div>
-      <div class="brand__fact"><b>٤ أيام عمل</b>التوصيل بعد تأكيد الطلب</div>
-      <div class="brand__fact"><b>عند الاستلام</b>تدفع لما توصلك وتشوفها</div>
-    </div>
-  </div>
+    <p class="brand__copy">AM WEAR بتجيب القطعة، وتلبسها للاعب، وتشوفها في التمرين قبل ما تنزل للناس. مفيش قطعة بتخرج من غير ما تتلبس وتتجرب الأول.</p>  </div>
 </section>
-
-<section class="spec" id="spec">
-  <div class="spec__grid">
-    <div>
-      <h3>المنتج</h3>
-      <ul><li>الترنج السويسري — تصميم On</li><li>جاكيت بكابيشو وسوستة كاملة</li><li>بنطلون رياضي بخطوط جانبية</li><li>أسود بخطوط بيضاء · أوف-وايت</li></ul>
-    </div>
-    <div>
-      <h3>المقاسات</h3>
-      <ul><li>L — ٦٠ إلى ٧٠ كجم</li><li>XL — ٧٠ إلى ٨٠ كجم</li><li>2XL — ٨٠ إلى ٩٠ كجم</li><li>3XL — ٩٠ إلى ١٠٠ كجم</li><li>الأوزان استرشادية · الحد الأقصى ١٠٠ كجم</li></ul>
-    </div>
-    <div>
-      <h3>الأسعار</h3>
-      <ul><li>قطعة واحدة: ٩٩٩ ج <s>١٢٠٠ ج</s></li><li>قطعتين: ٨٩٩ ج للقطعة</li><li>٣ قطع أو أكثر: ٧٩٩ ج للقطعة</li><li>الدفع عند الاستلام</li><li>التوصيل خلال ٤ أيام عمل</li></ul>
-    </div>
-    <div>
-      <h3>الضمان</h3>
-      <ul><li><b>لو المنتج فيه عيب أو غير مطابق للوصف، ارفض الاستلام ومش هتدفع حاجة.</b></li><li>لو سليم لكن غيرت رأيك: ترفض الاستلام وتتحمل الإرجاع ٣٠ ج داخل المحلة · ١٠٠ ج خارجها</li><li>مفيش إرجاع بعد الاستلام</li></ul>
-    </div>
-    <div class="spec__big"><span>AM WEAR — البس اللي يعجبك بالسعر اللي يعجبك</span><span>واتساب: 01031441064</span></div>
-  </div>
-</section>
-
-
-<section class="spec" id="size" aria-labelledby="sizeTitle">
-  <div class="spec__grid">
-    <div>
-      <h3>دليل المقاسات</h3>
-      <ul>
-        <li><span>L</span><b>٦٠ – ٧٠ كجم</b></li>
-        <li><span>XL</span><b>٧٠ – ٨٠ كجم</b></li>
-        <li><span>2XL</span><b>٨٠ – ٩٠ كجم</b></li>
-        <li><span>3XL</span><b>٩٠ – ١٠٠ كجم</b></li>
-      </ul>
-    </div>
-    <div>
-      <h3>إزاي تختار</h3>
-      <ul>
-        <li><span>القصة</span><b>واسعة شوية، مريحة في الحركة</b></li>
-        <li><span>لو بين مقاسين</span><b>خد الأكبر</b></li>
-        <li><span>الأوزان</span><b>استرشادية — مش شرط دقيقة</b></li>
-        <li><span>محتاج مساعدة</span><b>كلّمنا على واتساب</b></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section class="spec" id="faq" aria-labelledby="faqTitle">
   <div class="spec__grid">
     <div>
       <h3>أسئلة متكررة</h3>
       <ul>
         <li><span>الدفع إزاي؟</span><b>عند الاستلام</b></li>
-        <li><span>التوصيل بياخد قد إيه؟</span><b>٤ أيام عمل</b></li>
-        <li><span>التوصيل بكام؟</span><b>مجاني داخل المحلة الكبرى</b></li>
-        <li><span>بره المحلة؟</span><b>بنأكد السعر على واتساب</b></li>
+        <li><span>التوصيل بياخد قد إيه؟</span><b>٤ أيام عمل · مجاني داخل المحلة الكبرى · بره المحلة بنأكد السعر على واتساب</b></li>
+        <li><span>الاستبدال؟</span><b>ارفضه عند الاستلام: عيب أو مش مطابق → مش هتدفع حاجة · غيرت رأيك → الإرجاع ٣٠ ج داخل المحلة و١٠٠ ج بره · مفيش إرجاع بعد الاستلام</b></li>
+        <li><span>المقاس؟</span><b>من L لـ 3XL والأوزان جنب كل مقاس فوق — لو بين مقاسين خد الأكبر</b></li>
+        <li><span>التواصل؟</span><b>واتساب 01031441064</b></li>
       </ul>
     </div>
     <div>
-      <h3>الاستبدال والضمان</h3>
+      <h3>إزاي تختار</h3>
       <ul>
-        <li><span>المنتج فيه عيب؟</span><b>ارفض الاستلام ومش هتدفع حاجة</b></li>
-        <li><span>مش عاجبك؟</span><b>ارفضه عند الاستلام</b></li>
-        <li><span>مصاريف الإرجاع</span><b>٣٠ ج داخل المحلة · ١٠٠ ج بره</b></li>
-        <li><span>بعد الاستلام</span><b>مفيش إرجاع</b></li>
+        <li><span>القصة</span><b>واسعة شوية، مريحة في الحركة</b></li>
+        <li><span>الأوزان</span><b>استرشادية — مش شرط دقيقة</b></li>
       </ul>
     </div>
   </div>
@@ -734,29 +665,10 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <h4>الطلب</h4>
       <ul>
         <li><a href="https://wa.me/201031441064" target="_blank" rel="noopener">واتساب: 01031441064</a></li>
-        <li>الدفع عند الاستلام</li>
-        <li>التوصيل خلال ٤ أيام عمل</li>
-        <li>توصيل مجاني داخل المحلة الكبرى</li>
-        <li>بره المحلة: بنأكد سعر التوصيل على واتساب</li>
+        <li><a href="#product">المنتج</a></li>
+        <li><a href="#faq">أسئلة متكررة</a></li>
       </ul>
-    </div>
-    <div>
-      <h4>الضمان</h4>
-      <ul>
-        <li>لو المنتج فيه عيب أو مش مطابق للوصف، ارفض الاستلام ومش هتدفع حاجة</li>
-        <li>لو سليم وعجبك مش عايزه: ترفضه وتتحمل الإرجاع ٣٠ ج داخل المحلة · ١٠٠ ج بره</li>
-        <li>مفيش إرجاع بعد الاستلام</li>
-      </ul>
-    </div>
-    <div>
-      <h4>المقاسات</h4>
-      <ul>
-        <li>L — ٦٠ إلى ٧٠ كجم</li>
-        <li>XL — ٧٠ إلى ٨٠ كجم</li>
-        <li>2XL — ٨٠ إلى ٩٠ كجم</li>
-        <li>3XL — ٩٠ إلى ١٠٠ كجم</li>
-      </ul>
-      <a class="foot__wa" href="https://wa.me/201031441064" target="_blank" rel="noopener">
+      <a class="btn btn--wa foot__wa" href="https://wa.me/201031441064" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4-2.6 10 10 0 0 1-2-3c-.2-.6-.2-1.2 0-1.6.2-.4.9-1 1.2-1.1.3-.1.6 0 .8.3l.8 1.3c.1.3.1.5-.1.8l-.5.6c-.1.2-.2.4 0 .6.3.6.8 1.2 1.4 1.7.5.4 1 .7 1.4.8.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.8c.3.1.4.4.3.7Z"/></svg>
         اطلب على واتساب
       </a>
@@ -764,7 +676,6 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
   </div>
   <div class="foot__bottom">
     <span>© ٢٠٢٦ AM WEAR — المحلة الكبرى، الغربية</span>
-    <span>الأسعار: ٩٩٩ ج للقطعة · ٨٩٩ ج من قطعتين · ٧٩٩ ج من ٣ قطع</span>
   </div>
 </footer>
 
@@ -826,30 +737,6 @@ function onScroll(){
 }
 addEventListener("scroll", () => requestAnimationFrame(onScroll), {passive:true});
 onScroll();
-
-/* ===== حيطة اللوكس: 3 صفوف × تكرار ===== */
-const rowsEl = document.getElementById("rows");
-const PER = 14;
-for (let r=0; r<3; r++){
-  const row = document.createElement("div"); row.className = "row";
-  const tr = document.createElement("div"); tr.className = "row__track";
-  const items = [];
-  for (let i=0;i<PER;i++){ items.push(AMW.looks[(i + r*2) % AMW.looks.length]); }
-  const all = items.concat(items);
-  tr.innerHTML = all.map((lk, idx) => `<button class="look" data-idx="${idx % items.length}" aria-label="${lk.label}">
-      <img src="${lk.img}" alt="${lk.label}" loading="lazy"><span class="look__tag"><span>${lk.label}</span><span>${fmt(AMW.base)} ج</span></span></button>`).join("");
-  row.appendChild(tr); rowsEl.appendChild(row);
-  let x = 0, startX = 0, dragging = false, half = 0;
-  const measure = () => { half = tr.scrollWidth / 2; };
-  requestAnimationFrame(measure); addEventListener("resize", measure);
-  const set = v => { x = v; if (half) { while (x <= -half) x += half; while (x > 0) x -= half; } tr.style.transform = `translate3d(${x}px,0,0)`; };
-  set(r % 2 ? -120 : -40);
-  row.addEventListener("pointerdown", e => { dragging = true; startX = e.clientX - x; row.classList.add("is-drag"); row.setPointerCapture(e.pointerId); });
-  row.addEventListener("pointermove", e => { if (dragging) set(e.clientX - startX); });
-  const stop = () => { dragging = false; row.classList.remove("is-drag"); };
-  row.addEventListener("pointerup", stop); row.addEventListener("pointercancel", stop);
-  row.addEventListener("click", e => { const b = e.target.closest(".look"); if (b) openProduct(+b.dataset.idx); });
-}
 
 const COUNTDOWN_END = "";   // حط هنا موعد انتهاء العرض بالشكل 2026-12-20T23:59:00+02:00 — وهي فاضية العداد بيختفي
 /* ===== العداد التنازلي ===== */
