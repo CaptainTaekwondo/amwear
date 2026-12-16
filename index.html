@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
 <meta name="description" content="الترنج السويسري من AM WEAR — ٩٩٩ ج للقطعة، ٨٩٩ من قطعتين، ٧٩٩ من ٣ قطع. الدفع عند الاستلام والتوصيل خلال ٤ أيام عمل.">
-<link rel="icon" href="favicon.ico" sizes="any">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AM WEAR">
+<meta property="og:title" content="AM WEAR — الترنج السويسري | Drop 001">
+<meta property="og:description" content="الترنج السويسري من AM WEAR — 999 ج للقطعة، 899 من قطعتين، 799 من 3 قطع. الدفع عند الاستلام.">
+<meta property="og:image" content="https://captaintaekwondo.github.io/amwear/assets/img/model/couples.jpg">
+<meta property="og:url" content="https://captaintaekwondo.github.io/amwear/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/fav-32.png">
 <link rel="apple-touch-icon" href="assets/img/fav-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +28,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{font-family:var(--body);font-weight:400;font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{font-family:var(--body);font-weight:400;font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
@@ -46,12 +54,12 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .bar__cart{background:var(--ink);color:var(--gold-ink);border-color:var(--ink)}
 .logo-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden}
 .heroTrack{position:relative;height:auto}
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;background:#080808;padding-top:60px}
-.hero__bg{position:absolute;inset:0;z-index:0}
-.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.55;filter:saturate(.9)}
-.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,6,.72) 0%,rgba(6,6,6,.86) 55%,rgba(6,6,6,.97) 100%)}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;background:#000;padding-top:60px}
+.hero__bg{position:absolute;inset:0;z-index:0;display:none}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;opacity:.3;filter:saturate(.85) contrast(1.05)}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,6,.55) 0%,rgba(6,6,6,.8) 45%,rgba(6,6,6,.96) 100%)}
 .hero__body{position:relative;z-index:2;grid-column:1;align-self:center;padding:clamp(24px,4vh,56px) clamp(20px,4vw,64px) clamp(24px,4vh,56px) clamp(20px,4vw,56px);max-width:760px;width:100%}
-.hero__line{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.6vw,76px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 14px;overflow-wrap:anywhere}
+.hero__line{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.6vw,76px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 14px;overflow-wrap:anywhere;max-width:100%}
 .hero__line em{font-style:normal;color:var(--gold)}
 .hero__line .out{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.78)}
 .hero__sub{font-size:clamp(14px,1.2vw,16.5px);color:rgba(255,255,255,.72);max-width:44ch;margin:0 0 24px;font-weight:300;line-height:1.9}
@@ -80,7 +88,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .product{position:relative;inset:auto;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);
   gap:clamp(24px,4vw,72px);max-width:var(--maxw);margin:0 auto;padding:clamp(48px,7vw,110px) var(--pad);background:var(--paper);align-items:start}
 .product.is-on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr)}
-.product__stage{position:relative;aspect-ratio:4/5;background:#0d0d0d;border:1px solid var(--rule);overflow:hidden;
+.product__stage{position:relative;aspect-ratio:4/5;background:#000;border:1px solid var(--rule);overflow:hidden;
   touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .product__stage img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:bottom center;
   opacity:0;transition:opacity .08s linear;pointer-events:none;-webkit-user-drag:none;animation:none!important}
@@ -105,6 +113,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .product__save{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:2px 8px;border-radius:var(--r);font-size:11.5px;font-weight:600;letter-spacing:.06em}
 .product__tiers{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.9}
 .product__models,.product__colors,.product__sizes{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+.product__colors[hidden]{display:none}
 .color-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:var(--r);
   background:transparent;color:var(--soft);font-family:var(--body);font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
 .color-btn i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
@@ -227,13 +236,14 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .drawer__empty{color:var(--muted);font-size:13px;font-weight:300}
 .citem{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
 .citem img{width:64px;aspect-ratio:3/4;object-fit:cover;background:#0d0d0d}
+.citem__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .citem__name{font-size:13px;font-weight:500}
 .citem__meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--muted)}
 .citem__qty{display:inline-flex;align-items:center;border:1px solid var(--rule-strong)}
 .citem__qty button{width:26px;height:26px;background:transparent;border:0;color:var(--ink);cursor:pointer}
 .citem__qty span{min-width:24px;text-align:center}
 .citem__del{background:transparent;border:0;color:var(--muted);font-size:11px;cursor:pointer;text-decoration:underline}
-.citem__line{font-size:13px;color:var(--ink)}
+.citem__line{font-size:13px;color:var(--ink);white-space:nowrap;font-weight:600}
 .drawer__foot{border-top:1px solid var(--rule);padding:18px 22px;display:grid;gap:12px}
 .totals{margin:0;display:grid;gap:8px;font-size:12.5px;color:var(--muted)}
 .totals div{display:flex;justify-content:space-between;gap:10px}
@@ -251,10 +261,14 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 @media(max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:52px}
   .hero__bg{display:none}
-  .hero__body{align-self:start;padding:clamp(14px,3vh,28px) var(--pad) 40vh}
-  .hero__line{font-size:clamp(28px,8.6vw,40px);line-height:1.08}
-  .hero__cta{gap:12px}
-  .hero__cut{height:52vh;width:min(94vw,470px);left:50%;transform:translateX(-50%);overflow:hidden}
+  .hero__body{align-self:start;min-width:0;padding:clamp(14px,3vh,28px) var(--pad) calc(50vh + 28px)}
+  .hero__line{font-size:clamp(26px,8.2vw,38px);line-height:1.1}
+  .hero__cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:100%;align-items:stretch}
+  .hero__price{grid-column:1/-1;order:-1;display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+  .hero__price small{margin:0}
+  .hero__cta .btn{width:100%;justify-content:center;padding:0 12px}
+  .hero__price small{letter-spacing:.04em;padding-inline-end:4px}
+  .hero__cut{height:50vh;width:min(92vw,460px);inset-inline:0;left:auto;right:auto;margin-inline:auto;transform:none;overflow:hidden}
   .hero__cut{width:min(86vw,430px);left:50%;transform:translateX(-50%)}
   .hero__cut img{transform:none}
   .product{grid-template-columns:1fr;padding-top:clamp(28px,6vw,56px);gap:22px}
@@ -273,6 +287,47 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
   .brand__row{grid-template-columns:1fr}
   .product__actions .btn{height:48px}
 }
+
+/* ===== أقسام: العروض والمميزات والتقييمات ===== */
+.sect__title{font-family:var(--disp);font-weight:800;font-size:clamp(26px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;margin:14px 0 30px;max-width:22ch}
+.offers,.feats,.social{padding:clamp(56px,8vw,110px) 0}
+.offers__in,.feats__in{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.tier{display:grid;gap:6px;align-content:start;padding:clamp(20px,2.4vw,32px);background:var(--paper);border:0;text-align:start;cursor:pointer;position:relative;transition:background .15s}
+.tier:hover{background:#0d0d0d}
+.tier[aria-pressed="true"]{background:#0d0d0d;box-shadow:inset 0 0 0 1px var(--gold)}
+.tier__label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tier__price{font-family:var(--disp);font-weight:800;font-size:clamp(30px,3.6vw,46px);line-height:1.05;color:var(--ink)}
+.tier__price i{font-style:normal;font-size:.5em;font-weight:600;color:var(--soft);margin-inline-start:4px}
+.tier__was{color:var(--muted);font-size:13px;text-decoration-thickness:1px}
+.tier__save{font-size:12.5px;font-weight:600;color:var(--gold);letter-spacing:.02em}
+.tier__unit{font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.tier--best{border:0;box-shadow:inset 0 0 0 1px var(--gold)}
+.tier--best .tier__label,.tier--best .tier__unit{color:var(--gold)}
+.tier__flag{position:absolute;top:0;inset-inline-end:0;background:var(--gold);color:var(--gold-ink);font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 10px}
+.offers__foot{margin:18px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.feats__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.feat{padding:clamp(18px,2.2vw,28px);background:var(--paper)}
+.feat__n{font-family:var(--disp);font-weight:800;font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.feat h3{font-size:17px;font-weight:700;margin:10px 0 6px}
+.feat p{margin:0;font-size:13.5px;font-weight:300;color:var(--soft);line-height:1.8}
+.feats__studio{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0;margin-top:0}
+.feats__studio img{width:100%;height:clamp(280px,38vw,520px);object-fit:cover;object-position:center top;display:block}
+@media(max-width:900px){
+  .tiers{grid-template-columns:1fr}
+  .tier{grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;padding:16px 18px;
+    grid-template-areas:"flag flag" "label price" "was price" "save price" "unit price"}
+  .tier__flag{position:static;grid-area:flag;justify-self:start;margin-bottom:6px}
+  .tier__label{grid-area:label;align-self:end}
+  .tier__price{grid-area:price;align-self:center;text-align:end;font-size:34px}
+  .tier__was{grid-area:was}
+  .tier__save{grid-area:save}
+  .tier__unit{grid-area:unit;align-self:start}
+  .feats__grid{grid-template-columns:1fr 1fr}
+  .feats__studio{grid-template-columns:1fr}
+  .feats__studio img{height:clamp(260px,60vw,420px)}
+}
+
 /* شريط الشراء الثابت على الموبايل */
 .buybar{position:fixed;inset-inline:0;bottom:0;z-index:80;display:none;align-items:center;justify-content:space-between;gap:14px;
   padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(10,10,10,.94);backdrop-filter:blur(12px);border-top:1px solid var(--rule)}
@@ -330,7 +385,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <a class="btn btn--ghost" href="#order">اطلب الآن</a>
     </div>
   </div>
-  <div class="hero__cut" aria-hidden="true"><img src="assets/img/model/boy-white-front.png" alt=""></div>
+  <div class="hero__cut" aria-hidden="true"><img src="assets/img/model/boy-white-front.jpg" alt=""></div>
 </section>
 
 <div class="marquee" aria-hidden="true">
@@ -345,8 +400,8 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 <section class="product" id="product" aria-labelledby="pName">
   <div class="product__media">
   <div class="product__stage" id="pStage">
-    <img id="pImg" src="assets/img/model/boy-white-front.png" alt="الترنج السويسري — ولد، أبيض" draggable="false" fetchpriority="high">
-    <img id="pImgB" src="assets/img/model/boy-white-back.png" alt="الترنج السويسري — ظهر الموديل" draggable="false">
+    <img id="pImg" src="assets/img/model/boy-white-front.jpg" alt="الترنج السويسري — ولد، أبيض" draggable="false" fetchpriority="high">
+    <img id="pImgB" src="assets/img/model/boy-white-back.jpg" alt="الترنج السويسري — ظهر الموديل" draggable="false">
   </div>
   <p class="stage__hint">اضغط باستمرار على الصورة لمشاهدة الظهر · اسحب لتغيير الموديل</p>
   <div class="rail" id="pRail" role="group" aria-label="صور المنتج"></div>
@@ -360,7 +415,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <s class="product__was" id="pWas">1,200 ج</s>
       <span class="product__save" id="pSave">توفر 201 ج</span>
     </div>
-    <p class="product__tiers" id="pTiers">قطعة واحدة ٩٩٩ ج · قطعتين ٨٩٩ ج للقطعة · ٣ قطع أو أكثر ٧٩٩ ج للقطعة</p>
+    <p class="product__tiers" id="pTiers">قطعة واحدة 999 ج · قطعتين 899 ج للقطعة · 3 قطع أو أكثر 799 ج للقطعة</p>
     <div class="product__models" id="pModels" role="radiogroup" aria-label="الموديل"></div>
     <div class="product__colors" id="pColors" role="radiogroup" aria-label="اللون"></div>
     <div class="product__sizes" id="pSizes" role="radiogroup" aria-label="المقاس"></div>
@@ -372,6 +427,93 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <button class="btn btn--ghost" type="button" id="pNext">لوك تاني</button>
     </div>
     <p class="product__guarantee"><b>لو المنتج فيه عيب أو غير مطابق للوصف، ارفض الاستلام ومش هتدفع حاجة.</b><br>الدفع عند الاستلام · التوصيل خلال ٤ أيام عمل.</p>
+  </div>
+</section>
+
+
+<section class="offers" id="offers" aria-labelledby="offTitle">
+  <div class="offers__in">
+    <p class="eyebrow">العروض · <b>DROP 001</b></p>
+    <h2 class="sect__title" id="offTitle">اختار كام قطعة<br>والسعر يتغير معاك.</h2>
+    <div class="tiers" id="tiers" role="group" aria-label="عروض الأسعار">
+      <button class="tier" type="button" data-qty="1" aria-pressed="false">
+        <span class="tier__label">قطعة واحدة</span>
+        <span class="tier__price">999 <i>ج</i></span>
+        <s class="tier__was">1,200 ج</s>
+        <span class="tier__save">توفير 201 ج</span>
+      </button>
+      <button class="tier" type="button" data-qty="2" aria-pressed="false">
+        <span class="tier__label">قطعتين</span>
+        <span class="tier__price">899 <i>ج</i></span>
+        <s class="tier__was">1,200 ج</s>
+        <span class="tier__save">توفير 200 ج</span>
+        <span class="tier__unit">سعر القطعة</span>
+      </button>
+      <button class="tier tier--best" type="button" data-qty="3" aria-pressed="false">
+        <span class="tier__flag">الأكثر توفيرًا</span>
+        <span class="tier__label">3 قطع</span>
+        <span class="tier__price">799 <i>ج</i></span>
+        <s class="tier__was">1,200 ج</s>
+        <span class="tier__save">توفير 600 ج</span>
+        <span class="tier__unit">سعر القطعة</span>
+      </button>
+    </div>
+    <p class="offers__foot">الاختيار بيحدد عدد القطع في الطلب، والسعر اللي تحت هو اللي هتدفعه بالظبط.</p>
+  </div>
+</section>
+
+<section class="feats" id="feats" aria-labelledby="featTitle">
+  <div class="feats__in">
+    <p class="eyebrow">المميزات</p>
+    <h2 class="sect__title" id="featTitle">اللي بيتعمل منه<br>واللي بيميزه.</h2>
+    <div class="feats__grid">
+      <article class="feat"><span class="feat__n">01</span><h3>وتر بروف</h3><p>قماش بيصد المية والرطوبة — للتمرين وللخروج بره.</p></article>
+      <article class="feat"><span class="feat__n">02</span><h3>تصميم سويسري</h3><p>خطوط نضيفة وخامات هادية، من غير زحمة ولا ألوان زيادة.</p></article>
+      <article class="feat"><span class="feat__n">03</span><h3>قطعتين كاملين</h3><p>جاكيت وبنطلون — الطقم كامل بالسعر، مش قطعة لوحدها.</p></article>
+      <article class="feat"><span class="feat__n">04</span><h3>قصة مريحة</h3><p>واسعة شوية عشان تتحرك فيها من غير شد.</p></article>
+      <article class="feat"><span class="feat__n">05</span><h3>من L لـ 3XL</h3><p>أربع مقاسات من ٦٠ لـ ١٠٠ كجم.</p></article>
+      <article class="feat"><span class="feat__n">06</span><h3>الدفع عند الاستلام</h3><p>تدفع لما يوصلك، والتوصيل خلال ٤ أيام عمل.</p></article>
+    </div>
+    <div class="feats__studio">
+      <img src="assets/img/model/studio-boy.jpg" alt="الترنج السويسري — أبيض" loading="lazy">
+      <img src="assets/img/model/studio-girl.jpg" alt="الترنج السويسري — أسود" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="social" id="social" aria-labelledby="socTitle">
+  <div class="social__in">
+    <p class="eyebrow">التقييمات · <b>من المشترين</b></p>
+    <h2 class="sect__title" id="socTitle">آراء اللي اشتروا<br>مش كلام إحنا كتبناه.</h2>
+    <div class="social__row">
+      <button class="soc-btn soc-like" id="likeBtn" type="button" aria-pressed="false">
+        <span class="soc-heart" aria-hidden="true">♥</span>
+        <span class="soc-like__label" id="likeLabel">أعجبني</span>
+        <span class="soc-count" id="likeCount">—</span>
+      </button>
+      <button class="soc-btn" id="commentOpen" type="button">اكتب رأيك</button>
+      <div class="soc-share">
+        <button class="soc-btn" id="shareBtn" type="button">شارك</button>
+        <div class="soc-menu" id="shareMenu" hidden>
+          <a id="shWa" href="#" target="_blank" rel="noopener">واتساب</a>
+          <a id="shFb" href="#" target="_blank" rel="noopener">فيسبوك</a>
+          <button id="shCopy" type="button">نسخ اللينك</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="cform" id="commentForm" hidden novalidate>
+      <label class="fld"><span>اسمك (اختياري)</span><input id="cName" type="text" maxlength="40" autocomplete="name" placeholder="اسمك"></label>
+      <label class="fld"><span>رأيك في المنتج</span><textarea id="cText" maxlength="500" rows="3" required placeholder="اكتب رأيك هنا..."></textarea></label>
+      <input class="cform__hp" id="cHoney" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cform__actions">
+        <button class="btn" id="cSend" type="submit">أرسل التعليق</button>
+        <button class="btn btn--ghost" id="cCancel" type="button">إلغاء</button>
+      </div>
+      <p class="fmsg" id="cMsg" role="status"></p>
+    </form>
+
+    <div class="clist" id="commentList" aria-live="polite"></div>
   </div>
 </section>
 
@@ -417,7 +559,6 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <h3>الضمان</h3>
       <ul><li><b>لو المنتج فيه عيب أو غير مطابق للوصف، ارفض الاستلام ومش هتدفع حاجة.</b></li><li>لو سليم لكن غيرت رأيك: ترفض الاستلام وتتحمل الإرجاع ٣٠ ج داخل المحلة · ١٠٠ ج خارجها</li><li>مفيش إرجاع بعد الاستلام</li></ul>
     </div>
-    <div class="reviews" id="reviews"></div>
     <div class="spec__big"><span>AM WEAR — البس اللي يعجبك بالسعر اللي يعجبك</span><span>واتساب: 01031441064</span></div>
   </div>
 </section>
@@ -513,40 +654,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
   </div>
 </section>
 
-<section class="social" id="social" aria-labelledby="socTitle">
-  <div class="social__in">
-    <h2 class="social__title" id="socTitle">شارك رأيك</h2>
-    <div class="social__row">
-      <button class="soc-btn soc-like" id="likeBtn" type="button" aria-pressed="false">
-        <span class="soc-heart" aria-hidden="true">♥</span>
-        <span class="soc-like__label" id="likeLabel">أعجبني</span>
-        <span class="soc-count" id="likeCount">—</span>
-      </button>
-      <button class="soc-btn" id="commentOpen" type="button">💬 اكتب رأيك</button>
-      <div class="soc-share">
-        <button class="soc-btn" id="shareBtn" type="button">🔗 شارك</button>
-        <div class="soc-menu" id="shareMenu" hidden>
-          <a id="shWa" href="#" target="_blank" rel="noopener">واتساب</a>
-          <a id="shFb" href="#" target="_blank" rel="noopener">فيسبوك</a>
-          <button id="shCopy" type="button">نسخ اللينك</button>
-        </div>
-      </div>
-    </div>
 
-    <form class="cform" id="commentForm" hidden novalidate>
-      <label class="fld"><span>اسمك (اختياري)</span><input id="cName" type="text" maxlength="40" autocomplete="name" placeholder="اسمك"></label>
-      <label class="fld"><span>رأيك في المنتج</span><textarea id="cText" maxlength="500" rows="3" required placeholder="اكتب رأيك هنا..."></textarea></label>
-      <input class="cform__hp" id="cHoney" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="cform__actions">
-        <button class="btn" id="cSend" type="submit">أرسل التعليق</button>
-        <button class="btn btn--ghost" id="cCancel" type="button">إلغاء</button>
-      </div>
-      <p class="fmsg" id="cMsg" role="status"></p>
-    </form>
-
-    <div class="clist" id="commentList" aria-live="polite"></div>
-  </div>
-</section>
 
 <div class="buybar" id="buybar" aria-hidden="true">
   <div class="buybar__info"><span class="buybar__price">٩٩٩ ج</span><span class="buybar__note" id="bbStock">فاضل ٢٤ قطعة</span></div>
@@ -612,24 +720,20 @@ const AMW = {
   whatsapp:"201031441064",
   /* فيلم الهيرو: حط مسار mp4 هنا (16:9) وبيتسحب بالسكرول تلقائيًا، ولو مش موجود بتفضل الصورة */
   heroVideo:"",
-  models:[{id:"boy",name:"ولد"},{id:"girl",name:"بنت"},{id:"couples",name:"الكابلز",single:"assets/img/model/couples.jpg"}],
+  models:[{id:"boy",name:"ولد"},{id:"girl",name:"بنت"},{id:"couples",name:"الكابلز"}],
   colors:[{id:"white",name:"أبيض"},{id:"black",name:"أسود"}],
-  modelImg:(m,c,side) => (m === "couples" ? "assets/img/model/couples.jpg" : `assets/img/model/${m}-${c}-${side}.png`),
+  modelImg:(m,c,side) => (m === "couples" ? "assets/img/model/couples.jpg" : `assets/img/model/${m}-${c}-${side}.jpg`),
   looks:[
-    {img:"assets/img/on-black-front.jpg",label:"أسود · أمامي"},
-    {img:"assets/img/on-black-back.jpg",label:"أسود · خلفي"},
-    {img:"assets/img/on-white-front.jpg",label:"أبيض × أسود · أمامي"},
-    {img:"assets/img/on-white-back.jpg",label:"أبيض × أسود · خلفي"},
-    {img:"assets/img/on-white-w-front.jpg",label:"أبيض · موديل بنت · أمامي"},
-    {img:"assets/img/on-white-w-back.jpg",label:"أبيض · موديل بنت · خلفي"}
+    {img:"assets/img/model/boy-white-front.jpg",label:"أبيض · أمامي"},
+    {img:"assets/img/model/boy-white-back.jpg",label:"أبيض · خلفي"},
+    {img:"assets/img/model/boy-black-front.jpg",label:"أسود · أمامي"},
+    {img:"assets/img/model/boy-black-back.jpg",label:"أسود · خلفي"},
+    {img:"assets/img/model/girl-white-front.jpg",label:"بنت · أبيض · أمامي"},
+    {img:"assets/img/model/girl-white-back.jpg",label:"بنت · أبيض · خلفي"},
+    {img:"assets/img/model/girl-black-front.jpg",label:"بنت · أسود · أمامي"},
+    {img:"assets/img/model/girl-black-back.jpg",label:"بنت · أسود · خلفي"},
+    {img:"assets/img/model/couples.jpg",label:"الاتنين مع بعض"}
   ],
-  reviews:[
-    {name:"أحمد محمد",city:"المحلة الكبرى، الغربية",text:"الجاكت شكله تحفة على الطبيعة، والخامة والتقفيل عجبوني جدًا. والتوصيل كان سريع، تسلموا يا AM WEAR ❤️"},
-    {name:"محمود السيد",city:"طنطا، الغربية",text:"بصراحة الجاكت طلع أحلى من الصور، والمقاس مظبوط جدًا، تجربة شراء ممتازة 👌"},
-    {name:"محمد إبراهيم",city:"سمنود، الغربية",text:"أنا طلبت عرض الـ3 قطع واستفدت جدًا من السعر، والمنتجات وصلت زي ما توقعت، أكيد مش آخر تعامل ❤️"},
-    {name:"كريم حسن",city:"السنطة، الغربية",text:"التصميم شبابي وشيك جدًا، والجاكت مريح في اللبس وشكله جميل. شكرًا ليكم يا شباب."},
-    {name:"مصطفى علي",city:"المحلة الكبرى، الغربية",text:"طلبت دستة كاملة من الترنجات، والتعامل كان محترم وسهل، واتفقنا على سعر خاص للكمية. إن شاء الله فيه تعامل تاني قريب."}
-  ]
 };
 const fmt = n => n.toLocaleString("en-US");
 const unitPrice = q => (AMW.tiers.find(t => q >= t.min) || AMW.tiers[2]).price;
@@ -716,17 +820,19 @@ function renderProduct(){
     ];
     rail.innerHTML = views.map(v => {
       const on = state.model === v.m && (v.m === "couples" || state.face === v.f);
-      const src = v.m === "couples" ? "assets/img/model/couples.jpg" : `assets/img/model/${v.m}-${v.c}-${v.f}.png`;
+      const src = AMW.modelImg(v.m, v.c || "white", v.f);
       return `<button type="button" class="${on ? "is-on" : ""}" data-m="${v.m}" data-f="${v.f}" aria-label="${v.t}" aria-pressed="${on}"><img src="${src}" alt="${v.t}" loading="lazy"></button>`;
     }).join("");
   }
   document.getElementById("pModels").innerHTML = AMW.models.map(m =>
     `<button class="color-btn${state.model===m.id?" is-on":""}" type="button" data-model="${m.id}" role="radio" aria-checked="${state.model===m.id}">${m.name}</button>`).join("");
+  const colBox = document.getElementById("pColors");
+  if (colBox) colBox.hidden = state.model === "couples";   // الكابلز صورة واحدة، مفيش اختيار لون
   document.getElementById("pColors").innerHTML = AMW.colors.map(c =>
     `<button class="color-btn${state.color===c.id?" is-on":""}" type="button" data-color="${c.id}" role="radio" aria-checked="${state.color===c.id}"><i style="background:${c.id==="black"?"#111":"#f4f2ec"}"></i>${c.name}</button>`).join("");
-  const os = document.getElementById("oSizes");
-  if (os) os.innerHTML = AMW.sizes.map(x =>
+  const sizesHtml = AMW.sizes.map(x =>
     `<button class="size${state.size===x?" is-on":""}" type="button" data-size="${x}" role="radio" aria-checked="${state.size===x}"><b dir="ltr">${x}</b><span>${AMW.sizeW[x]}</span></button>`).join("");
+  ["pSizes","oSizes"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = sizesHtml; });
   const pick = document.getElementById("pPick");
   if (pick) pick.textContent = state.size ? `اخترت ${state.size} — ${AMW.sizeW[state.size].replace(" كجم","").replace("–"," إلى ")} كجم` : "اختار مقاسك الأول.";
   renderOrderSummary();
@@ -834,7 +940,10 @@ function renderCart(){
     <div class="citem">
       <img src="${it.img}" alt="">
       <div>
-        <div class="citem__name">${AMW.name}</div>
+        <div class="citem__top">
+          <div class="citem__name">${AMW.name}</div>
+          <div class="citem__line">${fmt(it.qty * t.unit)} ج</div>
+        </div>
         <div class="citem__meta">
           <span>مقاس <b dir="ltr">${it.size}</b></span>
           <span class="citem__qty">
@@ -844,7 +953,6 @@ function renderCart(){
           </span>
           <button class="citem__del" type="button" data-del="${i}">حذف</button>
         </div>
-        <div class="citem__line">${fmt(it.qty * t.unit)} ج</div>
       </div>
     </div>`).join("");
   foot.hidden = false;
@@ -881,10 +989,27 @@ document.getElementById("cartWa").onclick = () => {
 };
 renderCart();
 
-/* ===== ريفيوهات ===== */
-document.getElementById("reviews").innerHTML = AMW.reviews.map(r =>
-  `<figure class="review"><div class="review__stars">★★★★★</div><p style="margin:0">${r.text}</p><b>${r.name} — ${r.city}</b></figure>`).join("");
 renderProduct();
+
+
+/* ===== العروض: كل اختيار بيحدد عدد القطع في الطلب ===== */
+(() => {
+  const box = document.getElementById("tiers");
+  if (!box) return;
+  const paint = () => {
+    box.querySelectorAll(".tier").forEach(b => {
+      b.setAttribute("aria-pressed", String(+b.dataset.qty === state.qty));
+    });
+  };
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".tier"); if (!b) return;
+    state.qty = Math.max(1, Math.min(3, +b.dataset.qty));
+    paint(); renderProduct();
+    const order = document.getElementById("order");
+    if (order) order.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+  paint();
+})();
 
 /* الزرار العايم يختفي لما يبقى فوق زرار واتساب تاني في الفوتر */
 (() => {
