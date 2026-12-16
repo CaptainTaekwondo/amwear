@@ -90,7 +90,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- صفحة المنتج ---------- */
 .product{position:fixed;inset:0;z-index:60;display:none;background:var(--paper)}
-.product.is-on{display:grid;grid-template-columns:1.1fr .9fr}
+.product.is-on{display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden}
 .product__stage{position:relative;background:linear-gradient(180deg,#16150F,#0B0B0B);display:grid;place-items:center;overflow:hidden}
 .product__stage img{max-height:86%;width:auto;object-fit:contain;animation:flyin .7s var(--out-expo) both}
 @keyframes flyin{from{transform:translateY(6%) scale(.94);opacity:0}to{transform:none;opacity:1}}
@@ -308,6 +308,10 @@ a{color:inherit;text-decoration:none}
 .product__stage img.is-photo{object-fit:contain;background:#0b0b0a}
 .product__stage.is-single .stage__hint{display:none}
 .product__stage.is-single #pImgB{opacity:0!important}
+@media(min-width:821px){
+  .product__stage{aspect-ratio:auto;height:calc(100dvh - 104px);max-height:calc(100dvh - 104px);width:100%;align-self:center}
+  .product__panel{max-height:100dvh;overflow:auto}
+}
 </style>
 </head>
 <body>
