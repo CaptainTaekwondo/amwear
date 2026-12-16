@@ -69,6 +69,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
       <button class="tab is-on" data-tab="orders">الطلبات</button>
       <button class="tab" data-tab="stock">المخزون</button>
       <button class="tab" data-tab="comments">التعليقات</button>
+      <button class="tab" data-tab="aff">المسوّقين</button>
     </div>
 
     <div class="card" id="statsCard"><div class="stats" id="stats"></div></div>
@@ -88,6 +89,13 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
 
     <div id="tab-comments" class="hide">
       <div class="card"><h2>التعليقات</h2><div id="comments"></div></div>
+    </div>
+
+    <div id="tab-aff" class="hide">
+      <div class="card"><h2>المسوّقين</h2>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 12px">كل كود وليه نسبته. النسبة تتعدل من هنا أو من تاب «المسوّقين» في الشيت. لينك المسوّق: <span dir="ltr" style="color:var(--gold)">/?ref=CODE</span></p>
+        <div id="affList"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -177,7 +185,9 @@ $("out").onclick = logout;
 document.addEventListener("click", async e => {
   const tab = e.target.closest("[data-tab]");
   if(tab){ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("is-on", t===tab));
-    ["orders","stock","comments"].forEach(n => $("tab-"+n).classList.toggle("hide", n!==tab.dataset.tab)); return; }
+    ["orders","stock","comments","aff"].forEach(n => $("tab-"+n).classList.toggle("hide", n!==tab.dataset.tab));
+    if (tab.dataset.tab === "aff") loadAff();
+    return; }
   const save = e.target.closest("[data-save]");
   if(save){
     const no = save.dataset.save;
@@ -196,6 +206,20 @@ document.addEventListener("click", async e => {
     catch(err){ del.textContent = "فشل"; }
     del.disabled = false; return;
   }
+  const affSave = e.target.closest("[data-aff-save]");
+  if(affSave){
+    const code = affSave.dataset.affSave;
+    const inp = document.querySelector('[data-aff-value="'+code+'"]');
+    const sel = document.querySelector('[data-aff-mode="'+code+'"]');
+    const msgEl = document.querySelector('[data-aff-msg="'+code+'"]');
+    const value = parseFloat(inp.value);
+    const mode = sel.value;
+    if(!(value >= 0) || (mode === "percent" && value > 100)){ if(msgEl){ msgEl.className="msg err"; msgEl.textContent="قيمة غير صحيحة"; } return; }
+    affSave.disabled = true;
+    try{ const r = await api({action:"setAffRate", pass, code, mode, value}); if(r && r.ok){ if(msgEl){ msgEl.className="msg ok"; msgEl.textContent="تم ✓"; } await loadAff(); } else if(msgEl){ msgEl.className="msg err"; msgEl.textContent="فشل"; } }
+    catch(err){ if(msgEl){ msgEl.className="msg err"; msgEl.textContent="فشل"; } }
+    affSave.disabled = false; return;
+  }
   const mod = e.target.closest("[data-mod]");
   if(mod){
     mod.disabled = true;
@@ -204,6 +228,36 @@ document.addEventListener("click", async e => {
     mod.disabled = false; return;
   }
 });
+async function loadAff(){
+  const box = $("affList");
+  box.innerHTML = '<p class="empty">جارٍ التحميل...</p>';
+  try{
+    const r = await api({action:"affiliates", pass});
+    if(!r || !r.ok){ box.innerHTML = '<p class="empty">' + (r && r.error === "auth" ? "الباسورد مش صح" : "مش قادر أجيب البيانات") + '</p>'; return; }
+    const list = r.affiliates || [];
+    box.innerHTML = list.length ? list.map(a => `
+      <div class="order">
+        <div class="order__head">
+          <span class="order__no" dir="ltr">${esc(a.code)}</span>
+          <span class="order__meta">${esc(a.name || "—")}</span>
+        </div>
+        <div class="order__body">
+          عدد الأوردرات: <b>${fmt(a.orders)}</b> · إجمالي المبيعات: <b>${fmt(a.total)} ج</b> · العمولة المستحقة: <b style="color:var(--gold)">${fmt(a.commission)} ج</b>
+          <br><span style="color:var(--muted);font-size:12px">النوع الحالي: ${a.mode==="percent" ? "نسبة "+a.value+"%" : "ثابت "+fmt(a.value)+" ج للأوردر"}</span>
+        </div>
+        <div class="row" style="margin-top:8px;align-items:center">
+          <select data-aff-mode="${esc(a.code)}" style="max-width:150px">
+            <option value="fixed"${a.mode==="fixed"?" selected":""}>ثابت على الأوردر</option>
+            <option value="percent"${a.mode==="percent"?" selected":""}>نسبة %</option>
+          </select>
+          <input data-aff-value="${esc(a.code)}" type="number" min="0" step="1" value="${a.value}" style="max-width:110px" placeholder="${a.mode==="percent"?"%":"ج"}">
+          <button class="btn btn--sm" data-aff-save="${esc(a.code)}">حفظ</button>
+          <span class="msg" data-aff-msg="${esc(a.code)}"></span>
+        </div>
+      </div>`).join("") : '<p class="empty">لسه مفيش أكواد. ضيف كود من تاب «المسوّقين» في الشيت أو اكتبه هنا وأديله نسبة.</p>';
+  }catch(e){ box.innerHTML = '<p class="empty">مش قادر أوصل للسيرفر</p>'; }
+}
+
 $("stockSave").onclick = async () => {
   const v = parseInt($("stockVal").value,10);
   if(!(v>=0)){ setMsg("stockMsg","اكتب رقم صحيح","err"); return; }

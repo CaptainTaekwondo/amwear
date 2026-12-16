@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>window.__BUILD="202612161825";</script>
+<script>window.__BUILD="202612161831";</script>
 <script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
@@ -1044,7 +1044,7 @@ document.getElementById("pAdd").onclick = () => {
 document.getElementById("pWa").onclick = () => {
   if (!state.size) { document.getElementById("pSizes").animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:320}); return; }
   const t = totals(state.qty);
-  const msg = `*طلب جديد من AM WEAR*\n\n*المنتج:* ${AMW.name}\n*المقاس:* ${state.size}\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*وفّر:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل\n\nعايز أأكد الطلب 🙏`;
+  const msg = `*طلب جديد من AM WEAR*\n\n*المنتج:* ${AMW.name}\n*المقاس:* ${state.size}\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*وفّر:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n${refCode() ? `*الكود:* ${refCode()}\n` : ""}\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل\n\nعايز أأكد الطلب 🙏`;
   location.href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 
@@ -1112,7 +1112,7 @@ document.getElementById("cartBody").addEventListener("click", e => {
 document.getElementById("cartWa").onclick = () => {
   const t = totals(cartQty());
   const lines = cart.map((it, i) => `${i+1}) ${AMW.name} — مقاس ${it.size}\n   ${it.qty} × ${fmt(t.unit)} ج = ${fmt(it.qty * t.unit)} ج`).join("\n");
-  const msg = `*طلب جديد من AM WEAR*\n\n${lines}\n\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*وفّر:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل`;
+  const msg = `*طلب جديد من AM WEAR*\n\n${lines}\n\n*عدد القطع:* ${t.q}\n*سعر القطعة:* ${fmt(t.unit)} ج (بدل ${fmt(AMW.compareAt)} ج)\n*وفّر:* ${fmt(t.save)} ج\n*الإجمالي:* ${fmt(t.total)} ج\n${refCode() ? `*الكود:* ${refCode()}\n` : ""}\n*الدفع:* عند الاستلام\n*التوصيل:* خلال ٤ أيام عمل`;
   location.href = `https://wa.me/${AMW.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 renderCart();
@@ -1253,6 +1253,14 @@ document.addEventListener("click", e => { if (!e.target.closest(".soc-share")) s
 
 /* ===== فورم الطلب ===== */
 const ORDER_KEY = "amwear.orders";
+const REF_KEY = "amwear.ref";
+function refCode(){ try { return localStorage.getItem(REF_KEY) || ""; } catch(e) { return ""; } }
+(function(){
+  try {
+    var r = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase();
+    if (/^[A-Z0-9_-]{2,20}$/.test(r)) localStorage.setItem(REF_KEY, r);
+  } catch(e) {}
+})();
 let orderToken = newToken();
 function orderSummary(){
   const t = totals(cart.length ? cartQty() : state.qty);
@@ -1299,7 +1307,7 @@ document.getElementById("orderForm").addEventListener("submit", async e => {
   }
   const {t, sizes} = orderSummary();
   const payload = {
-    action:"order", token:orderToken,
+    action:"order", token:orderToken, ref:refCode(),
     name:f.name.value.trim(), phone:f.phone.value.trim(), gov:f.gov.value,
     address:f.addr.value.trim(), note:document.getElementById("oNote").value.trim(),
     size:sizes,
