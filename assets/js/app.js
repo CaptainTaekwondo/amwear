@@ -741,7 +741,7 @@
     var sec = document.getElementById("reviews");
     var list = (AMW.REVIEWS || []).filter(function (r) { return r && r.text; });
     if (!list.length) { if (sec) sec.hidden = true; wrap.innerHTML = ""; return; }
-    if (sec) { sec.dataset.has = "1"; sec.hidden = false; }
+    if (sec) { sec.dataset.has = "1"; sec.setAttribute("data-has","1"); sec.setAttribute("data-has","1"); sec.hidden = false; }
     wrap.innerHTML = list.map(function (r) {
       var n = Math.max(0, Math.min(5, r.stars || 0));
       var stars = n ? new Array(n + 1).join("★") : "";
@@ -760,7 +760,7 @@
     var sec = document.getElementById("new-arrivals");
     if (!grid || !sec) return;
     var list = (AMW.NEW_ARRIVALS || []).filter(Boolean);
-    if (!list.length) { sec.dataset.has = ""; sec.hidden = true; return; }
+    if (!list.length) { sec.dataset.has = ""; sec.removeAttribute("data-has"); sec.hidden = true; return; }
     sec.dataset.has = "1";
     var prices = (AMW.PRICING.tiers || []).map(function (t) { return t.price; }).concat([AMW.PRICING.base]);
     var minPrice = Math.min.apply(null, prices);
