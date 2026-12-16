@@ -541,3 +541,90 @@ body{padding-bottom:52px}
   .dealbar{font-size:12px;gap:8px;justify-content:space-between;padding-inline:12px}
   .deal{font-size:12.5px;padding:7px 12px}
 }
+
+/* =========================================================
+   الضمان · تواصل · زر واتساب عائم · ملخص الطلب · توجيه
+   ========================================================= */
+
+/* ---- قسم الضمان ---- */
+.guarantee{
+  border:1px solid rgba(245,201,40,.4);
+  border-radius:calc(var(--radius) + 4px);
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(245,201,40,.14), transparent 55%),
+    var(--panel);
+  padding:clamp(20px,4vw,40px);
+}
+.guarantee__eyebrow{
+  margin:0 0 6px;font-size:clamp(19px,2.4vw,25px);font-weight:900;color:var(--yellow);
+}
+.guarantee__lead{margin:0 0 18px;font-size:clamp(16px,2vw,19px);font-weight:700;color:#fff}
+.guarantee__list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.guarantee__item{
+  padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line);font-size:15px;color:var(--muted-2);
+}
+.guarantee__item--strong{
+  background:var(--yellow);border-color:var(--yellow);color:#111;
+  font-size:clamp(16px,2.1vw,20px);font-weight:900;line-height:1.6;
+  box-shadow:0 18px 40px -26px rgba(245,201,40,.9);
+}
+.guarantee__item--strong b{font-weight:900}
+.guarantee__sub{margin:8px 0 0;padding-inline-start:18px;display:grid;gap:4px;color:var(--muted-2)}
+.guarantee__foot{margin:18px 0 0;font-size:15px;color:var(--muted-2)}
+.guarantee__brand{margin:10px 0 0;font-weight:900;color:var(--yellow);font-size:15px}
+
+/* ---- تواصل ---- */
+.contact{display:grid;gap:14px}
+.contact__wa{
+  display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;
+  background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);
+  font-weight:800;font-size:16px;
+}
+.contact__wa svg{width:24px;height:24px;color:var(--wa);flex:none}
+.contact__wa b{font-family:var(--latin)}
+.contact__social{padding:16px 18px;border-radius:16px;background:var(--panel);border:1px dashed var(--line-2)}
+.contact__social-title{margin:0 0 4px;font-weight:800}
+.contact__social-note{margin:0;color:var(--muted);font-size:13.5px}
+
+/* ---- زر واتساب عائم ---- */
+.fab-wa{
+  position:fixed;bottom:68px;left:16px;z-index:79;
+  width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--wa);color:#062b14;
+  box-shadow:0 14px 30px -12px rgba(37,211,102,.8);
+  transition:transform .2s;
+}
+.fab-wa:hover{transform:scale(1.06)}
+.fab-wa svg{width:28px;height:28px}
+
+/* ---- ملخص الطلب بعد التأكيد ---- */
+.done{display:grid;gap:10px}
+.done__badge{margin:0;font-weight:900;font-size:18px;color:var(--yellow)}
+.done__ref{margin:0;font-size:15px}
+.done__ref b{font-family:var(--latin);font-size:16px}
+.done__note{margin:0;font-size:12.5px;color:var(--muted)}
+.done__body{display:grid;gap:8px;margin-top:6px}
+.done__items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.done__items li{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:9px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);
+  font-size:13.5px;
+}
+.done__row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 2px}
+.done__row span{color:var(--muted)}
+.done__row b{text-align:end}
+.done__row--total{
+  margin-top:4px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:17px;
+}
+.done__row--total b{color:var(--yellow);font-weight:900}
+.done__cod{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ---- التوجيه ---- */
+.nav a.is-active{color:var(--yellow)}
+
+@media(max-width:899px){
+  .fab-wa{bottom:64px;left:12px;width:50px;height:50px}
+}
