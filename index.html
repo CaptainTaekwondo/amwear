@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>window.__BUILD="202612161813";</script>
+<script>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.build&&d.build!==window.__BUILD){location.replace(location.pathname+"?v="+d.build+location.hash);}}).catch(function(){});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM WEAR — الترنج السويسري | Drop 001</title>
 <meta name="description" content="الترنج السويسري من AM WEAR — ٩٩٩ ج للقطعة، ٨٩٩ من قطعتين، ٧٩٩ من ٣ قطع. الدفع عند الاستلام والتوصيل خلال ٤ أيام عمل.">
@@ -45,8 +47,9 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .btn--gold:hover{background:var(--gold-deep);color:#0A0A0A;border-color:var(--gold-deep)}
 .btn--ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
 .btn--ghost:hover{border-color:var(--ink)}
-.btn--wa{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
-.btn--wa:hover{border-color:var(--gold);color:var(--gold)}
+.btn--wa{background:#25D366;color:#fff;border-color:#25D366}
+.btn--wa:hover{background:#1EBE5D;border-color:#1EBE5D}
+.btn--wa svg{fill:#fff}
 .bar{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;
   height:60px;padding-inline:var(--pad);background:rgba(10,10,10,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
 .bar__logo{display:flex;align-items:center;gap:10px}
@@ -254,11 +257,11 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .totals__save dd{color:var(--gold)}
 .product__close{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border:1px solid var(--rule-strong);background:transparent;color:var(--ink);border-radius:50%;cursor:pointer}
 .drawer .product__close{position:static;border-radius:0}
-.fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:70;width:52px;height:52px;border-radius:50%;background:#0a0a0a;border:1px solid var(--rule-strong);color:var(--gold);display:grid;place-items:center;transition:opacity .2s,transform .2s}
+.fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:70;width:52px;height:52px;border-radius:50%;background:#25D366;border:1px solid #25D366;color:#fff;display:grid;place-items:center;transition:opacity .2s,transform .2s,background .2s}
 .fab.is-off{opacity:0;transform:translateY(12px);pointer-events:none}
 .buybar.is-on ~ .fab{bottom:calc(76px + env(safe-area-inset-bottom))}
-.fab svg{width:24px;height:24px;fill:var(--gold)}
-.fab:hover{border-color:var(--gold)}
+.fab svg{width:24px;height:24px;fill:#fff}
+.fab:hover{background:#1EBE5D;border-color:#1EBE5D}
 /* ===== موبايل ===== */
 @media(max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:52px}
@@ -307,11 +310,11 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .pieceRows[hidden]{display:none}
 .oline{border:1px solid var(--rule);padding:14px;margin:0 0 10px;display:grid;gap:10px;background:#0d0d0d}
 .oline__n{margin:0;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:600}
-.oline__f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.oline__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .oline__f label{display:grid;gap:5px;min-width:0}
 .oline__f span{font-size:10.5px;color:var(--muted)}
 .oline__f select{width:100%;height:42px;background:#111;color:var(--ink);border:1px solid var(--rule-strong);border-radius:var(--r);padding:0 8px;font-family:var(--body);font-size:12.5px}
-@media(max-width:420px){ .oline__f{grid-template-columns:1fr 1fr} .oline__f label:last-child{grid-column:1/-1} }
+@media(max-width:420px){ .oline__f{grid-template-columns:1fr 1fr} }
 .hero__price small.hero__stock{color:var(--gold);font-weight:700;margin-top:4px}
 .hero__stock[hidden],.offers__stock[hidden]{display:none}
 .offers__stock{font-size:12.5px;color:var(--gold);font-weight:600;margin:14px 0 0}
@@ -440,7 +443,6 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
       <span class="product__save" id="pSave">توفر 201 ج</span>
     </div>
     <p class="product__tiers" id="pTiers">قطعة واحدة 999 ج · قطعتين 899 ج للقطعة · 3 قطع أو أكثر 799 ج للقطعة</p>
-    <div class="product__models" id="pModels" role="radiogroup" aria-label="الموديل"></div>
     <div class="product__colors" id="pColors" role="radiogroup" aria-label="اللون"></div>
     <div class="product__sizes" id="pSizes" role="radiogroup" aria-label="المقاس"></div>
     <p class="product__pick" id="pPick" aria-live="polite">اختار مقاسك الأول.</p>
@@ -820,22 +822,21 @@ for (let r=0; r<3; r++){
 
 /* ===== صفحة المنتج ===== */
 const prod = document.getElementById("product");
-let state = {size:null, qty:1, look:0, color:"black", model:"boy", face:"front", lines:[{m:"boy",c:"black",s:null}]};
+let state = {size:null, qty:1, look:0, color:"black", model:"boy", face:"front", lines:[{c:"black",s:null}]};
 const modelName = id => (AMW.models.find(m => m.id === id) || AMW.models[0]).name;
 const colorName = id => (AMW.colors.find(c => c.id === id) || AMW.colors[0]).name;
 function syncLines(n){
   n = Math.max(1, Math.min(20, n));
-  while (state.lines.length < n) { const last = state.lines[state.lines.length-1] || {m:state.model,c:state.color,s:state.size}; state.lines.push({m:last.m, c:last.c, s:last.s}); }
+  while (state.lines.length < n) { const last = state.lines[state.lines.length-1] || {c:state.color,s:state.size}; state.lines.push({c:last.c, s:last.s}); }
   if (state.lines.length > n) state.lines.length = n;
   state.qty = n;
-  state.model = state.lines[0].m; state.color = state.lines[0].c; state.size = state.lines[0].s;
+  state.color = state.lines[0].c; state.size = state.lines[0].s;
 }
 function renderLines(){
   const html = state.lines.map((l,i) => `
     <div class="oline">
       <p class="oline__n">القطعة ${i+1}</p>
       <div class="oline__f">
-        <label><span>الموديل</span><select data-i="${i}" data-k="m">${AMW.models.map(m=>`<option value="${m.id}"${l.m===m.id?" selected":""}>${m.name}</option>`).join("")}</select></label>
         <label><span>اللون</span><select data-i="${i}" data-k="c">${AMW.colors.map(c=>`<option value="${c.id}"${l.c===c.id?" selected":""}>${c.name}</option>`).join("")}</select></label>
         <label><span>المقاس</span><select data-i="${i}" data-k="s"><option value="">اختار المقاس</option>${AMW.sizes.map(x=>`<option value="${x}"${l.s===x?" selected":""}>${x} — ${AMW.sizeW[x]}</option>`).join("")}</select></label>
       </div>
@@ -847,7 +848,7 @@ function renderLines(){
     el.innerHTML = show ? html : "";
   });
   // في بانل المنتج: لما يبقى فيه أكتر من قطعة، السطور هي اللي بتحدد اللون والمقاس
-  ["pModels","pColors","pSizes","pPick"].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = multi; });
+  ["pColors","pSizes","pPick"].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = multi; });
 }
 var STOCK = null;
 function renderProduct(){
@@ -872,8 +873,8 @@ function renderProduct(){
   A.alt = `${AMW.name} — ${mod.name}${single ? "" : "، " + col.name}`;
   const hint = document.getElementById("pHint");
   if (hint) hint.textContent = isCouple
-    ? "اضغط باستمرار على الصورة تتفرج على اللون التاني · اسحب لتغيير الموديل"
-    : "اضغط باستمرار على الصورة لمشاهدة الظهر · اسحب لتغيير الموديل";
+    ? "اضغط باستمرار على الصورة تتفرج على اللون التاني · اسحب لتغيير الصورة"
+    : "اضغط باستمرار على الصورة لمشاهدة الظهر · اسحب لتغيير الصورة";
   if (single) { A.classList.add("is-photo"); B.classList.add("is-photo"); } else { A.classList.remove("is-photo"); B.classList.remove("is-photo"); }
   const rail = document.getElementById("pRail");
   if (rail) {
@@ -890,8 +891,6 @@ function renderProduct(){
       return `<button type="button" class="${on ? "is-on" : ""}" data-m="${v.m}" data-f="${v.f}" aria-label="${v.t}" aria-pressed="${on}"><img src="${src}" alt="${v.t}" loading="lazy"></button>`;
     }).join("");
   }
-  document.getElementById("pModels").innerHTML = AMW.models.map(m =>
-    `<button class="color-btn${state.model===m.id?" is-on":""}" type="button" data-model="${m.id}" role="radio" aria-checked="${state.model===m.id}">${m.name}</button>`).join("");
   document.getElementById("pColors").innerHTML = AMW.colors.map(c =>
     `<button class="color-btn${state.color===c.id?" is-on":""}" type="button" data-color="${c.id}" role="radio" aria-checked="${state.color===c.id}"><i style="background:${c.id==="black"?"#111":"#f4f2ec"}"></i>${c.name}</button>`).join("");
   const sizesHtml = AMW.sizes.map(x =>
@@ -912,7 +911,7 @@ function renderOrderSummary(){
   const t = totals(qty);
   const sizeTxt = cart.length ? cart.map(it => `${it.size} ×${it.qty}`).join("، ") : (state.size || "لسه ما اختارتش");
   const stockTxt = STOCK === null ? "" : (STOCK <= 0 ? "خلص المخزون" : (STOCK <= 12 ? `آخر ${fmt(STOCK)} قطعة` : `فاضل ${fmt(STOCK)} قطعة`));
-  const pieces = state.lines.map((l,i) => `<div class="row ${l.s ? "" : "wait"}"><span>القطعة ${i+1}</span><b>${modelName(l.m)} · ${colorName(l.c)} · ${l.s || "اختار المقاس"}</b></div>`).join("");
+  const pieces = state.lines.map((l,i) => `<div class="row ${l.s ? "" : "wait"}"><span>القطعة ${i+1}</span><b>${colorName(l.c)} · ${l.s || "اختار المقاس"}</b></div>`).join("");
   const base = `
     ${cart.length ? `<div class="row"><span>المقاس</span><b>${sizeTxt}</b></div>` : pieces}
     <div class="row"><span>عدد القطع</span><b>${fmt(qty)}</b></div>
@@ -931,12 +930,11 @@ document.addEventListener("change", e => {
   const i = +sel.dataset.i, k = sel.dataset.k, line = state.lines[i];
   if (!line) return;
   line[k] = sel.value || (k === "s" ? null : line[k]);
-  if (i === 0) { state.model = line.m; state.color = line.c; state.size = line.s; renderProduct(); }
+  if (i === 0) { state.color = line.c; state.size = line.s; renderProduct(); }
   else renderOrderSummary();
 });
 document.getElementById("pColors").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.color = b.dataset.color; state.lines[0].c = b.dataset.color; renderProduct(); });
-document.getElementById("pModels").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.model = b.dataset.model; state.lines[0].m = b.dataset.model; state.face = "front"; renderProduct(); });
-document.getElementById("pRail").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.model = b.dataset.m; state.lines[0].m = b.dataset.m; state.face = b.dataset.f; renderProduct(); });
+document.getElementById("pRail").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.model = b.dataset.m; state.face = b.dataset.f; renderProduct(); });
 (function(){
   const st = document.getElementById("pStage");
   if (!st) return;
@@ -1204,7 +1202,7 @@ function orderSummary(){
   const t = totals(cart.length ? cartQty() : state.qty);
   const sizes = cart.length
     ? cart.map(it => `${it.size} (${AMW.sizeW[it.size] || ""}) ×${it.qty}`).join("، ")
-    : state.lines.map((l,i) => `${i+1}) ${modelName(l.m)} ${colorName(l.c)} ${l.s || "—"} (${AMW.sizeW[l.s] || ""})`).join(" · ");
+    : state.lines.map((l,i) => `${i+1}) ${colorName(l.c)} ${l.s || "—"} (${AMW.sizeW[l.s] || ""})`).join(" · ");
   return {t, sizes};
 }
 function openOrder(){
@@ -1250,7 +1248,7 @@ document.getElementById("orderForm").addEventListener("submit", async e => {
     address:f.addr.value.trim(), note:document.getElementById("oNote").value.trim(),
     size:sizes,
     color:(cart.length ? (AMW.colors.find(c=>c.id===state.color)||AMW.colors[0]).name : (new Set(state.lines.map(l=>colorName(l.c))).size > 1 ? "مختلط" : colorName(state.lines[0].c))),
-    items:(cart.length ? cart.map(it => ({size:it.size, qty:it.qty})) : state.lines.filter(l=>l.s).map(l => ({size:l.s, qty:1, model:modelName(l.m), color:colorName(l.c)}))),
+    items:(cart.length ? cart.map(it => ({size:it.size, qty:it.qty})) : state.lines.filter(l=>l.s).map(l => ({size:l.s, qty:1, color:colorName(l.c)}))),
     qty:t.q, unit:t.unit, total:t.total
   };
   const btn = document.getElementById("oSend");

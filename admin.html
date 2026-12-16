@@ -150,6 +150,7 @@ function render(){
       <div class="row" style="margin-top:8px;align-items:center">
         <select data-status="${esc(o.orderNo)}" style="max-width:190px">${st.map(x=>`<option${x===o.status?" selected":""}>${x}</option>`).join("")}</select>
         <button class="btn btn--sm" data-save="${esc(o.orderNo)}">حفظ الحالة</button>
+        <button class="btn btn--sm btn--ghost" data-del="${esc(o.orderNo)}">حذف</button>
       </div>
     </div>`).join("") : '<p class="empty">لسه مفيش طلبات.</p>';
   $("stockNow").textContent = fmt(DATA.stock);
@@ -185,6 +186,15 @@ document.addEventListener("click", async e => {
     try{ const r = await api({action:"setStatus", pass, orderNo:no, status:sel.value}); if(r&&r.ok){ save.textContent="تم ✓"; await load(); } else save.textContent="فشل"; }
     catch(err){ save.textContent="فشل"; }
     save.disabled = false; return;
+  }
+  const del = e.target.closest("[data-del]");
+  if(del){
+    const no = del.dataset.del;
+    if(!confirm("تحذف الأوردر " + no + "؟ هيرجع عدد قطعه للمخزون.")) return;
+    del.disabled = true; del.textContent = "جارٍ الحذف...";
+    try{ const r = await api({action:"deleteOrder", pass, orderNo:no}); if(r&&r.ok){ await load(); return; } del.textContent = "فشل"; }
+    catch(err){ del.textContent = "فشل"; }
+    del.disabled = false; return;
   }
   const mod = e.target.closest("[data-mod]");
   if(mod){
