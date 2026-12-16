@@ -611,5 +611,48 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/pricing.js"></script>
 <script src="assets/js/app.js"></script>
+<script>
+/* توجيه بسيط: أقسام المتجر تعمل بـhash على GitHub Pages */
+(function () {
+  var MAP = {
+    home: ["hero","product","guarantee","products","new-arrivals","reviews","why","offers","how","faq","contact"],
+    products: ["products","product"],
+    tracksuits: ["products","product"],
+    offers: ["offers"],
+    contact: ["contact"]
+  };
+  var ALL = MAP.home;
+  function el(k) { return k === "hero" ? document.querySelector(".hero") : document.getElementById(k); }
+  function route() {
+    var h = location.hash || "";
+    if (h.indexOf("#/") !== 0) return null;
+    var n = h.replace(/^#\//, "").replace(/\/+$/, "");
+    if (!n) return "home";
+    return MAP[n] ? n : "home";
+  }
+  function apply() {
+    var r = route();
+    if (!r) return;
+    var vis = MAP[r];
+    document.body.setAttribute("data-route", r);
+    ALL.forEach(function (k) {
+      var e = el(k);
+      if (!e) return;
+      var show = vis.indexOf(k) !== -1;
+      if (k === "new-arrivals" || k === "reviews") show = show && e.getAttribute("data-has") === "1";
+      e.style.display = show ? "" : "none";
+    });
+    var links = document.querySelectorAll(".nav a[data-nav]");
+    for (var i = 0; i < links.length; i++) {
+      links[i].classList.toggle("is-active", links[i].getAttribute("data-nav") === r);
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", apply);
+  if (document.readyState !== "loading") { if (route()) apply(); }
+  else document.addEventListener("DOMContentLoaded", function () { if (route()) apply(); });
+})();
+</script>
+
 </body>
 </html>
