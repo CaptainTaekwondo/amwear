@@ -713,7 +713,9 @@
     var grid = $("#productsGrid");
     if (!grid) return;
     var list = (AMW.PRODUCTS || []).filter(function (p) {
-      return !filterCat || p.category === filterCat;
+      if (!filterCat) return true;
+      if (p.category === filterCat) return true;
+      return (p.name || "").indexOf("ترنج") !== -1 && filterCat === "ترنجات";
     });
     var prices = (AMW.PRICING.tiers || []).map(function (t) { return t.price; }).concat([AMW.PRICING.base]);
     var minPrice = Math.min.apply(null, prices);
