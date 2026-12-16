@@ -41,6 +41,8 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:var(--r);
   border:1px solid var(--ink);background:var(--ink);color:var(--gold-ink);font-family:var(--body);font-size:14px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .btn:hover{background:transparent;color:var(--ink)}
+.btn--gold{background:var(--gold);color:#0A0A0A;border-color:var(--gold);font-weight:700}
+.btn--gold:hover{background:var(--gold-deep);color:#0A0A0A;border-color:var(--gold-deep)}
 .btn--ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
 .btn--ghost:hover{border-color:var(--ink)}
 .btn--wa{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
@@ -291,6 +293,19 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
 /* ===== أقسام: العروض والمميزات والتقييمات ===== */
 .sect__title{font-family:var(--disp);font-weight:800;font-size:clamp(26px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;margin:14px 0 30px;max-width:22ch}
 .offers,.feats,.social{padding:clamp(56px,8vw,110px) 0}
+/* ملخص حي: بيتحدث مع أي اختيار */
+.lsum{border:1px solid var(--rule);background:#0d0d0d;padding:6px 16px;margin:18px 0 0;display:grid}
+.lsum__head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 4px;font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:600}
+.lsum .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.lsum .row b{font-weight:500;color:var(--ink)}
+.lsum .row:last-child{border-bottom:0}
+.lsum .row.grand{border-bottom:0;padding-top:12px}
+.lsum .row.grand b{font-family:var(--disp);font-size:20px;font-weight:800}
+.lsum .row.save b{color:var(--gold);font-weight:700}
+.lsum .row.wait b{color:var(--muted);font-weight:400}
+.hero__price small.hero__stock{color:var(--gold);font-weight:700;margin-top:4px}
+.hero__stock[hidden],.offers__stock[hidden]{display:none}
+.offers__stock{font-size:12.5px;color:var(--gold);font-weight:600;margin:14px 0 0}
 .offers__in,.feats__in{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
 .tier{display:grid;gap:6px;align-content:start;padding:clamp(20px,2.4vw,32px);background:var(--paper);border:0;text-align:start;cursor:pointer;position:relative;transition:background .15s}
@@ -380,12 +395,12 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
     <h1 class="hero__line">الترنج <em>السويسري</em>.<br><span class="out">خفيف</span>، دافي، وبيتحرك معاك.</h1>
     <p class="hero__sub">قطعتين — جاكيت وبنطلون — بخامة وتر بروف ووش سويسري. بتتلبس في التمرين وفي الخروج، ومش بتحتاج تتدلع عليها.</p>
     <div class="hero__cta">
-      <span class="hero__price">٩٩٩ ج<small>للقطعة · بدل ١٢٠٠</small></span>
-      <a class="btn" href="#product">شوف المنتج</a>
-      <a class="btn btn--ghost" href="#order">اطلب الآن</a>
+      <span class="hero__price">999 ج<small>للقطعة · بدل 1,200</small><small class="hero__stock" id="hStock" hidden></small></span>
+      <a class="btn btn--ghost" href="#product">شوف المنتج</a>
+      <a class="btn btn--gold" href="#order">اطلب الآن</a>
     </div>
   </div>
-  <div class="hero__cut" aria-hidden="true"><img src="assets/img/model/boy-white-front.jpg" alt=""></div>
+  <div class="hero__cut" aria-hidden="true"><img src="assets/img/model/couples-white.jpg" alt=""></div>
 </section>
 
 <div class="marquee" aria-hidden="true">
@@ -435,6 +450,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
   <div class="offers__in">
     <p class="eyebrow">العروض · <b>DROP 001</b></p>
     <h2 class="sect__title" id="offTitle">اختار كام قطعة<br>والسعر يتغير معاك.</h2>
+    <p class="offers__stock" id="ofStock" hidden></p>
     <div class="tiers" id="tiers" role="group" aria-label="عروض الأسعار">
       <button class="tier" type="button" data-qty="1" aria-pressed="false">
         <span class="tier__label">قطعة واحدة</span>
@@ -459,6 +475,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:0;margin:0}
         <span class="tier__unit">سعر القطعة</span>
       </button>
     </div>
+    <div class="lsum" id="ofSum" aria-live="polite"></div>
     <p class="offers__foot">الاختيار بيحدد عدد القطع في الطلب، والسعر اللي تحت هو اللي هتدفعه بالظبط.</p>
   </div>
 </section>
@@ -847,22 +864,24 @@ function renderProduct(){
 }
 function renderOrderSummary(){
   const box = document.getElementById("oSumBox");
-  if (!box) return;
+  const live = document.getElementById("ofSum");
+  if (!box && !live) return;
   const col = AMW.colors.find(c => c.id === state.color) || AMW.colors[0];
   const mod = AMW.models.find(m => m.id === state.model) || AMW.models[0];
   const qty = cart.length ? cartQty() : state.qty;
   const t = totals(qty);
   const sizeTxt = cart.length ? cart.map(it => `${it.size} ×${it.qty}`).join("، ") : (state.size || "لسه ما اختارتش");
   const stockTxt = STOCK === null ? "" : (STOCK <= 0 ? "خلص المخزون" : (STOCK <= 12 ? `آخر ${fmt(STOCK)} قطعة` : `فاضل ${fmt(STOCK)} قطعة`));
-  box.innerHTML = `
+  const base = `
     <div class="row"><span>الموديل</span><b>${mod.name}</b></div>
     <div class="row"><span>اللون</span><b>${col.name}</b></div>
-    <div class="row"><span>المقاس</span><b>${sizeTxt}</b></div>
-    <div class="row"><span>الكمية</span><b>${fmt(qty)}</b></div>
+    <div class="row ${state.size || cart.length ? "" : "wait"}"><span>المقاس</span><b>${sizeTxt}</b></div>
+    <div class="row"><span>عدد القطع</span><b>${fmt(qty)}</b></div>
     <div class="row"><span>سعر القطعة</span><b>${fmt(t.unit)} ج</b></div>
     <div class="row grand"><span>الإجمالي</span><b>${fmt(t.total)} ج</b></div>
-    ${stockTxt ? `<div class="row ${STOCK<=12?"low":""}"><span>المخزون</span><b>${stockTxt}</b></div>` : ""}
-    <div class="row"><span>الدفع</span><b>عند الاستلام</b></div>`;
+    <div class="row save"><span>الوفر</span><b>${fmt(t.save)} ج</b></div>`;
+  if (box) box.innerHTML = base + (stockTxt ? `<div class="row ${STOCK<=12?"low":""}"><span>المخزون</span><b>${stockTxt}</b></div>` : "") + `<div class="row"><span>الدفع</span><b>عند الاستلام</b></div>`;
+  if (live) live.innerHTML = `<div class="lsum__head"><span>ملخص طلبك</span><span>${AMW.name}</span></div>` + base;
 }
 function openProduct(idx){ state.look = idx; renderProduct(); document.getElementById("product").scrollIntoView({behavior:"smooth", block:"start"}); }
 const pCloseEl = document.getElementById("pClose"); if (pCloseEl) pCloseEl.onclick = () => { const p=document.getElementById("product"); if(p) p.scrollIntoView({behavior:"smooth"}); };
@@ -1210,9 +1229,9 @@ function paintStock(n){
   const el = document.getElementById("pStock");
   const add = document.getElementById("pAdd"), wa = document.getElementById("pWa");
   const el2 = document.getElementById("pStock2");
-  if (n === null || n === undefined) { const bb0 = document.getElementById("bbStock"); if (bb0) bb0.textContent = ""; if (el2) { el2.textContent = ""; el2.className = "product__stockline"; } if (el) { el.textContent = ""; el.className = "product__stock"; } renderOrderSummary(); return; }
-  const bb = document.getElementById("bbStock");
-  if (bb) bb.textContent = n <= 0 ? "خلص المخزون" : (n <= 12 ? "آخر " + fmt(n) + " قطعة" : "فاضل " + fmt(n) + " قطعة");
+  if (n === null || n === undefined) { ["bbStock","hStock","ofStock"].forEach(id => { const el0 = document.getElementById(id); if (el0) { el0.textContent = ""; el0.hidden = true; } }); if (el2) { el2.textContent = ""; el2.className = "product__stockline"; } if (el) { el.textContent = ""; el.className = "product__stock"; } renderOrderSummary(); return; }
+  const stockWords = n <= 0 ? "خلص المخزون" : (n <= 12 ? "آخر " + fmt(n) + " قطعة" : "فاضل " + fmt(n) + " قطعة");
+  ["bbStock","hStock","ofStock"].forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = stockWords; el.hidden = false; } });
   if (el2) {
     el2.textContent = n <= 0 ? "خلص المخزون" : (n <= 12 ? "آخر " + fmt(n) + " قطعة" : "فاضل " + fmt(n) + " قطعة");
     el2.className = "product__stockline" + (n <= 0 ? " is-out" : (n <= 12 ? " is-low" : ""));
