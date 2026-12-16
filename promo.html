@@ -83,7 +83,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
         <div><label>رقم الموبايل</label><input id="cPhone" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"></div>
       </div>
       <div class="row">
-        <div><label>المحافظة</label><select id="cGov"></select></div>
+        <div><label>منطقة التوصيل</label><select id="cGov"></select><small>التوصيل حالياً في المحلة الكبرى وسمنود وطنطا وأبو علي بس.</small></div>
         <div><label>سعر البيع (ج)</label><input id="cPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="مثال: 799"></div>
       </div>
       <label>العنوان بالتفصيل</label>
@@ -107,6 +107,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
   </div>
 </div>
 
+<script src="assets/shop/store.js"></script>
 <script>
 const API = "https://script.google.com/macros/s/AKfycbwuTycx5OagPzfmwlE4c7TCTlHKKh613zKg4IISZqbHUNnJqVr5Prtj4frl1EBGwQSASA/exec";
 const CODE_KEY = "amwear.repcode";
@@ -116,7 +117,7 @@ const AMW = {
   sizeW:{L:"٦٠–٧٠ كجم",XL:"٧٠–٨٠ كجم","2XL":"٨٠–٩٠ كجم","3XL":"٩٠–١٠٠ كجم"},
   img:(c) => `assets/img/model/boy-${c}-front.jpg`
 };
-const GOVS = ["القاهرة","الجيزة","الإسكندرية","الدقهلية","الغربية","الشرقية","المنوفية","القليوبية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح","حلوان","6 أكتوبر"];
+const GOVS = ["المحلة الكبرى","سمنود","طنطا","أبو علي"];
 const fmt = n => Number(n).toLocaleString("en-US");
 const $ = id => document.getElementById(id);
 
@@ -139,18 +140,19 @@ function renderSizes(){
 }
 function renderSum(){
   const price = parseFloat($("cPrice").value) || 0;
-  const col = AMW.colors.find(c => c.id === state.color).name;
+  const col = AMW.colors.find(c => c.id === state.color).name; const fee=SHOP.fee($("cGov").value);
   let commission = 0;
   if (price > 0) commission = rep.mode === "percent" ? Math.round(price * rep.value / 100) : rep.value;
   $("sumBox").innerHTML = `القطعة: ${col} · ${state.size || "اختار المقاس"} · السعر <b>${price ? fmt(price) + " ج" : "—"}</b><br>`
     + `الكود: <b dir="ltr">${rep.code}</b> · عمولتك على الأوردر: <b>${fmt(commission)} ج</b>`
-    + (rep.mode === "percent" ? ` <span style="color:var(--muted)">(${rep.value}% من سعر البيع)</span>` : ` <span style="color:var(--muted)">(ثابت للأوردر)</span>`);
+    + (rep.mode === "percent" ? ` <span style="color:var(--muted)">(${rep.value}% من سعر البيع)</span>` : ` <span style="color:var(--muted)">(ثابت للأوردر)</span>`) + (fee===null?"":`<br>التوصيل: ${fee===0?"مجاني":SHOP.money(fee)} · الإجمالي: ${SHOP.money(price+fee)}`);
 }
 $("colors").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if(!b) return; state.color = b.dataset.c; renderColors(); renderSum(); });
 $("sizes").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if(!b) return; state.size = b.dataset.s; renderSizes(); renderSum(); });
 $("cPrice").addEventListener("input", renderSum);
 
-$("cGov").innerHTML = `<option value="">اختار المحافظة</option>` + GOVS.map(g => `<option value="${g}">${g}</option>`).join("");
+$("cGov").addEventListener("change",renderSum);SHOP.catalog().then(renderSum).catch(()=>{});
+$("cGov").innerHTML = `<option value="">اختار المنطقة</option>` + GOVS.map(g => `<option value="${g}">${g}</option>`).join("") + `<option value="" disabled>باقي المناطق — قريبًا</option>`;
 
 function enter(code){
   rep = { code, name: rep.name || "", mode: rep.mode || "fixed", value: rep.value || 0 };
@@ -186,7 +188,7 @@ $("sendBtn").addEventListener("click", async () => {
         addr = $("cAddr").value.trim(), price = parseFloat($("cPrice").value);
   if (name.length < 3) { msg.className="fmsg err"; msg.textContent="اكتب اسم العميل كامل."; return; }
   if (!/^01[0125][0-9]{8}$/.test(phone)) { msg.className="fmsg err"; msg.textContent="رقم الموبايل مش صح."; return; }
-  if (!gov) { msg.className="fmsg err"; msg.textContent="اختار المحافظة."; return; }
+  if (!GOVS.includes(gov)) { msg.className="fmsg err"; msg.textContent="اختار المنطقة."; return; }
   if (addr.length < 10) { msg.className="fmsg err"; msg.textContent="العنوان ناقص."; return; }
   if (!state.size) { msg.className="fmsg err"; msg.textContent="اختار المقاس."; return; }
   if (!(price > 0)) { msg.className="fmsg err"; msg.textContent="اكتب سعر البيع."; return; }
@@ -196,7 +198,7 @@ $("sendBtn").addEventListener("click", async () => {
   const colName = AMW.colors.find(c => c.id === state.color).name;
   try{
     const r = await api({
-      action:"order", token, ref: rep.code,
+      action:"order", token, ref: rep.code, path:"direct",
       name, phone, gov, address: addr, note: "أوردر مسوّق",
       size: state.size, color: colName,
       items:[{ size: state.size, qty: 1, color: colName }],
@@ -205,7 +207,7 @@ $("sendBtn").addEventListener("click", async () => {
     if (r && r.ok) {
       token = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       $("done").classList.remove("hide");
-      $("doneTxt").textContent = `رقم الأوردر ${r.orderNo} — سعر البيع ${fmt(r.total)} ج. المخزون المتبقي ${fmt(r.stock)} قطعة.`;
+      $("doneTxt").textContent = `رقم الأوردر ${r.orderNo} — الإجمالي ${fmt(r.total)} ج. المخزون المتبقي ${fmt(r.stock)} قطعة.`;
       $("againBtn").style.display = "flex";
       $("cName").value = ""; $("cPhone").value = ""; $("cAddr").value = ""; $("cPrice").value = "";
       $("cGov").value = ""; state.size = null; renderSizes(); renderSum();

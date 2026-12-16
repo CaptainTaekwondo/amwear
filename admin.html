@@ -79,7 +79,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
       <div class="card"><h2>الطلبات</h2><div id="orders"></div></div>
     </div>
 
-    <div id="tab-stock" class="hide">
+    <div id="tab-stock" class="hide"><div class="card"><h2>عداد العرض</h2><p>يبدأ ١٢ ساعة لكل الزوار. بيبدأ دورة جديدة بعد ١٢ ساعة من غير تغيير الأسعار.</p><button type="button" class="btn" id="startPromoClock">ابدأ عرض جديد</button><p id="promoClockMsg" role="status"></p></div>
       <div class="card"><h2>المخزون</h2>
         <p>المخزون الحالي: <b id="stockNow">—</b> قطعة</p>
         <label style="display:grid;gap:6px">ضبط المخزون<input id="stockVal" type="number" min="0" max="9999" inputmode="numeric"></label>
@@ -89,7 +89,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
     </div>
 
     <div id="tab-comments" class="hide">
-      <div class="card"><h2>التعليقات</h2><div id="comments"></div></div>
+      <div class="card"><h2>تعليقات المشترين</h2><p class="empty">تعليقات الزوار بتتحفظ هنا ومش بتتنشر إلا لما تختار إظهار. تقدر تخفي التعليق أو تشيله من العرض في أي وقت.</p><form id="newReview" style="display:grid;gap:8px;margin:12px 0"><label>المنتج<select name="code" required></select></label><label>اسم المشتري<input name="name" required minlength="2" maxlength="40"></label><label>التعليق<textarea name="text" required minlength="5" maxlength="500" rows="3"></textarea></label><label>المقاس (اختياري)<select name="size"></select></label><label>اللون (اختياري)<select name="color"></select></label><button class="btn" type="submit">أضف تعليق حقيقي</button></form><p id="reviewAdminMsg" role="status"></p><div id="comments"></div></div>
     </div>
 
     <div id="tab-affd" class="hide">
@@ -170,18 +170,21 @@ function render(){
       </div>
     </div>`).join("") : '<p class="empty">لسه مفيش طلبات.</p>';
   $("stockNow").textContent = fmt(DATA.stock);
-  const cs = (DATA.comments||[]).filter(c => c.status !== "معتمد" && c.status !== "مرفوض");
-  $("comments").innerHTML = cs.length ? cs.map(c => `
-    <div class="order">
-      <div class="order__head"><b>${esc(c.name||"زائر")}</b><span class="order__meta">${esc(fmtDate(c.date))} · ${esc(fmtTime(c.time))}</span></div>
-      <div class="order__body">${esc(c.text)}</div>
-      <div class="row" style="margin-top:8px">
-        <button class="btn btn--sm" data-mod="approve" data-row="${c.row}">موافقة</button>
-        <button class="btn btn--sm btn--ghost" data-mod="reject" data-row="${c.row}">رفض</button>
-      </div>
-    </div>`).join("") : '<p class="empty">مفيش تعليقات بانتظار المراجعة.</p>';
+  const form=$("newReview"), prior=form.elements.code.value, products=DATA.catalogProducts||[];
+  form.elements.code.replaceChildren(...products.map(p=>new Option(p.name,p.code)));
+  if(products.some(p=>p.code===prior))form.elements.code.value=prior;
+  fillReviewOptions(form,products);
+  $("comments").innerHTML=(DATA.buyerComments||[]).map(c=>`<article class="order"><div class="order__head"><b>${esc(c.name)}</b><span class="order__meta">${esc(c.date)} · ${esc(c.code)} · <strong>${esc(c.status)}</strong></span></div><p style="white-space:pre-line">${esc(c.text)}</p>${c.size||c.color?`<p>${esc([c.color,c.size].filter(Boolean).join(" · "))}</p>`:''}<div class="row">${c.status==='موافق عليه'?`<button class="btn btn--sm" data-review="hide" data-row="${c.row}">إخفاء</button>`:`<button class="btn btn--sm" data-review="approve" data-row="${c.row}">إظهار</button>`}${c.status!=='محذوف'?`<button class="btn btn--sm btn--ghost" data-review="remove" data-row="${c.row}">حذف من العرض</button>`:''}</div></article>`).join('')||'<p class="empty">لسه مفيش تعليقات.</p>';
 }
 
+function fillReviewOptions(form,products){const p=products.find(x=>x.code===form.elements.code.value);for(const key of ['size','color'])form.elements[key].replaceChildren(new Option('—',''),...(p?.[key==='size'?'sizes':'colors']||[]).map(x=>new Option(x,x)));}
+$("newReview").elements.code.onchange=()=>fillReviewOptions($("newReview"),DATA?.catalogProducts||[]);
+$("newReview").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button');btn.disabled=true;try{const r=await api({action:'addBuyerComment',pass,...Object.fromEntries(new FormData(form))});$("reviewAdminMsg").textContent=r.ok?'التعليق اتنشر.':'التعليق متسجلش.';if(r.ok){form.reset();await load();}}catch(err){$("reviewAdminMsg").textContent='مش قادر أوصل للسيرفر.';}finally{btn.disabled=false;}};
+$("comments").onclick=async e=>{const b=e.target.closest('[data-review]');if(!b)return;if(b.dataset.review==='remove'&&!confirm('تشيل التعليق من الموقع؟'))return;b.disabled=true;
+ try{const r=await api({action:'moderateBuyerComment',pass,row:+b.dataset.row,operation:b.dataset.review});if(r.ok)await load();else $("reviewAdminMsg").textContent='التغيير متحفظش.';}
+ catch(err){$("reviewAdminMsg").textContent='مش قادر أوصل للسيرفر.';}finally{b.disabled=false;}};
+
+$("startPromoClock").onclick=async e=>{const b=e.currentTarget;if(!confirm('تبدأ عداد ١٢ ساعة جديد لكل الزوار؟'))return;b.disabled=true;try{const r=await api({action:'startPromoClock',pass});$("promoClockMsg").textContent=r.ok?'العداد بدأ لكل الزوار.':'العداد ما بدأش.';}catch(err){$("promoClockMsg").textContent='الاتصال بالسيرفر تعذّر.';}finally{b.disabled=false;}};
 $("loginBtn").onclick = () => {
   const v = $("pass").value.trim();
   if(!v){ setMsg("loginMsg","اكتب كلمة السر","err"); return; }
