@@ -743,6 +743,21 @@
           '<h3 class="product-card__name">' + p.name + '</h3>' +
           '<p class="product-card__price">من <b>' + AMW.formatNum(minPrice) + '</b> ' + CFG.currency + ' للقطعة</p>' +
           '<a class="btn btn--primary btn--block" href="#product">اطلب دلوقتي</a>' +
+          '<div class="quick-add" data-qty="1">' +
+            '<div class="quick-add__sizes">' +
+              (AMW.SIZES || []).map(function (sz) {
+                return '<button class="quick-add__size" type="button" data-size="' + sz + '">' + sz + '</button>';
+              }).join("") +
+            '</div>' +
+            '<div class="quick-add__row">' +
+              '<div class="quick-add__qty">' +
+                '<button type="button" data-qa-step="-1" aria-label="تقليل">−</button>' +
+                '<span>1</span>' +
+                '<button type="button" data-qa-step="1" aria-label="زيادة">+</button>' +
+              '</div>' +
+              '<button class="btn btn--ghost btn--block" type="button" data-qa-add>ضيف بسرعة</button>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
       '</article>';
     }).join("");
@@ -881,6 +896,15 @@
     if (mBody) mBody.hidden = false;
     if (mFoot) mFoot.hidden = false;
   }
+
+  AMW.toast = toast;
+  AMW.quickAdd = function (size, qty, colorId) {
+    addItem(PRODUCT.id, colorId || "black", size, qty || 1);
+    renderCart();
+    renderBuySummary();
+    openCart();
+    toast("اتضاف للسلة");
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

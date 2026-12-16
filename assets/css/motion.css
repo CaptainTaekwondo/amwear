@@ -1,0 +1,175 @@
+/* =========================================================
+   AM WEAR — طبقة الحركة (CSS فقط + JS خفيف)
+   transform/opacity فقط · تحترم prefers-reduced-motion
+   ========================================================= */
+
+/* 1) Marquee */
+.marquee{
+  --marq-speed:34s;
+  overflow:hidden;background:var(--marker);color:#0B0B0B;
+  border-block:2px solid #0B0B0B;
+  padding:10px 0;position:relative;z-index:2;
+}
+.marquee__track{
+  display:flex;gap:0;width:max-content;
+  animation:marq var(--marq-speed) linear infinite;
+  will-change:transform;
+}
+.marquee__track span{
+  display:inline-flex;align-items:center;gap:14px;
+  font-weight:900;font-size:clamp(13px,1.5vw,17px);letter-spacing:.02em;
+  padding-inline:18px;white-space:nowrap;
+}
+.marquee__track span::after{content:"✦";font-size:.9em;opacity:.75}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee:hover .marquee__track{animation-play-state:paused}
+
+/* 2) Scroll reveal */
+.reveal{opacity:0;transform:translate3d(0,26px,0) scale(.985)}
+.reveal.is-in{
+  opacity:1;transform:none;
+  transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.reveal--d1.is-in{transition-delay:.08s}
+.reveal--d2.is-in{transition-delay:.16s}
+.reveal--d3.is-in{transition-delay:.24s}
+
+/* 3) Ken Burns على صورة الهيرو */
+.hero__media img{
+  animation:kenburns 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+
+/* 4) Parallax طبقة الصورة */
+.hero__media{overflow:hidden}
+.hero__media .parallax-inner{will-change:transform}
+
+/* 5) كروت العروض: ظهور متتابع + hover */
+.offer{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+@media(hover:hover){
+  .offer:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(0,0,0,.9)}
+  .offer:hover .offer__price b{transform:scale(1.04)}
+}
+.offer__price b{transition:transform .3s;display:inline-block}
+
+/* 6) نبضة زر الواتساب */
+.fab-wa::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(37,211,102,.65);
+  animation:pulse 2.6s ease-out infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1);opacity:.9}
+  70%{transform:scale(1.55);opacity:0}
+  100%{opacity:0}
+}
+
+/* 7) هيدر بيصغر */
+.header{transition:padding .3s ease,background .3s ease,box-shadow .3s ease}
+.header.is-stuck{padding-block:2px;box-shadow:0 10px 30px -24px rgba(0,0,0,.9)}
+
+/* 8) معرض أفقي snap على الموبايل */
+@media(max-width:899px){
+  .gallery__thumbs{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch;
+  }
+  .gallery__thumbs>*{scroll-snap-align:center;flex:0 0 auto}
+}
+
+/* 9) تبديل اللون بانتقال ناعم */
+.gallery__main img{transition:opacity .35s ease,transform .35s ease}
+.gallery__main.is-switching img{opacity:.25;transform:scale(.995)}
+
+/* 10) نص كبير بيتحرك أفقيًا مع السكرول */
+.megatext{
+  overflow:hidden;background:#0B0B0B;border-block:1px solid rgba(245,201,40,.25);
+  padding:clamp(26px,5vw,64px) 0;
+}
+.megatext__line{
+  display:flex;gap:40px;width:max-content;will-change:transform;
+  font-weight:900;font-size:clamp(38px,9vw,110px);line-height:1;
+  color:transparent;-webkit-text-stroke:1.6px rgba(245,201,40,.85);
+  letter-spacing:-.02em;
+}
+.megatext__line b{color:var(--marker);-webkit-text-stroke:0}
+
+/* 11) Quick add داخل كارت المنتج */
+.quick-add{display:grid;gap:8px;margin-top:8px}
+.quick-add__sizes{display:flex;gap:6px;flex-wrap:wrap}
+.quick-add__size{
+  min-width:44px;min-height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
+  background:transparent;color:#fff;font-family:var(--latin);font-weight:800;font-size:12.5px;cursor:pointer;
+  direction:ltr;
+}
+.quick-add__size.is-on{background:var(--marker);color:#0B0B0B;border-color:var(--marker)}
+.quick-add__row{display:flex;gap:8px}
+.quick-add__qty{
+  display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:0 6px;
+}
+.quick-add__qty button{width:26px;height:32px;background:none;border:0;color:#fff;font-size:16px;cursor:pointer}
+.quick-add__qty span{min-width:16px;text-align:center;font-family:var(--latin);font-weight:800}
+.quick-add .btn{min-height:38px;font-size:13px}
+
+/* 12) نبضة عدّاد السلة */
+.cart-btn__count.bump{animation:bump .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* 13) احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  .marquee__track{animation:none}
+  .hero__media img{animation:none}
+  .reveal{opacity:1;transform:none}
+  .fab-wa::after{animation:none}
+  .cart-btn__count.bump{animation:none}
+}
+
+/* =========================================================
+   3D — CSS transforms فقط
+   ========================================================= */
+.hero__media,.gallery__main{perspective:900px}
+.tilt-3d{
+  transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.tilt-3d img{transform:translateZ(30px)}
+
+/* ظل متحرك تحت المنتج */
+.hero__media::after,.gallery__main::after{
+  content:"";position:absolute;left:12%;right:12%;bottom:2%;height:26px;
+  background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.75),transparent 70%);
+  filter:none;animation:shadowbreath 5.5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes shadowbreath{from{transform:scaleX(.86);opacity:.55}to{transform:scaleX(1.06);opacity:.9}}
+
+/* كروت العروض flip خفيف */
+.offer{perspective:900px}
+.offer>*{transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){
+  .offer:hover>*{transform:rotateY(-4deg) rotateX(1.5deg)}
+}
+
+/* واتر مارك الشعار بيلف ببطء */
+.brand-3d{
+  position:fixed;inset:0;display:grid;place-items:center;z-index:0;pointer-events:none;
+  perspective:1200px;overflow:hidden;
+}
+.brand-3d span{
+  font-weight:900;font-size:clamp(120px,26vw,420px);letter-spacing:-.04em;
+  color:rgba(245,201,40,.05);-webkit-text-stroke:2px rgba(245,201,40,.10);
+  animation:spinY 26s linear infinite;transform-style:preserve-3d;
+  white-space:nowrap;
+}
+@keyframes spinY{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+
+/* طبقات عمق الهيرو */
+.hero__copy,.hero__media{transition:transform .2s linear;will-change:transform}
+
+@media (prefers-reduced-motion: reduce){
+  .tilt-3d,.offer>*,.hero__copy,.hero__media{transition:none!important;transform:none!important}
+  .brand-3d span{animation:none}
+  .hero__media::after,.gallery__main::after{animation:none}
+}
