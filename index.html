@@ -839,15 +839,15 @@ function renderProduct(){
   const rail = document.getElementById("pRail");
   if (rail) {
     const views = [
-      {m:"boy", c:"white", f:"front", t:"ولد — أمام"},
-      {m:"boy", c:"white", f:"back",  t:"ولد — ظهر"},
-      {m:"girl", c:"white", f:"front", t:"بنت — أمام"},
-      {m:"girl", c:"white", f:"back",  t:"بنت — ظهر"},
-      {m:"couples", c:null, f:"front", t:"الاتنين مع بعض"}
+      {m:"boy", f:"front", t:"ولد — أمام"},
+      {m:"boy", f:"back",  t:"ولد — ظهر"},
+      {m:"girl", f:"front", t:"بنت — أمام"},
+      {m:"girl", f:"back",  t:"بنت — ظهر"},
+      {m:"couples", f:"front", t:"الاتنين مع بعض"}
     ];
     rail.innerHTML = views.map(v => {
       const on = state.model === v.m && (v.m === "couples" || state.face === v.f);
-      const src = AMW.modelImg(v.m, v.c || state.color, v.f);
+      const src = AMW.modelImg(v.m, state.color, v.f);   // الصف بيتبع اللون المختار زي الصورة الكبيرة
       return `<button type="button" class="${on ? "is-on" : ""}" data-m="${v.m}" data-f="${v.f}" aria-label="${v.t}" aria-pressed="${on}"><img src="${src}" alt="${v.t}" loading="lazy"></button>`;
     }).join("");
   }
@@ -890,7 +890,7 @@ document.getElementById("pSizes").addEventListener("click", e => { const b = e.t
 document.addEventListener("click", e => { const b = e.target.closest("#oSizes .size"); if (!b) return; state.size = b.dataset.size; renderProduct(); });
 document.getElementById("pColors").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.color = b.dataset.color; renderProduct(); });
 document.getElementById("pModels").addEventListener("click", e => { const b = e.target.closest(".color-btn"); if (!b) return; state.model = b.dataset.model; state.face = "front"; renderProduct(); });
-document.getElementById("pRail").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.model = b.dataset.m; state.face = b.dataset.f; if (state.model !== "couples") state.color = "white"; renderProduct(); });
+document.getElementById("pRail").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.model = b.dataset.m; state.face = b.dataset.f; renderProduct(); });
 (function(){
   const st = document.getElementById("pStage");
   if (!st) return;
