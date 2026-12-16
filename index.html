@@ -277,7 +277,7 @@ a{color:inherit;text-decoration:none}
 .order__no,.order__total{margin:0;font-size:16px;font-weight:700}
 .order__no b,.order__total b{font-weight:800}
 @media(max-width:420px){.soc-btn{padding:11px 14px;font-size:14px}}
-.product__stockline{margin:0 0 2px;font-size:max(13px,14*var(--u));font-weight:800;color:var(--soft)}
+.product__stockline{margin:0 0 6px;font-size:max(15px,17*var(--u));font-weight:800;color:var(--ink);display:inline-block;padding:4px 12px;border:1.5px solid var(--rule);border-radius:999px}
 .product__stockline.is-low,.product__stockline.is-out{color:#e0322f}
 .product__colors{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
 .color-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
@@ -791,15 +791,19 @@ renderProduct();
 /* الزرار العايم يختفي لما يبقى فوق زرار واتساب تاني في الفوتر */
 (() => {
   const fab = document.querySelector(".fab");
-  const cta = document.querySelector(".foot__wa");
-  if (!fab || !cta || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(entries => {
-    fab.classList.toggle("is-off", entries[0].isIntersecting);
-  }, { threshold: 0.15 }).observe(cta);
+  const targets = [document.querySelector(".foot__wa"), document.getElementById("order")].filter(Boolean);
+  if (!fab || !targets.length || !("IntersectionObserver" in window)) return;
+  const seen = new Map();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => seen.set(e.target, e.isIntersecting));
+    let any = false; seen.forEach(v => { if (v) any = true; });
+    fab.classList.toggle("is-off", any);
+  }, { threshold: 0.12 });
+  targets.forEach(t => io.observe(t));
 })();
 
 /* ===== الاتصال بالسيرفر (Apps Script Web App) ===== */
-const API = "https://script.google.com/macros/s/AKfycbyLxRQcBqvFr3Wb1WOpTZa1Xv8WsN8aJsj4A6JCdvanAFlb0ZAEMSk1o8RLKbP_tvcoIg/exec";
+const API = "https://script.google.com/macros/s/AKfycbwuTycx5OagPzfmwlE4c7TCTlHKKh613zKg4IISZqbHUNnJqVr5Prtj4frl1EBGwQSASA/exec";
 async function apiCall(payload, method){
   const opt = method === "GET"
     ? {method:"GET", cache:"no-store"}

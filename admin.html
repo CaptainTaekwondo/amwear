@@ -55,6 +55,15 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
     <p class="msg" id="loginMsg"></p>
   </div>
 
+  <div class="card login hide" id="setupBox">
+    <h1>حدد كلمة السر</h1>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 12px">أول مرة تفتح اللوحة — اختار كلمة سر للمتجر (٦ حروف على الأقل). متكتبهاش في أي مكان تاني.</p>
+    <input id="newPass" type="password" placeholder="كلمة السر الجديدة" autocomplete="new-password">
+    <input id="newPass2" type="password" placeholder="تأكيد كلمة السر" autocomplete="new-password" style="margin-top:8px">
+    <div class="row" style="margin-top:10px"><button class="btn" id="setupBtn">حفظ وابدأ</button></div>
+    <p class="msg" id="setupMsg"></p>
+  </div>
+
   <div id="app" class="hide">
     <div class="tabs">
       <button class="tab is-on" data-tab="orders">الطلبات</button>
@@ -84,7 +93,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
 </div>
 
 <script>
-const API = "https://script.google.com/macros/s/AKfycbyLxRQcBqvFr3Wb1WOpTZa1Xv8WsN8aJsj4A6JCdvanAFlb0ZAEMSk1o8RLKbP_tvcoIg/exec";
+const API = "https://script.google.com/macros/s/AKfycbwuTycx5OagPzfmwlE4c7TCTlHKKh613zKg4IISZqbHUNnJqVr5Prtj4frl1EBGwQSASA/exec";
 const KEY = "amwear.admin.pass";
 let pass = "";
 try { pass = localStorage.getItem(KEY) || ""; } catch(e){}
@@ -194,7 +203,35 @@ $("stockSave").onclick = async () => {
   catch(e){ setMsg("stockMsg","مش قادر أوصل للسيرفر","err"); }
 };
 
-if(pass) load();
+
+async function boot(){
+  try{
+    const st = await api({action:"adminState"});
+    if(st && st.ok && !st.hasPass){
+      $("loginBox").classList.add("hide");
+      $("setupBox").classList.remove("hide");
+      return;
+    }
+  }catch(e){}
+  if(pass) load(); else { $("setupBox").classList.add("hide"); $("loginBox").classList.remove("hide"); }
+}
+$("setupBtn").onclick = async () => {
+  const a = $("newPass").value, b = $("newPass2").value;
+  if(a.length < 6){ setMsg("setupMsg","كلمة السر ٦ حروف على الأقل","err"); return; }
+  if(a !== b){ setMsg("setupMsg","الكلمتين مش زي بعض","err"); return; }
+  setMsg("setupMsg","جارٍ الحفظ...","");
+  try{
+    const r = await api({action:"setAdminPass", pass:a, confirm:b});
+    if(r && r.ok){
+      pass = a; try{localStorage.setItem(KEY, a);}catch(e){}
+      setMsg("setupMsg","تم ✓","ok");
+      $("setupBox").classList.add("hide");
+      await load();
+    } else setMsg("setupMsg", r && r.error==="weak" ? "كلمة السر قصيرة" : "مش قادر أحفظ — جرّب تاني", "err");
+  }catch(e){ setMsg("setupMsg","مش قادر أوصل للسيرفر","err"); }
+};
+
+boot();
 </script>
 </body>
 </html>
