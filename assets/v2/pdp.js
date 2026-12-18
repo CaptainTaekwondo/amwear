@@ -26,7 +26,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (!images.length) return;
     $('#stage').src = images[idx].url;
     $('#stage').alt = product.name;
-    $('#count').textContent = (idx + 1) + '/' + images.length;
+    $('#count').textContent = V.fmt(idx + 1) + ' من ' + V.fmt(images.length);
   };
   $('#prev').onclick = () => { idx = (idx - 1 + images.length) % images.length; paintImage(); };
   $('#next').onclick = () => { idx = (idx + 1) % images.length; paintImage(); };
