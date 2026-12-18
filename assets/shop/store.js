@@ -5,7 +5,7 @@ const SWISS='SWISS', KEY='amwear.cart.v3', OLD='amwear.cart.v2', RECEIPT='amwear
 const val=(s,k)=>{try{return JSON.parse(s.getItem(k));}catch(e){return null;}};
 const put=(s,k,v)=>{try{s.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeImg=v=>{const s=String(v||'');return (/^assets\/img\/[A-Za-z0-9_/.-]+$/.test(s)&&!s.includes('..'))||/^https:\/\/[^\s<>"']+$/.test(s)?s:'assets/img/amwear-logo.jpg';};
+const safeImg=v=>{const s=String(v||'');if(/^assets\/img\/[A-Za-z0-9_/.-]+$/.test(s)&&!s.includes('..'))return '/'+s;return /^https:\/\/[^\s<>"']+$/.test(s)?s:'/assets/img/amwear-logo.jpg';};
 const fmt=n=>Number(n).toLocaleString('en-US'), money=n=>fmt(n)+' ج';
 const swissRef=new URL(location.href).searchParams.get('ref');if(swissRef&&/^[A-Z0-9_-]{2,20}$/i.test(swissRef))try{localStorage.setItem('amwear.ref',swissRef.toUpperCase());}catch(e){}
 function ref(){try{return localStorage.getItem('amwear.ref')||'';}catch(e){return '';}}
