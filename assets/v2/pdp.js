@@ -155,7 +155,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     <div><dt>الخامة</dt><dd>${V.esc(product.description || 'وتر بروف ووش سويسري')}</dd></div>
     <div><dt>المقاسات</dt><dd>${product.sizes.map(s => `${V.esc(s)} ${SIZE_W[s] ? '(' + SIZE_W[s] + ')' : ''}`).join(' · ')}</dd></div>
     <div><dt>الألوان</dt><dd>${product.colors.map(V.esc).join(' · ')}</dd></div>
-    <div><dt>التوصيل</dt><dd>من 3 لـ 4 أيام عمل — المحلة الكبرى مجاني، سمنود وطنطا وأبو علي 50 ج</dd></div>
+    <div><dt>التوصيل</dt><dd>من ٣ لـ ٤ أيام عمل — المحلة الكبرى مجاني، سمنود وطنطا وأبو علي ٥٠ ج</dd></div>
     <div><dt>الدفع</dt><dd>الدفع عند الاستلام</dd></div>`;
 
   /* ---- summary ---- */
