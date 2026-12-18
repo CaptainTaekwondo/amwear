@@ -5,7 +5,7 @@
       "code": "SWISS",
       "name": "الترنج السويسري",
       "description": "جاكيت وبنطلون بخامة وتر بروف ووش سويسري.",
-      "price": 799,
+      "price": 750,
       "was": 1200,
       "images": [
         {
@@ -50,8 +50,12 @@
       "stock": 23,
       "tiers": [
         {
+          "min": 3,
+          "price": 650
+        },
+        {
           "min": 2,
-          "price": 699
+          "price": 700
         }
       ],
       "category": "ترنجات"
