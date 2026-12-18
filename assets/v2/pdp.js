@@ -22,21 +22,93 @@ window.addEventListener('DOMContentLoaded', async () => {
   const soon = new Option('باقي المناطق — قريبًا', ''); soon.disabled = true; gov.append(soon);
 
   /* ---- gallery ---- */
+  // AM WEAR's original picture system: full (uncropped) shot on a dark stage,
+  // a thumb rail, hold the picture to see the back, and the colour picker swaps the colour.
+  const parseView = url => {
+    const m = String(url).match(/(boy|girl|couples)[-_]?(black|white)?(?:[-_](front|back))?/i);
+    return m ? { url, model: m[1].toLowerCase(), color: (m[2] || '').toLowerCase(), side: (m[3] || 'front').toLowerCase() } : { url, model: '', color: '', side: 'front' };
+  };
+  let views = [];
+  const colorKey = name => { const t = String(name || ''); if (/أبيض|white/i.test(t)) return 'white'; if (/أسود|black/i.test(t)) return 'black'; return ''; };
+  const findView = (model, color, side) => views.find(v => v.model === model && v.side === side && (!v.color || !color || v.color === color)) || null;
+
   const paintImage = () => {
     if (!images.length) return;
     $('#stage').src = images[idx].url;
     $('#stage').alt = product.name;
-    $('#count').textContent = V.fmt(idx + 1) + ' من ' + V.fmt(images.length);
+    const count = $('#count');
+    if (count) count.textContent = V.fmt(idx + 1) + ' من ' + V.fmt(images.length);
   };
-  $('#prev').onclick = () => { idx = (idx - 1 + images.length) % images.length; paintImage(); };
-  $('#next').onclick = () => { idx = (idx + 1) % images.length; paintImage(); };
-  let touchX = null;
-  $('#gallery').addEventListener('pointerdown', e => { touchX = e.clientX; });
-  $('#gallery').addEventListener('pointerup', e => {
-    if (touchX === null) return;
-    const dx = e.clientX - touchX; touchX = null;
-    if (Math.abs(dx) > 40) { idx = (idx + (dx < 0 ? 1 : -1) + images.length) % images.length; paintImage(); }
-  });
+
+  const LG = MODE === 'landing' && !!document.getElementById('rail');
+  let gModel = (views.find(v => v.side === 'front' && v.model) || {}).model || '';
+  let gSide = 'front';
+  let gColor = '';
+  const stageEl = $('#gallery'), stageB = $('#stageBack'), rail = $('#rail'), hint = $('#hint');
+  const modelsOf = () => [...new Set(views.filter(v => v.model).map(v => v.model))];
+
+  const paintGallery = () => {
+    if (!LG) return;
+    const front = findView(gModel, gColor, 'front') || views.find(v => v.side === 'front') || views[0];
+    const back = findView(gModel, gColor, 'back');
+    if (front) {
+      if ($('#stage').getAttribute('src') !== front.url) $('#stage').src = front.url;
+      $('#stage').alt = product.name + (gColor === 'white' ? ' — أبيض' : gColor === 'black' ? ' — أسود' : '');
+    }
+    if (back) { if (stageB.getAttribute('src') !== back.url) stageB.src = back.url; }
+    else stageB.removeAttribute('src');
+    stageEl.classList.toggle('show-back', !!back && gSide === 'back');
+    if (hint) hint.hidden = !back;
+    rail.innerHTML = modelsOf().map(mdl => {
+      const v = views.find(x => x.model === mdl && x.color === gColor && x.side === 'front') || views.find(x => x.model === mdl);
+      const on = mdl === gModel && gSide === 'front';
+      return `<button type="button" class="${on ? 'is-on' : ''}" data-model="${mdl}" aria-pressed="${on}" aria-label="${mdl}"><img src="${V.esc(v.url)}" alt="" loading="lazy"></button>`;
+    }).join('') + (findView(gModel, gColor, 'back') ? `<button type="button" class="${gSide === 'back' ? 'is-on' : ''}" data-back="1" aria-pressed="${gSide === 'back'}" aria-label="الظهر"><img src="${V.esc(findView(gModel, gColor, 'back').url)}" alt="" loading="lazy"></button>` : '');
+    rail.querySelectorAll('[data-model]').forEach(b => b.onclick = () => { gModel = b.dataset.model; gSide = 'front'; paintGallery(); });
+    const backBtn = rail.querySelector('[data-back]');
+    if (backBtn) backBtn.onclick = () => { gSide = gSide === 'back' ? 'front' : 'back'; paintGallery(); };
+  };
+
+  if (LG) {
+    paintGallery();
+    $('#prev').onclick = () => { const m = modelsOf(); const i = m.indexOf(gModel); gModel = m[(i - 1 + m.length) % m.length]; gSide = 'front'; paintGallery(); };
+    $('#next').onclick = () => { const m = modelsOf(); const i = m.indexOf(gModel); gModel = m[(i + 1) % m.length]; gSide = 'front'; paintGallery(); };
+    let holdTimer = null, sx = 0, sy = 0, mode = 'idle';
+    const settle = () => { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } mode = 'idle'; stageEl.classList.toggle('show-back', gSide === 'back'); };
+    stageEl.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      sx = e.clientX; sy = e.clientY; mode = 'pending';
+      holdTimer = setTimeout(() => { if (mode === 'pending' && findView(gModel, gColor, 'back')) { mode = 'hold'; stageEl.classList.add('show-back'); } }, 120);
+    });
+    stageEl.addEventListener('pointermove', e => {
+      if (mode !== 'pending') return;
+      const dx = Math.abs(e.clientX - sx), dy = Math.abs(e.clientY - sy);
+      if (dx > 10 && dx > dy * 1.5) { mode = 'swipe'; if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } }
+      else if (dy > 10) { mode = 'scroll'; if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } }
+    });
+    stageEl.addEventListener('pointerup', e => {
+      const dx = e.clientX - sx;
+      if (mode === 'swipe' && Math.abs(dx) > 40) {
+        const m = modelsOf(); const i = m.indexOf(gModel);
+        gModel = m[(i + (dx < 0 ? 1 : -1) + m.length) % m.length]; gSide = 'front';
+      }
+      settle(); paintGallery();
+    });
+    ['pointercancel', 'pointerleave'].forEach(ev => stageEl.addEventListener(ev, () => { settle(); paintGallery(); }));
+    stageEl.addEventListener('contextmenu', e => e.preventDefault());
+    stageEl.addEventListener('dragstart', e => e.preventDefault());
+    window.__galleryColor = name => { const k = colorKey(name); if (!k) return; gColor = k; gSide = 'front'; paintGallery(); };
+  } else {
+    $('#prev').onclick = () => { idx = (idx - 1 + images.length) % images.length; paintImage(); };
+    $('#next').onclick = () => { idx = (idx + 1) % images.length; paintImage(); };
+    let touchX = null;
+    $('#gallery').addEventListener('pointerdown', e => { touchX = e.clientX; });
+    $('#gallery').addEventListener('pointerup', e => {
+      if (touchX === null) return;
+      const dx = e.clientX - touchX; touchX = null;
+      if (Math.abs(dx) > 40) { idx = (idx + (dx < 0 ? 1 : -1) + images.length) % images.length; paintImage(); }
+    });
+  }
 
   /* ---- load ---- */
   try {
@@ -50,7 +122,13 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   images = (product.images || []).map(i => ({ url: S.safeImg(i.url) }));
   if (!images.length) images = [{ url: 'assets/img/amwear-logo.jpg' }];
+  views = images.map(i => parseView(i.url));
   paintImage();
+  if (LG) {
+    gModel = (views.find(v => v.side === 'front' && v.model) || {}).model || '';
+    gColor = colorKey((product.colors || [])[0]) || (views.find(v => v.color) || {}).color || '';
+    paintGallery();
+  }
 
   if (product.offline) {
     const note = document.getElementById('offlineNote');
@@ -139,6 +217,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     $('#pieces').querySelectorAll('[data-color]').forEach(b => b.onclick = () => {
       const i = Number(b.dataset.i); lines[i].color = b.dataset.color;
       press(b.parentElement, b);
+      if (i === 0 && window.__galleryColor) window.__galleryColor(b.dataset.color);
       const im = (product.images || []).find(x => x.color === b.dataset.color);
       if (im) { const k = images.findIndex(x => x.url === S.safeImg(im.url)); if (k >= 0) { idx = k; paintImage(); } }
       paintSummary();

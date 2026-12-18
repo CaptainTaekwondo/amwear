@@ -217,7 +217,7 @@ footer a{text-decoration:underline}
 /* ---------- landing page ---------- */
 .lp-hero{display:grid;gap:16px;margin-top:6px}
 .lp-hero__info{display:grid;gap:10px}
-.lp-hero .gallery{margin:0}
+.lp-hero .lp-stage{margin:0}
 .lp-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 0;padding:0}
 .lp-trust li{position:relative;padding:9px 12px 9px 12px;border:1px solid var(--line);background:var(--card);font-size:13px;line-height:1.5}
 .lp-trust li::before{content:"✓";color:var(--accent);font-weight:800;margin-inline-end:6px}
@@ -233,6 +233,21 @@ footer a{text-decoration:underline}
 .faq a{text-decoration:underline;color:var(--accent)}
 @media(min-width:900px){
   .lp-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:28px}
-  .lp-hero .gallery{position:sticky;top:80px}
+  .lp-hero>div:first-child{position:sticky;top:80px}
   body[data-page=landing]{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 }
+
+/* ---------- AM WEAR original picture system (landing) ---------- */
+.lp-stage{position:relative;aspect-ratio:4/5;background:#000;border:1px solid var(--gold);overflow:hidden;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lp-stage img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:bottom center;opacity:0;transition:opacity .08s linear;pointer-events:none;-webkit-user-drag:none;animation:none!important}
+.lp-stage #stage{opacity:1}
+.lp-stage.show-back #stage{opacity:0}
+.lp-stage.show-back #stageBack{opacity:1}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);display:grid;place-items:center;font-size:18px;z-index:2}
+.gallery-nav.prev{inset-inline-start:10px}
+.gallery-nav.next{inset-inline-end:10px}
+.rail{display:flex;gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap}
+.rail button{width:56px;height:70px;padding:0;border:1px solid var(--line);background:#000;overflow:hidden;cursor:pointer;opacity:.72;transition:opacity .15s,border-color .15s}
+.rail button.is-on{opacity:1;border-color:var(--gold)}
+.rail img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.stage__hint{margin:8px 0 0;font-size:11px;letter-spacing:.04em;color:var(--soft);text-align:center}

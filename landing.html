@@ -26,11 +26,15 @@
 
 <main class="wrap" style="padding-top:14px">
   <section class="lp-hero">
-    <div class="gallery" id="gallery" aria-label="صور المنتج">
-      <img class="gallery__stage" id="stage" alt="" src="/assets/img/amwear-logo.jpg">
-      <button class="gallery__arrow prev" type="button" id="prev" aria-label="الصورة السابقة">‹</button>
-      <button class="gallery__arrow next" type="button" id="next" aria-label="الصورة التالية">›</button>
-      <span class="gallery__count" id="count">1/1</span>
+    <div>
+      <div class="lp-stage" id="gallery" aria-label="صور المنتج">
+        <img id="stage" alt="" src="/assets/img/amwear-logo.jpg" draggable="false">
+        <img id="stageBack" alt="ظهر المنتج" draggable="false">
+        <button class="gallery-nav next" type="button" id="next" aria-label="الموديل التالي">‹</button>
+        <button class="gallery-nav prev" type="button" id="prev" aria-label="الموديل السابق">›</button>
+      </div>
+      <div class="rail" id="rail" role="group" aria-label="صور المنتج"></div>
+      <p class="stage__hint" id="hint">اضغط باستمرار على الصورة لمشاهدة الظهر</p>
     </div>
 
     <div class="lp-hero__info">
