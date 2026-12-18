@@ -18,7 +18,10 @@ function readCart(){
 function writeCart(lines){const ok=put(localStorage,KEY,lines);if(ok){try{localStorage.removeItem(OLD);}catch(e){}window.dispatchEvent(new Event('shopcart'));}return ok;}
 const qty=lines=>lines.reduce((n,x)=>n+x.qty,0);
 function add(items){const lines=readCart();if(qty(lines)+qty(items)>30)return false;for(const x of items){const match=lines.find(y=>y.code===x.code&&y.color===x.color&&y.size===x.size);if(match)match.qty+=x.qty;else lines.push(x);}return writeCart(lines);}
-async function request(action,body,product){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),25000);try{const res=await fetch(body?SHOP_API:SHOP_API+'?'+new URLSearchParams(product?{action,code:product}:{action}),body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',signal:ctl.signal,body:JSON.stringify({action,...body})}:{cache:'no-store',signal:ctl.signal});if(!res.ok)throw Error('network');return await res.json();}finally{clearTimeout(timer);}}
+const PREVIEW_HOST=/\\.pages\\.dev$/i.test(location.hostname)&&location.hostname!=='amwear.pages.dev';
+const WRITE_ACTIONS=['orderV2','order','count','like','comment','submitBuyerComment','addBuyerComment','setCounters','setStatus','adminStock','addAffiliate','setAffRate','delAff','modComment','deleteOrder','moderateBuyerComment','startPromoClock','setProduct','addProduct','uploadImage'];
+async function request(action,body,product){
+  if(PREVIEW_HOST&&WRITE_ACTIONS.indexOf(action)>=0)throw Error('preview_read_only');const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),25000);try{const res=await fetch(body?SHOP_API:SHOP_API+'?'+new URLSearchParams(product?{action,code:product}:{action}),body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',signal:ctl.signal,body:JSON.stringify({action,...body})}:{cache:'no-store',signal:ctl.signal});if(!res.ok)throw Error('network');return await res.json();}finally{clearTimeout(timer);}}
 let fees={};
 function localCatalog(){
   return fetch('data/products.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
