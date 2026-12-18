@@ -23,20 +23,20 @@
     if (header) {
       header.innerHTML = `
         <div class="top__row">
-          <a class="brand" href="index.html"><img src="assets/img/amwear-logo.jpg" alt=""><span dir="ltr">AM WEAR</span></a>
+          <a class="brand" href="/"><img src="assets/img/amwear-logo.jpg" alt=""><span dir="ltr">AM WEAR</span></a>
           <span class="top__spacer"></span>
           ${opts.search === false ? '' : ''}
           <button class="iconbtn" type="button" data-theme-toggle aria-pressed="false" title="تبديل الألوان">لوك تاني</button>
-          <a class="iconbtn cartbtn" href="checkout.html" aria-label="السلة">${ICON.cart}<b data-cart-count>0</b></a>
+          <a class="iconbtn cartbtn" href="/checkout" aria-label="السلة">${ICON.cart}<b data-cart-count>0</b></a>
         </div>
         ${opts.search ? `<label class="search">${ICON.search}<input type="search" data-search placeholder="أبحث عن..." aria-label="ابحث في المنتجات"></label>` : ''}`;
     }
     const nav = document.querySelector('[data-nav]');
     if (nav) {
       nav.innerHTML = `<ul>
-        <li><a href="index.html" ${page === 'home' ? 'aria-current="page"' : ''}><span class="nav__icon">${ICON.home}</span>الرئيسية</a></li>
-        <li><a href="index.html#catalog" ${page === 'cats' ? 'aria-current="page"' : ''}><span class="nav__icon">${ICON.grid}</span>الأقسام</a></li>
-        <li><a href="checkout.html" ${page === 'cart' ? 'aria-current="page"' : ''}><span class="nav__icon">${ICON.cart}<span class="nav__badge" data-cart-count>0</span></span>السلة</a></li>
+        <li><a href="/" ${page === 'home' ? 'aria-current="page"' : ''}><span class="nav__icon">${ICON.home}</span>الرئيسية</a></li>
+        <li><a href="/#catalog" ${page === 'cats' ? 'aria-current="page"' : ''}><span class="nav__icon">${ICON.grid}</span>الأقسام</a></li>
+        <li><a href="/checkout" ${page === 'cart' ? 'aria-current="page"' : ''}><span class="nav__icon">${ICON.cart}<span class="nav__badge" data-cart-count>0</span></span>السلة</a></li>
         <li><a href="#" data-more ${page === 'more' ? 'aria-current="page"' : ''}><span class="nav__icon">${ICON.more}</span>المزيد</a></li>
       </ul>`;
       nav.querySelector('[data-more]').addEventListener('click', e => { e.preventDefault(); moreSheet(); });
@@ -57,11 +57,11 @@
 
   function moreSheet() {
     sheet('المزيد', `
-      <a class="btn alt block" href="reviews.html">آراء العملاء</a>
-      <a class="btn alt block" href="pages/shipping.html">سياسة الشحن</a>
-      <a class="btn alt block" href="pages/returns.html">سياسة الاستبدال والاسترجاع</a>
-      <a class="btn alt block" href="pages/terms.html">شروط الاستخدام</a>
-      <a class="btn alt block" href="pages/privacy.html">سياسات الخصوصية</a>
+      <a class="btn alt block" href="/reviews">آراء العملاء</a>
+      <a class="btn alt block" href="/pages/shipping.html">سياسة الشحن</a>
+      <a class="btn alt block" href="/pages/returns.html">سياسة الاستبدال والاسترجاع</a>
+      <a class="btn alt block" href="/pages/terms.html">شروط الاستخدام</a>
+      <a class="btn alt block" href="/pages/privacy.html">سياسات الخصوصية</a>
       <a class="btn wa block" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">كلّمنا على واتساب</a>`);
   }
 
@@ -87,12 +87,12 @@
   function cardHTML(p) {
     const d = off(p);
     return `<article class="card" data-name="${esc(p.name)}">
-      <a class="card__photo" href="p/${encodeURIComponent(p.code)}" aria-label="${esc(p.name)}">
+      <a class="card__photo" href="/p/${encodeURIComponent(p.code)}" aria-label="${esc(p.name)}">
         <img src="${esc(S.safeImg(p.images[0] && p.images[0].url))}" alt="${esc(p.name)}" loading="lazy">
         ${d ? `<span class="badge">-${d}%</span>` : ''}
       </a>
       <div class="card__body">
-        <a class="card__name" href="p/${encodeURIComponent(p.code)}">${esc(p.name)}</a>
+        <a class="card__name" href="/p/${encodeURIComponent(p.code)}">${esc(p.name)}</a>
         <p class="price"><strong>${money(p.price)}</strong>${p.was ? `<s>${money(p.was)}</s>` : ''}</p>
         <button class="btn" type="button" data-quick="${esc(p.code)}">أضف للسلة</button>
       </div>

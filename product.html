@@ -18,11 +18,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://amwear.pages.dev/assets/img/og-1200x630-v2.jpg">
 <script>try{if(localStorage.getItem('amwear.theme')!=='night')document.documentElement.dataset.theme='day';}catch(e){document.documentElement.dataset.theme='day';}</script>
-<link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="assets/v2/v2.css">
-<script src="assets/shop/store.js" defer></script>
-<script src="assets/shop/receipt.js" defer></script>
-<script src="assets/v2/v2.js" defer></script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/v2/v2.css">
+<script src="/assets/shop/store.js" defer></script>
+<script src="/assets/shop/receipt.js" defer></script>
+<script src="/assets/v2/v2.js" defer></script>
 </head>
 <body data-page="product">
 <header class="top" data-header></header>
@@ -30,7 +30,7 @@
 <main class="wrap" style="padding-top:14px">
   <div class="pdp">
     <section class="gallery" id="gallery" aria-label="صور المنتج">
-      <img class="gallery__stage" id="stage" alt="" src="assets/img/amwear-logo.jpg">
+      <img class="gallery__stage" id="stage" alt="" src="/assets/img/amwear-logo.jpg">
       <button class="gallery__arrow prev" type="button" id="prev" aria-label="الصورة السابقة">‹</button>
       <button class="gallery__arrow next" type="button" id="next" aria-label="الصورة التالية">›</button>
       <span class="gallery__count" id="count">1/1</span>
@@ -85,7 +85,7 @@
       </div>
 
       <section style="margin-top:18px">
-        <div class="section-title"><h2>آراء العملاء</h2><a href="reviews.html">كل الآراء</a></div>
+        <div class="section-title"><h2>آراء العملاء</h2><a href="/reviews">كل الآراء</a></div>
         <div class="reviews" id="pdpReviews"></div>
       </section>
     </section>
@@ -139,7 +139,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   try {
     const list = await V.loadCatalog();
     product = list.find(p => p.code === wanted) || (wanted === 'SWISS' ? list[0] : null);
-    if (!product && list.length) { location.replace('index.html'); return; }
+    if (!product && list.length) { location.replace('/'); return; }
   } catch (e) {
     $('#oMsg').className = 'msg err'; $('#oMsg').textContent = 'تعذر تحميل المنتج دلوقتي. جرّب تحديث الصفحة.';
   }
