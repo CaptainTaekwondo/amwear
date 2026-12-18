@@ -1,0 +1,22 @@
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+const [tab]=(await (await fetch('http://127.0.0.1:9534/json/list')).json()).filter(x=>x.type==='page');
+const ws=new WebSocket(tab.webSocketDebuggerUrl),pending=new Map();let i=0;const net=[];
+ws.onmessage=({data})=>{const m=JSON.parse(data);
+ if(m.method==='Network.responseReceived'&&/\/api/.test(m.params.response.url))net.push(m.params.response.status);
+ if(m.id&&pending.has(m.id)){const[a,b]=pending.get(m.id);pending.delete(m.id);m.error?b(new Error(JSON.stringify(m.error))):a(m.result);}};
+await new Promise(r=>ws.onopen=r);
+const cmd=(m,p={})=>new Promise((r,j)=>{pending.set(++i,[r,j]);ws.send(JSON.stringify({id:i,method:m,params:p}));});
+const ev=async e=>{const x=await cmd('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(x.exceptionDetails)return 'EXC '+(x.exceptionDetails.exception&&x.exceptionDetails.exception.description||x.exceptionDetails.text);return x.result.value;};
+await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Network.enable');
+await cmd('Page.navigate',{url:'http://127.0.0.1:9533/product.html'});
+await sleep(2500);
+await ev("document.querySelector('[data-n=\"1\"]').click();document.getElementById('oName').value='حسني رشاد';document.getElementById('oPhone').value='01064654324';document.getElementById('oGov').value='المحلة الكبرى';document.getElementById('oGov').dispatchEvent(new Event('change'));document.getElementById('oAddr').value='شارع البسينه، المحلة الكبرى';document.querySelector('#pieces .piece [data-size]').click();'ok'");
+await sleep(400);
+await ev("document.getElementById('oSend').click()");
+await sleep(4000);
+console.log('MSG', await ev("document.getElementById('oMsg').textContent"));
+console.log('DONE HIDDEN', await ev("document.getElementById('oDone').hidden"));
+console.log('NET', JSON.stringify(net));
+ws.close();
+})().catch(e=>{console.error(e);process.exit(1)});
