@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الترنج السويسري | AM WEAR</title>
+<meta name="description" content="الترنج السويسري من AM WEAR — جاكيت وبنطلون بخامة وتر بروف ووش سويسري. 899 ج للقطعة، 799 من قطعتين، 699 من 3 قطع. الدفع عند الاستلام.">
+<link rel="canonical" href="https://amwear.pages.dev/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="AM WEAR">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الترنج السويسري | AM WEAR">
+<meta property="og:description" content="899 ج للقطعة، 799 من قطعتين، 699 من 3 قطع. الدفع عند الاستلام وتوصيل خلال 4 أيام عمل.">
+<meta property="og:image" content="https://amwear.pages.dev/assets/img/og-1200x630-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('amwear.theme')!=='night')document.documentElement.dataset.theme='day';}catch(e){document.documentElement.dataset.theme='day';}</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/v2/v2.css">
+<script src="/assets/shop/store.js" defer></script>
+<script src="/assets/shop/receipt.js" defer></script>
+<script src="/assets/v2/v2.js" defer></script>
+<script src="/assets/v2/pdp.js" defer></script>
+</head>
+<body data-page="landing">
+<header class="top" data-header></header>
+
+<main class="wrap" style="padding-top:14px">
+  <section class="lp-hero">
+    <div class="gallery" id="gallery" aria-label="صور المنتج">
+      <img class="gallery__stage" id="stage" alt="" src="/assets/img/amwear-logo.jpg">
+      <button class="gallery__arrow prev" type="button" id="prev" aria-label="الصورة السابقة">‹</button>
+      <button class="gallery__arrow next" type="button" id="next" aria-label="الصورة التالية">›</button>
+      <span class="gallery__count" id="count">1/1</span>
+    </div>
+
+    <div class="lp-hero__info">
+      <p class="kicker" style="margin:0">AM WEAR / العرض</p>
+      <h1 class="pdp__title" id="pName">الترنج السويسري</h1>
+      <div class="pdp__price" id="pPrice"></div>
+      <p class="muted small" id="pDesc" style="margin:0"></p>
+      <div class="stock" id="stock" hidden>
+        <div class="stock__line"><span id="stockText"></span><span id="stockPct"></span></div>
+        <div class="stock__bar"><i id="stockBar" style="width:0"></i></div>
+      </div>
+      <button class="btn block" type="button" id="heroCta" style="margin-top:12px">اطلب دلوقتي</button>
+      <ul class="lp-trust">
+        <li>الدفع عند الاستلام</li>
+        <li>توصيل خلال ٣–٤ أيام عمل</li>
+        <li>المحلة الكبرى توصيل مجاني</li>
+        <li>مقاسات من L لـ3XL</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:14px">
+    <div class="panel__title">اختار العرض</div>
+    <div class="offers" id="offers"></div>
+  </section>
+
+  <div class="panel" style="margin-top:12px" id="pieces"></div>
+
+  <section class="panel" style="margin-top:12px">
+    <div class="panel__title">ليه الترنج ده؟</div>
+    <ul class="lp-why">
+      <li>جاكيت وبنطلون بنفس الخامة، طقم كامل مش قطعة واحدة.</li>
+      <li>خامة وتر بروف بتمنع المية، ووش سويسري ناعم من بره.</li>
+      <li>مقاسات من L لـ3XL، وكل مقاس مكتوب جنبه الوزن المناسب.</li>
+      <li>السعر بيقل لما تاخد أكتر من قطعة، والخصم ظاهر في الأوفرات فوق.</li>
+    </ul>
+  </section>
+
+  <section class="panel" style="margin-top:12px">
+    <div class="panel__title">تفاصيل المنتج</div>
+    <dl class="specs" id="specs"></dl>
+  </section>
+
+  <section class="panel" id="order" style="margin-top:12px">
+    <div class="panel__title">يرجى إدخال معلوماتك لإكمال الطلب</div>
+    <p class="msg" id="offlineNote" hidden></p>
+    <form id="orderForm" novalidate>
+      <label class="field"><span>اسمك بالكامل</span><input id="oName" name="name" autocomplete="name" minlength="3" maxlength="60" required></label>
+      <label class="field"><span>رقم الهاتف</span><input id="oPhone" name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" required></label>
+      <label class="field"><span>المنطقة</span><select id="oGov" name="gov" required></select></label>
+      <label class="field"><span>العنوان بالتفصيل</span><textarea id="oAddr" name="address" rows="2" minlength="10" maxlength="200" required></textarea></label>
+      <label class="field"><span>ملاحظة (اختياري)</span><input id="oNote" name="note" maxlength="200"></label>
+      <div id="summary"></div>
+      <button class="btn block" type="submit" id="oSend" style="margin-top:10px">تأكيد الطلب</button>
+      <p class="msg" id="oMsg" role="status"></p>
+    </form>
+    <div class="done" id="oDone" hidden>
+      <h3>تم تسجيل الطلب</h3>
+      <p class="muted small" id="oNotice" style="margin:0 0 8px"></p>
+      <div id="oInvoice"></div>
+      <div style="display:grid;gap:8px;margin-top:12px">
+        <button class="btn alt" type="button" id="oPng">حمّل الفاتورة صورة</button>
+        <button class="btn wa" type="button" id="oShare">شارك الفاتورة على واتساب</button>
+        <a class="btn alt" id="oWa" href="#" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:18px">
+    <div class="section-title"><h2>آراء العملاء</h2><a href="/reviews">كل الآراء</a></div>
+    <div class="reviews" id="pdpReviews"></div>
+  </section>
+
+  <section style="margin-top:18px">
+    <div class="section-title"><h2>أسئلة بتتكرر</h2></div>
+    <div class="faq">
+      <details><summary>التوصيل بيوصل فين وبكام؟</summary><p>التوصيل متاح في المحلة الكبرى (مجاني)، وسمنود وطنطا وأبو علي (٥٠ ج). باقي المناطق لسه مش متاحة.</p></details>
+      <details><summary>الدفع إزاي؟</summary><p>الدفع عند الاستلام، بتدفع للمندوب لما الطلب يوصلك.</p></details>
+      <details><summary>أعرف مقاسي إزاي؟</summary><p>كل مقاس مكتوب جنبه الوزن المناسب: L من ٦٠ لـ٧٠ كجم، XL من ٧٠ لـ٨٠، 2XL من ٨٠ لـ٩٠، 3XL من ٩٠ لـ١٠٠ كجم.</p></details>
+      <details><summary>الطلب بيوصل في قد إيه؟</summary><p>من ٣ لـ٤ أيام عمل من تأكيد الطلب.</p></details>
+      <details><summary>لو المقاس مش مظبوط؟</summary><p>راجع <a href="/pages/returns.html">سياسة الاستبدال والاسترجاع</a>، وكلّمنا على واتساب وهنظبط معاك.</p></details>
+    </div>
+  </section>
+</main>
+
+<div class="buybar">
+  <div class="buybar__price"><b id="barPrice">—</b><small id="barUnit">للقطعة</small></div>
+  <button class="btn" type="button" id="barBuy">اضغط هنا للشراء</button>
+</div>
+
+<nav class="nav" data-nav aria-label="تنقل سريع"></nav>
+</body>
+</html>

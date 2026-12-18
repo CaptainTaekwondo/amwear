@@ -171,7 +171,9 @@ window.addEventListener('DOMContentLoaded', async () => {
   gov.onchange = paintSummary;
 
   setQty(1);
-  $('#barBuy').onclick = () => $('#order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const toOrder = () => $('#order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#barBuy').onclick = toOrder;
+  const heroCta = $('#heroCta'); if (heroCta) heroCta.onclick = toOrder;
 
   /* ---- reviews ---- */
   try {
