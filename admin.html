@@ -466,6 +466,17 @@ function prodCard(p){
     <p style="font-size:13px;color:var(--muted);margin:8px 0 0" data-preview></p>
     <p style="font-size:13px;margin:8px 0 0">لينك الصفحة: <a data-plink href="#" target="_blank" rel="noopener" dir="ltr" style="color:var(--gold);word-break:break-all">—</a>
       <button class="btn btn--sm" type="button" data-pcopy style="margin-inline-start:6px">نسخ</button></p>
+    <details style="margin-top:10px;border-top:1px solid #333;padding-top:8px">
+      <summary style="cursor:pointer;font-size:13px;color:var(--muted)">نصوص جاهزة للنشر (تليجرام · واتساب · فيسبوك وإنستجرام)</summary>
+      <div style="display:grid;gap:8px;margin-top:8px">
+        <label style="display:grid;gap:4px">بوست تليجرام<textarea data-kit="tg" rows="5" readonly></textarea></label>
+        <div class="row"><a class="btn btn--sm" data-kit-tg target="_blank" rel="noopener" href="#">افتح تليجرام للنشر</a><button class="btn btn--sm" type="button" data-kit-copy="tg">نسخ</button></div>
+        <label style="display:grid;gap:4px">سطر كتالوج واتساب<textarea data-kit="wa" rows="3" readonly></textarea></label>
+        <div class="row"><a class="btn btn--sm" data-kit-wa target="_blank" rel="noopener" href="#">إرسال على واتساب</a><button class="btn btn--sm" type="button" data-kit-copy="wa">نسخ</button></div>
+        <label style="display:grid;gap:4px">كابشن فيسبوك وإنستجرام<textarea data-kit="fb" rows="5" readonly></textarea></label>
+        <div class="row"><button class="btn btn--sm" type="button" data-kit-copy="fb">نسخ</button></div>
+      </div>
+    </details>
     <div class="row" style="margin-top:8px"><button class="btn" type="button" data-prod-save>حفظ التعديلات</button><span class="msg" data-prod-msg></span></div>
   </div>`;
 }
@@ -485,6 +496,12 @@ async function loadProducts(){
       const a = card.querySelector("[data-plink]");
       a.href = location.origin + "/p/" + encodeURIComponent(card.dataset.prod);
       a.textContent = a.href;
+      paintKit(card);
+      card.querySelectorAll("[data-kit-copy]").forEach(b => b.onclick = async () => {
+        const t = card.querySelector('[data-kit="' + b.dataset.kitCopy + '"]');
+        try { await navigator.clipboard.writeText(t.value); b.textContent = "اتنسخ ✓"; }
+        catch (e) { b.textContent = "منع النسخ"; }
+      });
       card.querySelector("[data-pcopy]").onclick = async () => {
         try{ await navigator.clipboard.writeText(a.href); card.querySelector("[data-pcopy]").textContent = "اتنسخ ✓"; }
         catch(e){ card.querySelector("[data-pcopy]").textContent = "منع النسخ"; }
@@ -511,6 +528,27 @@ function paintPreview(card){
   const prev = card.querySelector("[data-preview]");
   if(prev) prev.textContent = parts.length ? "هيتعرض: " + parts.join(" · ") : "كمّل السعر والكمية";
 }
+function paintKit(card){
+  const f = prodFields(card);
+  const name = (f.name.value || "").trim(), price = Number(f.price.value) || 0, base = Number(f.base.value) || 0;
+  const t2 = Number(f.tier2.value) || 0, t3 = Number(f.tier3.value) || 0;
+  const sizes = (f.sizes.value || "").trim(), colors = (f.colors.value || "").trim();
+  const stock = Number(f.stock.value) || 0;
+  const link = location.origin + "/p/" + encodeURIComponent(card.dataset.prod);
+  const off = base > price ? Math.round((base - price) / base * 100) : 0;
+  const priceLine = off ? price + " ج بدل " + base + " ج (خصم " + off + "%)" : price + " ج";
+  const offers = [t2 ? "قطعتين: " + t2 + " ج للقطعة" : "", t3 ? "٣ قطع: " + t3 + " ج للقطعة" : ""].filter(Boolean).join(" · ");
+  const tg = [name, "", priceLine, offers, sizes ? "المقاسات: " + sizes : "", colors ? "الألوان: " + colors : "",
+    stock > 0 ? "فاضل " + stock + " قطعة" : "", "الدفع عند الاستلام · توصيل المحلة مجاني وسمنود وطنطا وأبو علي ٥٠ ج", "", "اطلب من هنا: " + link]
+    .filter(function (x) { return x !== ""; }).join("\n");
+  const wa = name + " — " + priceLine + (offers ? " · " + offers : "") + (sizes ? " · مقاسات: " + sizes : "") + " · " + link;
+  const fb = [name, priceLine, offers || "", sizes ? "المقاسات: " + sizes : "", colors ? "الألوان: " + colors : "",
+    "الدفع عند الاستلام.", "اللينك في البايو، أو اطلب من هنا: " + link, "", "#AMWEAR #ملابس_رجالي #ترنج"].filter(Boolean).join("\n");
+  const set = (k, v) => { const el = card.querySelector('[data-kit="' + k + '"]'); if (el) el.value = v; };
+  set("tg", tg); set("wa", wa); set("fb", fb);
+  const tgA = card.querySelector("[data-kit-tg]"); if (tgA) tgA.href = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(tg);
+  const waA = card.querySelector("[data-kit-wa]"); if (waA) waA.href = "https://wa.me/?text=" + encodeURIComponent(wa);
+}
 function recalcPrice(card){
   const f = prodFields(card);
   const base = Number(f.base.value) || 0, v = Number(f.offValue.value) || 0;
@@ -522,6 +560,7 @@ function recalcPrice(card){
 document.addEventListener("input", e => {
   const card = e.target.closest("[data-prod]"); if(!card) return;
   if(["offType","offValue","base"].includes(e.target.dataset.f)) recalcPrice(card);
+  if(["name","price","base","tier2","tier3","sizes","colors","stock"].includes(e.target.dataset.f)) paintKit(card);
   if(e.target.dataset.f === "images") renderThumbs(e.target, card.querySelector("[data-thumbs]"));
   paintPreview(card);
 });
