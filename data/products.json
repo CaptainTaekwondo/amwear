@@ -1,0 +1,26 @@
+{
+  "_note": "منتجات بتظهر على الموقع من غير ما تحتاج Apps Script. أي منتج هنا بيظهر في المتجر وصفحته /p/CODE. الأسعار والمخزون للأوردر بيتأكدوا من الشيت لما يكون الباك إند شغال.",
+  "products": [
+    {
+      "code": "SWISS",
+      "name": "الترنج السويسري",
+      "description": "جاكيت وبنطلون بخامة وتر بروف ووش سويسري.",
+      "price": 899,
+      "was": 1200,
+      "images": [
+        { "url": "assets/img/model/boy-black-front.jpg", "color": "" },
+        { "url": "assets/img/model/boy-black-back.jpg", "color": "" },
+        { "url": "assets/img/model/boy-white-front.jpg", "color": "" },
+        { "url": "assets/img/model/boy-white-back.jpg", "color": "" },
+        { "url": "assets/img/model/girl-black-front.jpg", "color": "" },
+        { "url": "assets/img/model/girl-white-front.jpg", "color": "" },
+        { "url": "assets/img/model/couples-white.jpg", "color": "" }
+      ],
+      "colors": ["أسود", "أبيض"],
+      "sizes": ["L", "XL", "2XL", "3XL"],
+      "stock": 23,
+      "tiers": [{ "min": 3, "price": 699 }, { "min": 2, "price": 799 }],
+      "category": "ترنجات"
+    }
+  ]
+}

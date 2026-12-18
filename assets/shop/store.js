@@ -19,7 +19,25 @@ function writeCart(lines){const ok=put(localStorage,KEY,lines);if(ok){try{localS
 const qty=lines=>lines.reduce((n,x)=>n+x.qty,0);
 function add(items){const lines=readCart();if(qty(lines)+qty(items)>30)return false;for(const x of items){const match=lines.find(y=>y.code===x.code&&y.color===x.color&&y.size===x.size);if(match)match.qty+=x.qty;else lines.push(x);}return writeCart(lines);}
 async function request(action,body,product){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),25000);try{const res=await fetch(body?SHOP_API:SHOP_API+'?'+new URLSearchParams(product?{action,code:product}:{action}),body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',signal:ctl.signal,body:JSON.stringify({action,...body})}:{cache:'no-store',signal:ctl.signal});if(!res.ok)throw Error('network');return await res.json();}finally{clearTimeout(timer);}}
-let fees={};async function catalog(){const res=await request('catalog');if(!res.ok||!Array.isArray(res.products))throw Error('catalog');fees=res.deliveryFees||{};applyPromoClock(res.promoEnd);return res.products;}
+let fees={};
+function localCatalog(){
+  return fetch('data/products.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    const list=(d&&Array.isArray(d.products))?d.products.filter(p=>p&&p.code&&p.name&&Number(p.price)>0):[];
+    return list.map(p=>({...p,images:(p.images||[]).map(i=>typeof i==='string'?{url:i,color:''}:i),colors:p.colors||[],sizes:p.sizes||[],tiers:(p.tiers||[]).slice().sort((a,b)=>b.min-a.min),stock:Number(p.stock)||0,offline:true}));
+  }).catch(()=>[]);
+}
+async function catalog(){
+  let remote=null;
+  try{const res=await request('catalog');if(res&&res.ok&&Array.isArray(res.products)){fees=res.deliveryFees||{};applyPromoClock(res.promoEnd);remote=res.products;}}catch(e){}
+  const local=await localCatalog();
+  if(remote&&remote.length){
+    const known=new Set(remote.map(p=>p.code));
+    return remote.concat(local.filter(p=>!known.has(p.code)));
+  }
+  if(local.length)return local;
+  if(remote)return remote;
+  throw Error('catalog');
+}
 function fee(zone){const f=fees[zone];return typeof f==='number'&&Number.isFinite(f)&&f>=0?f:null;}
 const url=p=>p.code===SWISS?'product.html':'item.html?product='+encodeURIComponent(p.code);
 function group(lines,products){

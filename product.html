@@ -61,6 +61,7 @@
 
       <div class="panel" style="margin-top:12px" id="order">
         <div class="panel__title">يرجى إدخال معلوماتك لإكمال الطلب</div>
+        <p class="msg" id="offlineNote" hidden></p>
         <form id="orderForm" novalidate>
           <label class="field"><span>اسمك بالكامل</span><input id="oName" name="name" autocomplete="name" minlength="3" maxlength="60" required></label>
           <label class="field"><span>رقم الهاتف</span><input id="oPhone" name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" required></label>
@@ -148,6 +149,13 @@ window.addEventListener('DOMContentLoaded', async () => {
   if (!images.length) images = [{ url: 'assets/img/amwear-logo.jpg' }];
   paintImage();
 
+  if (product.offline) {
+    const note = document.getElementById('offlineNote');
+    note.hidden = false; note.className = 'msg';
+    note.textContent = 'الطلب على المنتج ده بيتبعت على واتساب المتجر لحد ما يتسجل في النظام.';
+    const send = document.getElementById('oSend');
+    if (send) send.textContent = 'أرسل الطلب على واتساب';
+  }
   document.title = product.name + ' | AM WEAR';
   const canon = document.querySelector('link[rel=canonical]'); if (canon) canon.href = location.origin + '/p/' + encodeURIComponent(product.code);
   const ogT = document.querySelector('meta[property="og:title"]'); if (ogT) ogT.content = product.name + ' | AM WEAR';
@@ -280,6 +288,14 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (!ZONES.includes(gov.value)) { msg.className = 'msg err'; msg.textContent = 'اختار منطقة التوصيل.'; gov.focus(); return; }
     if (addr.value.trim().length < 10) { msg.className = 'msg err'; msg.textContent = 'اكتب العنوان بالتفصيل.'; addr.focus(); return; }
     if (lines.some(l => !l.size)) { msg.className = 'msg err'; msg.textContent = 'اختار المقاس لكل قطعة.'; $('#pieces').scrollIntoView({ block: 'center' }); return; }
+    if (product.offline) {
+      const unit0 = tierFor(qty), sub0 = unit0 * qty, fee0 = S.fee(gov.value) || 0;
+      const linesText = lines.map((l, i) => (i + 1) + ') ' + l.color + ' · ' + l.size).join('، ');
+      const text = 'طلب AM WEAR\n' + product.name + '\n' + linesText + '\nعدد القطع: ' + qty + '\nالمنتجات: ' + money(sub0) + '\nالشحن: ' + (fee0 === 0 ? 'مجاني' : money(fee0)) + '\nالإجمالي: ' + money(sub0 + fee0) + '\nالاسم: ' + name.value.trim() + '\nالتليفون: ' + phone.value.trim() + '\nالمنطقة: ' + gov.value + '\nالعنوان: ' + addr.value.trim();
+      window.open('https://wa.me/' + V.WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
+      msg.className = 'msg ok'; msg.textContent = 'فتحنا واتساب برسالة الطلب — ابعتھا وهنأكد معاك.';
+      return;
+    }
     if (V.PREVIEW) { msg.className = 'msg err'; msg.textContent = 'نسخة تجريبية للمراجعة — الطلب مش بيتسجل هنا. النسخة الحقيقية على amwear.pages.dev.'; return; }
     const fee = S.fee(gov.value);
     if (fee === null) { msg.className = 'msg err'; msg.textContent = 'مش قادرين نأكد رسوم التوصيل للمنطقة دلوقتي.'; return; }
