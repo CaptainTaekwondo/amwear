@@ -68,6 +68,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
     <div class="tabs">
       <button class="tab is-on" data-tab="orders">الطلبات</button>
       <button class="tab" data-tab="stock">المخزون</button>
+      <button class="tab" data-tab="products">المنتجات</button>
       <button class="tab" data-tab="comments">التعليقات</button>
       <button class="tab" data-tab="affd">بيع مباشر</button>
       <button class="tab" data-tab="affr">إحالة</button>
@@ -94,6 +95,13 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--rule
         <label style="display:grid;gap:6px">ضبط المخزون<input id="stockVal" type="number" min="0" max="9999" inputmode="numeric"></label>
         <div class="row" style="margin-top:10px"><button class="btn" id="stockSave">حفظ الرقم</button></div>
         <p class="msg" id="stockMsg"></p>
+      </div>
+    </div>
+
+    <div id="tab-products" class="hide">
+      <div class="card"><h2>المنتجات والأسعار</h2>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 12px">اكتب السعر الأساسي وسعر البيع، والخصم بيحسب سعر البيع أوتوماتيك لو حبيت. أي خانة تسيبها فاضية بتختفي من الموقع (مفيش خصم ومفيش أوفر).</p>
+        <div id="prodList"></div>
       </div>
     </div>
 
@@ -224,8 +232,9 @@ $("out").onclick = logout;
 document.addEventListener("click", async e => {
   const tab = e.target.closest("[data-tab]");
   if(tab){ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("is-on", t===tab));
-    ["orders","stock","comments","affd","affr"].forEach(n => $("tab-"+n).classList.toggle("hide", n!==tab.dataset.tab));
+    ["orders","stock","products","comments","affd","affr"].forEach(n => $("tab-"+n).classList.toggle("hide", n!==tab.dataset.tab));
     if (tab.dataset.tab === "affd" || tab.dataset.tab === "affr") loadAff(tab.dataset.tab === "affd" ? "affd" : "affr");
+    if (tab.dataset.tab === "products") loadProducts();
     return; }
   const save = e.target.closest("[data-save]");
   if(save){
@@ -392,6 +401,87 @@ $("affAdd").onclick = async e => {
   }catch(err){ setMsg("affAddMsg","مش قادر أوصل للسيرفر","err"); }
   finally{ b.disabled = false; }
 };
+/* ===== المنتجات والأسعار ===== */
+const PROD_STATE = {};
+async function loadProducts(){
+  const box = $("prodList");
+  box.innerHTML = '<p class="empty">جارٍ التحميل...</p>';
+  try{
+    const r = await api({action:"adminProducts", pass});
+    if(!r || !r.ok){ box.innerHTML = '<p class="empty">مش قادر أجيب المنتجات</p>'; return; }
+    if(!r.products.length){ box.innerHTML = '<p class="empty">مفيش منتجات في الشيت</p>'; return; }
+    box.innerHTML = r.products.map(p => {
+      PROD_STATE[p.code] = { price:p.price, was:p.was };
+      return `<div class="card" style="margin:10px 0" data-prod="${esc(p.code)}">
+        <h3 style="margin:0 0 8px">${esc(p.name)} <span style="font-size:12px;color:var(--muted)" dir="ltr">${esc(p.code)}</span></h3>
+        <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+          <label style="display:grid;gap:4px">السعر الأساسي (المشطوب)<input data-f="base" type="number" min="0" step="1" inputmode="numeric" value="${p.was || ""}" placeholder="مثال 1200"></label>
+          <label style="display:grid;gap:4px">نوع الخصم<select data-f="offType"><option value="percent">نسبة %</option><option value="amount">مبلغ ج</option></select></label>
+          <label style="display:grid;gap:4px">قيمة الخصم<input data-f="offValue" type="number" min="0" step="1" inputmode="numeric" placeholder="مثال 25"></label>
+          <label style="display:grid;gap:4px">سعر البيع<input data-f="price" type="number" min="1" step="1" inputmode="numeric" value="${p.price || ""}"></label>
+          <label style="display:grid;gap:4px">أوفر ٢ — سعر القطعة<input data-f="tier2" type="number" min="0" step="1" inputmode="numeric" value="${p.tier2 || ""}" placeholder="فاضي = مفيش أوفر"></label>
+          <label style="display:grid;gap:4px">أوفر ٣ — سعر القطعة<input data-f="tier3" type="number" min="0" step="1" inputmode="numeric" value="${p.tier3 || ""}" placeholder="فاضي = مفيش أوفر"></label>
+          <label style="display:grid;gap:4px">الكمية المتاحة<input data-f="stock" type="number" min="0" step="1" inputmode="numeric" value="${p.stock}"></label>
+          <label style="display:grid;gap:4px">الحالة<select data-f="visible"><option value="shown"${p.visible ? " selected" : ""}>ظاهر</option><option value="hidden"${p.visible ? "" : " selected"}>مخفي</option></select></label>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 0" data-preview></p>
+        <div class="row" style="margin-top:8px"><button class="btn" type="button" data-prod-save>حفظ</button><span class="msg" data-prod-msg></span></div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-prod]").forEach(paintPreview);
+  }catch(e){ box.innerHTML = '<p class="empty">مش قادر أوصل للسيرفر</p>'; }
+}
+function prodFields(card){
+  const get = f => card.querySelector('[data-f="'+f+'"]');
+  return { base:get("base"), offType:get("offType"), offValue:get("offValue"), price:get("price"), tier2:get("tier2"), tier3:get("tier3"), stock:get("stock"), visible:get("visible") };
+}
+function paintPreview(card){
+  const f = prodFields(card), price = Number(f.price.value) || 0, base = Number(f.base.value) || 0;
+  const t2 = Number(f.tier2.value) || 0, t3 = Number(f.tier3.value) || 0, stock = Number(f.stock.value);
+  const parts = [];
+  if(price) parts.push("سعر البيع " + price + " ج");
+  if(base && price && base > price) parts.push("بدل " + base + " ج (خصم " + Math.round((base-price)/base*100) + "%)");
+  if(t2) parts.push("أوفر ٢: " + t2 + " ج للقطعة");
+  if(t3) parts.push("أوفر ٣: " + t3 + " ج للقطعة");
+  if(stock > 0) parts.push("متبقي " + stock + " قطعة");
+  card.querySelector("[data-preview]").textContent = parts.length ? "هيتعرض: " + parts.join(" · ") : "هيتعرض من غير سعر — كمّل البيانات";
+}
+document.addEventListener("input", e => {
+  const card = e.target.closest("[data-prod]"); if(!card) return;
+  const f = prodFields(card);
+  if(e.target.dataset.f === "offType" || e.target.dataset.f === "offValue" || e.target.dataset.f === "base"){
+    const base = Number(f.base.value) || 0, v = Number(f.offValue.value) || 0;
+    if(base > 0 && v > 0){
+      const price = f.offType.value === "percent" ? Math.round(base * (1 - v/100)) : Math.round(base - v);
+      if(price > 0) f.price.value = price;
+    }
+  }
+  paintPreview(card);
+});
+document.addEventListener("change", e => { const card = e.target.closest("[data-prod]"); if(card) paintPreview(card); });
+document.addEventListener("click", async e => {
+  const btn = e.target.closest("[data-prod-save]"); if(!btn) return;
+  const card = btn.closest("[data-prod]"), f = prodFields(card), msg = card.querySelector("[data-prod-msg]");
+  const body = {
+    action:"setProduct", pass, code: card.dataset.prod,
+    base: f.base.value.trim(), price: f.price.value.trim(),
+    tier2: f.tier2.value.trim(), tier3: f.tier3.value.trim(),
+    stock: f.stock.value.trim(), visible: f.visible.value
+  };
+  btn.disabled = true; msg.className = "msg"; msg.textContent = "جارٍ الحفظ...";
+  try{
+    const r = await api(body);
+    if(r && r.ok){
+      msg.className = "msg ok"; msg.textContent = "اتحفظ ✓";
+      await loadProducts();
+    } else {
+      const map = { bad_price:"سعر البيع مش صح", bad_base:"السعر الأساسي لازم يكون أكبر من سعر البيع", bad_tier2:"سعر أوفر ٢ لازم يكون أكبر من صفر وأقل من سعر البيع", bad_tier3:"سعر أوفر ٣ لازم يكون أكبر من صفر وأقل من أوفر ٢", bad_stock:"الكمية مش صح", not_found:"المنتج مش موجود في الشيت" };
+      msg.className = "msg err"; msg.textContent = (r && map[r.error]) || "متحفظش";
+    }
+  }catch(err){ msg.className = "msg err"; msg.textContent = "مش قادر أوصل للسيرفر"; }
+  btn.disabled = false;
+});
+
 async function boot(){
   try{
     const st = await api({action:"adminState"});
