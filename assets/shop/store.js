@@ -86,8 +86,8 @@ function saveClock(){put(localStorage,CLOCK,clock);try{document.cookie=COOKIE+'=
 saveClock();
 function applyPromoClock(end){if(Number.isFinite(end)&&end>clock.global){clock.global=end;saveClock();}paintPromoClock();}
 function paintPromoClock(){const el=document.querySelector('[data-promo-clock]');if(!el)return;
- const end=clock.global||clock.personal, diff=end-Date.now(), cycle=diff>0?Math.min(diff,DURATION):DURATION-((-diff)%DURATION);
- const n=Math.ceil(cycle/1000), pad=x=>String(x).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+ const end=Number(clock.global)||0;if(!(end>Date.now())){el.hidden=true;return;}
+ const n=Math.ceil((end-Date.now())/1000), pad=x=>String(x).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
  for(const [k,v] of [['h',Math.floor(n/3600)],['m',Math.floor(n%3600/60)],['s',n%60]]){const f=el.querySelector(`[data-clock-${k}]`);const t=pad(v);if(f.textContent!==t)f.textContent=t;}
  el.hidden=false;
 }

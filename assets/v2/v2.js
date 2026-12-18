@@ -11,6 +11,8 @@
     cart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
     more: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    moon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>',
+    sun: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>',
     star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>'
   };
   const esc = S.esc, money = S.money, fmt = S.fmt;
@@ -26,7 +28,7 @@
           <a class="brand" href="/"><img src="/assets/img/amwear-logo.jpg" alt=""><span dir="ltr">AM WEAR</span></a>
           <span class="top__spacer"></span>
           ${opts.search === false ? '' : ''}
-          <button class="iconbtn" type="button" data-theme-toggle aria-pressed="false" title="تبديل الألوان">لوك تاني</button>
+          <button class="iconbtn themebtn" type="button" data-theme-toggle aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="i-moon">${ICON.moon}</span><span class="i-sun">${ICON.sun}</span></button>
           <a class="iconbtn cartbtn" href="/checkout" aria-label="السلة">${ICON.cart}<b data-cart-count>0</b></a>
         </div>
         ${opts.search ? `<label class="search">${ICON.search}<input type="search" data-search placeholder="أبحث عن..." aria-label="ابحث في المنتجات"></label>` : ''}`;

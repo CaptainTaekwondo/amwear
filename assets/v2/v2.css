@@ -29,6 +29,10 @@ button{cursor:pointer;touch-action:manipulation}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:none;color:var(--ink);font:600 13px var(--sans)}
 .cartbtn{background:var(--gold);border-color:var(--gold);color:#0b0b0b;font-weight:700}
 .cartbtn b{font-variant-numeric:tabular-nums}
+.themebtn .i-sun{display:none}
+.themebtn[aria-pressed="true"] .i-sun{display:none}
+.themebtn:not([aria-pressed="true"]) .i-moon{display:none}
+.themebtn:not([aria-pressed="true"]) .i-sun{display:inline}
 .search{display:flex;align-items:center;gap:8px;margin:0 max(19px,calc((100% - 1080px)/2)) 12px;padding:0 12px;height:44px;border:1px solid var(--line);background:var(--bg)}
 .search input{flex:1;border:0;background:none;outline:0;font-size:15px;min-width:0}
 .search svg{flex:0 0 auto;color:var(--soft)}
@@ -51,10 +55,10 @@ button{cursor:pointer;touch-action:manipulation}
 
 /* ---------- product grid ---------- */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.grid.single{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}
-.grid.single .card__photo{aspect-ratio:auto;height:min(56vh,420px)}
+.grid.single{grid-template-columns:minmax(0,1fr);max-width:340px;margin-inline:auto}
+.grid.single .card__photo{aspect-ratio:2/3}
 .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
-.card__photo{position:relative;display:block;background:#000;aspect-ratio:1/1.15;overflow:hidden;border-bottom:1px solid var(--line)}
+.card__photo{position:relative;display:block;background:#000;aspect-ratio:2/3;overflow:hidden;border-bottom:1px solid var(--line)}
 .card__photo img{width:100%;height:100%;object-fit:cover;display:block}
 .badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:#0b0b0b;font:700 12px var(--sans);padding:4px 9px}
 .card__body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -114,7 +118,8 @@ button{cursor:pointer;touch-action:manipulation}
 .pdp__price s{color:var(--soft)}
 .off{border:1px solid var(--gold);background:var(--gold);color:#0b0b0b;font-weight:700;font-size:13px;padding:2px 9px}
 .stock{display:grid;gap:7px;padding:12px;border:1px solid var(--line);background:var(--card)}
-.stock__line{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--red)}
+.stock__line{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--ink)}
+.stock.low .stock__line{color:var(--red)}
 .stock__bar{height:9px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
 .stock__bar i{display:block;height:100%;background:linear-gradient(90deg,#2e7d32,#a4b400,#fcc400,#ef6c00,#c62828)}
 .stock.low{border-color:var(--red)}
