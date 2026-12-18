@@ -192,7 +192,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       return `<button class="offer" type="button" data-n="${o.n}" aria-pressed="${qty === o.n}">
         <span class="offer__dot"></span>
         <span><span class="offer__t">${o.n === 1 ? 'قطعة واحدة' : o.n + ' قطع'}</span>
-          <span class="offer__p">${money(o.unit)} للقطعة${product.was ? ` · بدل ${money(product.was)}` : ''}</span></span>
+          <span class="offer__p">${money(o.unit)} للقطعة${product.was ? ` · بدل ${money(product.was * o.n)}` : ''}${o.n > 1 ? ` · الإجمالي ${money(o.unit * o.n)}` : ''}</span></span>
         <span class="offer__save">${save > 0 ? 'وفّر ' + V.fmt(save) + ' ج' : money(o.unit * o.n)}</span>
       </button>`;
     }).join('');
