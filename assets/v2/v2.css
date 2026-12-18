@@ -1,14 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;800&display=swap');
 /* AM WEAR — visual identity from the original store, structure from the reference */
 :root{
+  --bg:#0b0b0b;--ink:#f3f1ea;--soft:#bab3a6;--line:#484338;--card:#141411;--photo:#0f0f0d;
+  --gold:#fcc400;--gold-ink:#0b0b0b;--accent:#fcc400;--red:#ff8578;--green:#7ee08a;
+  --heading:'Noto Kufi Arabic',sans-serif;--sans:'IBM Plex Sans Arabic',sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme=day]{
   --bg:#fff;--ink:#0b0b0b;--soft:#575044;--line:#8b7f65;--card:#faf8f2;--photo:#f4f1e9;
   --gold:#fcc400;--gold-ink:#0b0b0b;--accent:#715500;--red:#a22921;--green:#1d6b21;
-  --heading:'Noto Kufi Arabic',sans-serif;--sans:'IBM Plex Sans Arabic',sans-serif;
   color-scheme:light;
-}
-:root[data-theme=night]{
-  --bg:#0b0b0b;--ink:#f3f1ea;--soft:#bab3a6;--line:#484338;--card:#141411;--photo:#0f0f0d;
-  --accent:#fcc400;--red:#ff8578;--green:#7ee08a;color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
