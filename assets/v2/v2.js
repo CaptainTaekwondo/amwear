@@ -23,7 +23,7 @@
     if (header) {
       header.innerHTML = `
         <div class="top__row">
-          <a class="brand" href="/"><img src="assets/img/amwear-logo.jpg" alt=""><span dir="ltr">AM WEAR</span></a>
+          <a class="brand" href="/"><img src="/assets/img/amwear-logo.jpg" alt=""><span dir="ltr">AM WEAR</span></a>
           <span class="top__spacer"></span>
           ${opts.search === false ? '' : ''}
           <button class="iconbtn" type="button" data-theme-toggle aria-pressed="false" title="تبديل الألوان">لوك تاني</button>
