@@ -35,14 +35,19 @@
 <main class="wrap" style="padding-top:14px">
   <section class="lp-hero">
     <div>
+      <div class="pdp__price pdp__price--top" id="pPriceTop"></div>
       <div class="lp-stage" id="gallery" aria-label="صور المنتج">
         <img id="stage" alt="" draggable="false">
         <img id="stageBack" alt="ظهر المنتج" draggable="false">
         <button class="gallery-nav next" type="button" id="next" aria-label="الموديل التالي">‹</button>
         <button class="gallery-nav prev" type="button" id="prev" aria-label="الموديل السابق">›</button>
       </div>
+      <div class="sides" id="sides" role="group" aria-label="أمامي أو خلفي" hidden>
+        <button type="button" data-side="front" aria-pressed="true">أمامي</button>
+        <button type="button" data-side="back" aria-pressed="false">خلفي</button>
+      </div>
+      <p class="stage__hint" id="hint">اضغط على «خلفي» أو اضغط باستمرار على الصورة لمشاهدة الظهر</p>
       <div class="rail" id="rail" role="group" aria-label="صور المنتج"></div>
-      <p class="stage__hint" id="hint">اضغط باستمرار على الصورة لمشاهدة الظهر</p>
     </div>
 
     <div class="lp-hero__info">

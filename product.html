@@ -34,12 +34,18 @@
 <main class="wrap" style="padding-top:14px">
   <div class="pdp">
    <div class="pdp__media">
+    <div class="pdp__price pdp__price--top" id="pPriceTop"></div>
     <section class="gallery" id="gallery" aria-label="صور المنتج">
       <img class="gallery__stage" id="stage" alt="">
+      <img class="gallery__stage gallery__stage--back" id="stageBack" alt="ظهر المنتج">
       <button class="gallery__arrow prev" type="button" id="prev" aria-label="الصورة السابقة">‹</button>
       <button class="gallery__arrow next" type="button" id="next" aria-label="الصورة التالية">›</button>
       <span class="gallery__count" id="count">1/1</span>
     </section>
+    <div class="sides" id="sides" role="group" aria-label="أمامي أو خلفي" hidden>
+      <button type="button" data-side="front" aria-pressed="true">أمامي</button>
+      <button type="button" data-side="back" aria-pressed="false">خلفي</button>
+    </div>
     <div class="panel" style="margin-top:12px" id="pieces"></div>
    </div>
 

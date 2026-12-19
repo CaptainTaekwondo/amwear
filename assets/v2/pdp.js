@@ -38,6 +38,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     $('#stage').alt = product.name;
     const count = $('#count');
     if (count) count.textContent = V.fmt(idx + 1) + ' من ' + V.fmt(images.length);
+    if (window.__sideUI) window.__sideUI();
   };
 
   // A photo that fails to load leaves the stage black instead of a broken-image icon or alt text.
@@ -75,6 +76,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     rail.querySelectorAll('[data-model]').forEach(b => b.onclick = () => { gModel = b.dataset.model; gSide = 'front'; paintGallery(); });
     const backBtn = rail.querySelector('[data-back]');
     if (backBtn) backBtn.onclick = () => { gSide = gSide === 'back' ? 'front' : 'back'; paintGallery(); };
+    if (window.__sideUI) window.__sideUI();
   };
 
   if (LG) {
@@ -106,16 +108,60 @@ window.addEventListener('DOMContentLoaded', async () => {
     stageEl.addEventListener('contextmenu', e => e.preventDefault());
     stageEl.addEventListener('dragstart', e => e.preventDefault());
     window.__galleryColor = name => { const k = colorKey(name); if (!k) return; gColor = k; gSide = 'front'; paintGallery(); };
+    const sidesEl = $('#sides');
+    if (sidesEl) {
+      window.__sideUI = () => {
+        const hasBack = !!findView(gModel, gColor, 'back');
+        sidesEl.hidden = !hasBack;
+        sidesEl.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.side === 'back') === (gSide === 'back'))));
+      };
+      sidesEl.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { gSide = b.dataset.side; paintGallery(); });
+    }
   } else {
-    $('#prev').onclick = () => { idx = (idx - 1 + images.length) % images.length; paintImage(); };
-    $('#next').onclick = () => { idx = (idx + 1) % images.length; paintImage(); };
-    let touchX = null;
-    $('#gallery').addEventListener('pointerdown', e => { touchX = e.clientX; });
-    $('#gallery').addEventListener('pointerup', e => {
+    // Product page: same picture system — the whole photo (never cropped), a visible
+    // front/back switch for a normal tap, and hold-to-see-back kept from the original store.
+    const stageB = $('#stageBack'), gal = $('#gallery'), sidesEl = $('#sides');
+    let pSide = 'front';
+    const backFor = i => {
+      // Index into the slide list, not the parsed view list (they differ once the
+      // extra back shots are spliced in).
+      const img = images[i];
+      const v = img ? parseView(img.url) : null;
+      if (!v || v.side === 'back') return null;
+      return views.find(x => x.side === 'back' && (!v.model || x.model === v.model) && (!v.color || !x.color || x.color === v.color)) || null;
+    };
+    window.__sideUI = () => {
+      const back = backFor(idx);
+      if (stageB) { if (back) stageB.src = back.url; else stageB.removeAttribute('src'); }
+      gal.classList.toggle('show-back', !!back && pSide === 'back');
+      if (sidesEl) {
+        sidesEl.hidden = !back;
+        sidesEl.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.side === 'back') === (pSide === 'back'))));
+      }
+    };
+    if (sidesEl) sidesEl.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { pSide = b.dataset.side; window.__sideUI(); });
+    const go = d => { idx = (idx + d + images.length) % images.length; pSide = 'front'; paintImage(); };
+    $('#prev').onclick = () => go(-1);
+    $('#next').onclick = () => go(1);
+    let touchX = null, holdT = null, moved = false;
+    const release = () => { if (holdT) { clearTimeout(holdT); holdT = null; } };
+    gal.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      touchX = e.clientX; moved = false;
+      holdT = setTimeout(() => { if (!moved && backFor(idx)) { pSide = 'back'; window.__sideUI(); } }, 140);
+    });
+    gal.addEventListener('pointermove', e => {
+      if (touchX === null) return;
+      if (Math.abs(e.clientX - touchX) > 10) { moved = true; release(); }
+    });
+    gal.addEventListener('pointerup', e => {
+      release();
       if (touchX === null) return;
       const dx = e.clientX - touchX; touchX = null;
-      if (Math.abs(dx) > 40) { idx = (idx + (dx < 0 ? 1 : -1) + images.length) % images.length; paintImage(); }
+      if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); return; }
+      if (pSide === 'back') { pSide = 'front'; window.__sideUI(); }
     });
+    ['pointercancel', 'pointerleave'].forEach(ev => gal.addEventListener(ev, () => { release(); if (pSide === 'back') { pSide = 'front'; window.__sideUI(); } }));
   }
 
   /* ---- load ---- */
@@ -131,6 +177,16 @@ window.addEventListener('DOMContentLoaded', async () => {
   images = (product.images || []).map(i => ({ url: S.safeImg(i.url) })).filter(i => i.url && !/amwear-logo/.test(i.url));
   if (!images.length) images = [];
   views = images.map(i => parseView(i.url));
+  // Back shots that exist in the photo set but are not listed in the catalog
+  // (the girl's back, and the couples' black shot). Without these the front/back
+  // switch has nothing to show for those models. Couples has no back photo at all.
+  ['girl-black-back', 'girl-white-back', 'couples-black'].forEach(name => {
+    const u = '/assets/img/model/' + name + '.jpg';
+    if (views.some(v => v.url === u)) return;
+    const v = parseView(u);
+    const at = views.findIndex(x => x.model === v.model && x.color === v.color && x.side === 'front');
+    if (at >= 0) views.splice(at + 1, 0, v); else views.push(v);
+  });
   paintImage();
   if (LG) {
     gModel = (views.find(v => v.side === 'front' && v.model) || {}).model || '';
@@ -159,7 +215,17 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   const paintPrice = () => {
     const unit = tierFor(qty), total = unit * qty;
-    $('#pPrice').innerHTML = `<strong>${money(total)}</strong>${product.was ? `<s>${money(product.was * qty)}</s>` : ''}${disc ? `<span class="off">-${disc}%</span>` : ''}${qty > 1 ? `<span class="muted small">${money(unit)} للقطعة</span>` : ''}`;
+    const wasTotal = product.was ? product.was * qty : 0;
+    const saveTotal = wasTotal ? wasTotal - total : 0;
+    // Old price first (right side in Arabic), struck in red so the offer reads at a glance,
+    // then the live price in gold, then the discount badge and the saving.
+    const priceHTML = (wasTotal ? `<s>${money(wasTotal)}</s>` : '')
+      + `<strong>${money(total)}</strong>`
+      + (disc ? `<span class="off">خصم ${V.fmt(disc)}%</span>` : '')
+      + (saveTotal > 0 ? `<span class="save">وفّر ${V.fmt(saveTotal)} ج</span>` : '')
+      + (qty > 1 ? `<span class="qtyunit">${money(unit)} للقطعة</span>` : '');
+    const pBox = $('#pPrice'); if (pBox) pBox.innerHTML = priceHTML;
+    const pTop = $('#pPriceTop'); if (pTop) pTop.innerHTML = priceHTML;
     $('#barPrice').textContent = money(total);
     $('#barUnit').textContent = qty > 1 ? money(unit) + ' للقطعة' : 'للقطعة';
   };
