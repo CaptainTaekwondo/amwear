@@ -40,6 +40,14 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (count) count.textContent = V.fmt(idx + 1) + ' من ' + V.fmt(images.length);
   };
 
+  // A photo that fails to load leaves the stage black instead of a broken-image icon or alt text.
+  document.addEventListener('error', e => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.closest && (t.closest('.lp-stage') || t.closest('.rail') || t.closest('.gallery'))) {
+      t.removeAttribute('src'); t.alt = '';
+    }
+  }, true);
+
   const LG = MODE === 'landing' && !!document.getElementById('rail');
   let gModel = (views.find(v => v.side === 'front' && v.model) || {}).model || '';
   let gSide = 'front';
