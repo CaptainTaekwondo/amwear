@@ -215,7 +215,17 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   const paintPrice = () => {
     const unit = tierFor(qty), total = unit * qty;
-    $('#pPrice').innerHTML = `<strong>${money(total)}</strong>${product.was ? `<s>${money(product.was * qty)}</s>` : ''}${disc ? `<span class="off">-${disc}%</span>` : ''}${qty > 1 ? `<span class="muted small">${money(unit)} للقطعة</span>` : ''}`;
+    const wasTotal = product.was ? product.was * qty : 0;
+    const saveTotal = wasTotal ? wasTotal - total : 0;
+    // Old price first (right side in Arabic), struck in red so the offer reads at a glance,
+    // then the live price in gold, then the discount badge and the saving.
+    const priceHTML = (wasTotal ? `<s>${money(wasTotal)}</s>` : '')
+      + `<strong>${money(total)}</strong>`
+      + (disc ? `<span class="off">خصم ${V.fmt(disc)}%</span>` : '')
+      + (saveTotal > 0 ? `<span class="save">وفّر ${V.fmt(saveTotal)} ج</span>` : '')
+      + (qty > 1 ? `<span class="qtyunit">${money(unit)} للقطعة</span>` : '');
+    const pBox = $('#pPrice'); if (pBox) pBox.innerHTML = priceHTML;
+    const pTop = $('#pPriceTop'); if (pTop) pTop.innerHTML = priceHTML;
     $('#barPrice').textContent = money(total);
     $('#barUnit').textContent = qty > 1 ? money(unit) + ' للقطعة' : 'للقطعة';
   };
