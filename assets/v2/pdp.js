@@ -123,7 +123,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     const stageB = $('#stageBack'), gal = $('#gallery'), sidesEl = $('#sides');
     let pSide = 'front';
     const backFor = i => {
-      const v = views[i];
+      // Index into the slide list, not the parsed view list (they differ once the
+      // extra back shots are spliced in).
+      const img = images[i];
+      const v = img ? parseView(img.url) : null;
       if (!v || v.side === 'back') return null;
       return views.find(x => x.side === 'back' && (!v.model || x.model === v.model) && (!v.color || !x.color || x.color === v.color)) || null;
     };
