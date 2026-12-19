@@ -107,10 +107,16 @@ button{cursor:pointer;touch-action:manipulation}
 .pdp{display:grid;gap:18px}
 @media(min-width:900px){.pdp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .gallery{position:relative;background:#000;border:1px solid var(--gold);overflow:hidden}
-.gallery__stage{aspect-ratio:3/4;display:block;width:100%;object-fit:cover}
+.gallery__stage{aspect-ratio:2/3;display:block;width:100%;object-fit:contain;background:#000}
+.gallery__stage--back{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .08s linear;pointer-events:none}
+.gallery.show-back .gallery__stage--back{opacity:1}
+.gallery.show-back #stage{opacity:0}
 .gallery__arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);display:grid;place-items:center;font-size:18px}
 .gallery__arrow.prev{inset-inline-start:10px}
 .gallery__arrow.next{inset-inline-end:10px}
+.sides{display:inline-flex;margin-top:10px;border:1px solid var(--line);background:var(--bg)}
+.sides button{min-height:40px;padding:0 20px;border:0;background:none;color:var(--soft);font:700 13px var(--sans)}
+.sides button[aria-pressed=true]{background:var(--gold);color:var(--gold-ink)}
 .gallery__count{position:absolute;bottom:10px;left:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:3px 12px;font:700 12px var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 1px 0 #0003}
 .pdp__head{display:grid;gap:8px;margin-top:14px}
 .pdp__title{font-size:clamp(21px,5.6vw,27px)}
@@ -240,7 +246,7 @@ footer a{text-decoration:underline}
 
 /* ---------- AM WEAR original picture system (landing) ---------- */
 .lp-stage{position:relative;aspect-ratio:9/16;background:#000;border:1px solid var(--gold);overflow:hidden;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.lp-stage img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:bottom center;opacity:0;transition:opacity .08s linear;pointer-events:none;-webkit-user-drag:none;animation:none!important}
+.lp-stage img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center center;opacity:0;transition:opacity .08s linear;pointer-events:none;-webkit-user-drag:none;animation:none!important}
 .lp-stage #stage{opacity:1}
 .lp-stage.show-back #stage{opacity:0}
 .lp-stage.show-back #stageBack{opacity:1}
@@ -253,3 +259,4 @@ footer a{text-decoration:underline}
 .rail img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .lp-stage img:not([src]),.rail img:not([src]),.gallery img:not([src]){visibility:hidden}
 .stage__hint{margin:8px 0 0;font-size:11px;letter-spacing:.04em;color:var(--soft);text-align:center}
+@media(max-width:899px){.lp-hero .lp-stage{width:min(100%,calc((100dvh - 356px) * 9 / 16));margin-inline:auto}.lp-hero .sides{margin-top:10px}}
