@@ -251,4 +251,5 @@ footer a{text-decoration:underline}
 .rail button{width:44px;aspect-ratio:9/16;height:auto;padding:0;border:1px solid var(--line);background:#000;overflow:hidden;cursor:pointer;opacity:.72;transition:opacity .15s,border-color .15s}
 .rail button.is-on{opacity:1;border-color:var(--gold)}
 .rail img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.lp-stage img:not([src]),.rail img:not([src]),.gallery img:not([src]){visibility:hidden}
 .stage__hint{margin:8px 0 0;font-size:11px;letter-spacing:.04em;color:var(--soft);text-align:center}
