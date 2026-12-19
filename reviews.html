@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>آراء العملاء | AM WEAR</title>
+<meta name="description" content="آراء عملاء AM WEAR — تعليقات حقيقية منشورة بعد مراجعة المتجر.">
+<link rel="canonical" href="https://amwear.pages.dev/reviews.html">
+<script>try{if(localStorage.getItem('amwear.theme')!=='night')document.documentElement.dataset.theme='day';}catch(e){document.documentElement.dataset.theme='day';}</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/v2/v2.css">
+<script src="/assets/shop/store.js" defer></script>
+<script src="/assets/v2/v2.js" defer></script>
+</head>
+<body>
+<header class="top" data-header></header>
+<main class="wrap" style="padding-top:16px">
+  <h1 style="font-size:22px;margin:0 0 4px">آراء العملاء</h1>
+  <p class="muted small" style="margin:0 0 16px">التعليقات دي بتيجي من ناس اشترت فعلًا، والمتجر بيراجعها قبل النشر. مفيش تقييمات مكتوبة من عندنا.</p>
+
+  <div class="reviews" id="list"></div>
+  <p class="empty" id="empty" hidden>لسه مفيش آراء منشورة.</p>
+
+  <section class="panel" style="margin-top:18px">
+    <div class="panel__title">اكتب تعليقك</div>
+    <form id="reviewForm">
+      <label class="field"><span>اسمك</span><input name="name" minlength="2" maxlength="40" required></label>
+      <label class="field"><span>تعليقك</span><textarea name="text" rows="3" minlength="5" maxlength="500" required></textarea></label>
+      <label hidden>اتركه فاضي<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn block" type="submit">أرسل التعليق</button>
+      <p class="msg" role="status"></p>
+      <p class="muted small" style="margin:6px 0 0">تعليقك بيتحفظ عند المتجر ومش بينشر لوحده. من غير روابط أو بيانات تواصل.</p>
+    </form>
+  </section>
+</main>
+<footer>
+  <div class="links"><a href="/">الرئيسية</a><a href="/pages/shipping.html">الشحن</a><a href="/pages/returns.html">الاستبدال والاسترجاع</a><a href="/pages/privacy.html">الخصوصية</a></div>
+</footer>
+<nav class="nav" data-nav aria-label="تنقل سريع"></nav>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const S = window.SHOP, V = window.V2;
+  V.mount({ page: 'more', search: false });
+  const list = document.getElementById('list'), empty = document.getElementById('empty');
+  const code = 'SWISS';
+  try {
+    const r = await S.request('buyerComments', undefined, code);
+    const items = (r && r.ok && Array.isArray(r.comments)) ? r.comments : [];
+    if (items.length) {
+      list.innerHTML = items.map(c => `<article class="review"><div class="review__avatar">${V.esc((c.name || '؟').trim().charAt(0))}</div><div><div class="review__name">${V.esc(c.name)}</div><p class="review__text">${V.esc(c.text)}</p><div class="review__meta">${V.esc(c.date || '')}${c.color ? ' · ' + V.esc(c.color) : ''}${c.size ? ' · ' + V.esc(c.size) : ''}</div></div></article>`).join('');
+    } else { empty.hidden = false; }
+  } catch (e) { empty.hidden = false; empty.textContent = 'مش قادرين نحمّل الآراء دلوقتي.'; }
+
+  const form = document.getElementById('reviewForm');
+  let visitor = ''; try { visitor = JSON.parse(localStorage.getItem('amwear.reviewVisitor')) || ''; } catch (e) { }
+  if (!visitor) { visitor = S.token(); try { localStorage.setItem('amwear.reviewVisitor', JSON.stringify(visitor)); } catch (e) { } }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = form.querySelector('[role=status]'), btn = form.querySelector('button');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    try {
+      const r = await S.request('submitBuyerComment', { ...Object.fromEntries(new FormData(form)), code, visitor });
+      if (r && r.ok) { msg.className = 'msg ok'; msg.textContent = 'تعليقك اتحفظ عند المتجر.'; form.reset(); }
+      else {
+        msg.className = 'msg err';
+        msg.textContent = r && r.error === 'rate_limit' ? 'استنى دقيقة قبل ما تبعت تعليق تاني.'
+          : r && r.error === 'no_links' ? 'اكتب التعليق من غير روابط أو بيانات تواصل.'
+            : 'متسجلش التعليق. راجع البيانات وحاول تاني.';
+      }
+    } catch (err) { msg.className = 'msg err'; msg.textContent = 'متسجلش التعليق. جرّب تاني.'; }
+    btn.disabled = false;
+  });
+});
+</script>
+</body>
+</html>
