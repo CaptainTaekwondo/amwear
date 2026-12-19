@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معاينة ARVO — قسم الترنجات</title>
+<meta name="description" content="جاكيت وبنطلون بخامة وتر بروف ووش سويسري. 750 ج للقطعة، 700 ج من قطعتين، 650 ج من 3 قطع — خصم 38%. الدفع عند الاستلام وتوصيل خلال 3–4 أيام عمل.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AM WEAR">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="AM WEAR — الترنج السويسري 750 ج">
+<meta property="og:description" content="750 ج للقطعة، 700 ج من قطعتين، 650 ج من 3 قطع — خصم 38% من 1,200 ج. الدفع عند الاستلام وتوصيل 3–4 أيام عمل.">
+<meta property="og:image" content="/assets/img/og-1200x630-v3.jpg">
+<meta property="og:image:secure_url" content="/assets/img/og-1200x630-v3.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="الترنج السويسري من AM WEAR — الولد والبنت">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AM WEAR — الترنج السويسري 750 ج">
+<meta name="twitter:description" content="750 ج للقطعة، 700 ج من قطعتين، 650 ج من 3 قطع — خصم 38% من 1,200 ج. الدفع عند الاستلام وتوصيل 3–4 أيام عمل.">
+<meta name="twitter:image" content="/assets/img/og-1200x630-v3.jpg">
+
+<script>try{if(localStorage.getItem('amwear.theme')!=='night')document.documentElement.dataset.theme='day';}catch(e){document.documentElement.dataset.theme='day';}</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/v2/v2.css">
+<link rel="stylesheet" href="/assets/arvo/arvo.css">
+
+<script src="/assets/shop/store.js" defer></script>
+<script src="/assets/v2/v2.js" defer></script>
+</head>
+<body>
+<div class="ribbon">نسخة معاينة للتصميم — الصفحة دي مش المنشورة، والطلبات اللي بتتسجل هنا مش حقيقية</div>
+<div class="ann">الدفع عند الاستلام · <b>تشوف المنتج قبل ما تدفع</b> · توصيل ٣–٤ أيام عمل</div>
+<header class="top" data-header></header>
+
+<p class="kicker">AM WEAR / SHOP</p>
+<div class="chips" id="sections" data-chips aria-label="الأقسام"></div>
+
+<main class="wrap">
+  <section class="section-title"><h2>قسم الترنجات <span class="muted small">— كل القطع</span></h2><a href="/preview/">كل الأقسام</a></section>
+  <div class="grid" id="catalog" aria-label="المنتجات"></div>
+  <p class="msg" id="catalogMsg" role="status"></p>
+
+  <div class="reviews" style="gap:8px">
+    <a class="btn alt block" href="/pages/shipping.html">سياسة الشحن</a>
+    <a class="btn alt block" href="/pages/returns.html">سياسة الاستبدال والاسترجاع</a>
+    <a class="btn alt block" href="/pages/terms.html">شروط الاستخدام</a>
+    <a class="btn alt block" href="/pages/privacy.html">سياسات الخصوصية</a>
+  </div>
+
+  </main>
+
+<footer>
+  <div class="links">
+    <a href="/reviews">آراء العملاء</a>
+    <a href="/pages/shipping.html">الشحن</a>
+    <a href="/pages/returns.html">الاستبدال والاسترجاع</a>
+    <a href="/pages/terms.html">الشروط</a>
+    <a href="/pages/privacy.html">الخصوصية</a>
+  </div>
+  <div>الدفع عند الاستلام · توصيل لكل المحلة الكبرى وسمنود وطنطا وأبو علي</div>
+</footer>
+
+<nav class="nav" data-nav aria-label="تنقل سريع"></nav>
+
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const S = window.SHOP, V = window.V2;
+  V.mount({ page: 'home', search: true });
+  V.counters(document.getElementById('counters'));
+  V.refBox(document.getElementById('refbox'));
+
+  const grid = document.getElementById('catalog');
+  const chips = document.getElementById('sections');
+  const msg = document.getElementById('catalogMsg');
+  const search = document.querySelector('[data-search]');
+  let products = [];
+  try { products = await V.loadCatalog(); }
+  catch (e) { msg.className = 'msg err'; msg.textContent = 'تعذر تحميل المنتجات دلوقتي. جرّب تحديث الصفحة.'; }
+
+  const chipsFor = list => {
+    const cats = [...new Set(list.map(p => (p.category || '').trim()).filter(Boolean))];
+    const items = [{ code: '', label: 'الكل' }, ...(cats.length ? cats.map(c => ({ code: 'cat:' + c, label: c })) : list.map(p => ({ code: 'code:' + p.code, label: p.name })))];
+    chips.innerHTML = items.map((c, i) => `<button class="chip" type="button" data-chip="${c.code}" aria-pressed="${i === 0}">${V.esc(c.label)}</button>`).join('');
+    chips.querySelectorAll('[data-chip]').forEach(b => b.addEventListener('click', () => {
+      chips.querySelectorAll('[data-chip]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      paint(b.dataset.chip);
+    }));
+  };
+  const paint = (code = '') => {
+    const q = (search && search.value || '').trim();
+    let list = products;
+    if (code.startsWith('cat:')) list = list.filter(p => (p.category || '').trim() === code.slice(4));
+    else if (code.startsWith('code:')) list = list.filter(p => p.code === code.slice(5));
+    if (q) list = list.filter(p => (p.name || '').includes(q) || (p.description || '').includes(q));
+    grid.classList.toggle('single', list.length === 1);
+    V.renderGrid(grid, list);
+  };
+  chipsFor(products);
+  paint();
+  if (search) search.addEventListener('input', () => {
+    const active = chips.querySelector('[data-chip][aria-pressed="true"]');
+    paint(active ? active.dataset.chip : '');
+  });
+
+  // published customer comments only — never invented
+  const box = document.getElementById('homeReviews');
+  try {
+    const code = products[0] ? products[0].code : 'SWISS';
+    const r = await S.request('buyerComments', undefined, code);
+    const list = (r && r.ok && Array.isArray(r.comments)) ? r.comments.slice(0, 2) : [];
+    box.innerHTML = list.length
+      ? list.map(c => `<article class="review"><div class="review__avatar">${V.esc((c.name || '؟').trim().charAt(0))}</div><div><div class="review__name">${V.esc(c.name)}</div><p class="review__text">${V.esc(c.text)}</p><div class="review__meta">${V.esc(c.date || '')}${c.color ? ' · ' + V.esc(c.color) : ''}${c.size ? ' · ' + V.esc(c.size) : ''}</div></div></article>`).join('')
+      : '<p class="empty">لسه مفيش آراء منشورة. أي تعليق بيتبعت بيتحفظ عند المتجر ومش بينشر لوحده.</p>';
+  } catch (e) {
+    box.innerHTML = '<p class="empty">مش قادرين نحمّل الآراء دلوقتي.</p>';
+  }
+});
+</script>
+<script>
+/* preview only: never record a real order from a design preview */
+document.addEventListener('submit', function (e) {
+  e.preventDefault(); e.stopPropagation();
+  var m = document.getElementById('oMsg');
+  if (m) { m.className = 'msg'; m.textContent = 'دي صفحة معاينة للتصميم — مفيش طلب بيتسجل هنا. الطلب الحقيقي من الموقع الرسمي.'; m.hidden = false; }
+  else alert('دي صفحة معاينة للتصميم — مفيش طلب بيتسجل هنا.');
+}, true);
+</script>
+</body>
+</html>

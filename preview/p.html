@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معاينة ARVO — صفحة المنتج</title>
+<meta name="description" content="جاكيت وبنطلون بخامة وتر بروف ووش سويسري. 750 ج للقطعة، 700 ج من قطعتين، 650 ج من 3 قطع — خصم 38%. الدفع عند الاستلام وتوصيل خلال 3–4 أيام عمل.">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="AM WEAR">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الترنج السويسري — 750 ج | AM WEAR">
+<meta property="og:description" content="750 ج للقطعة، 700 ج من قطعتين، 650 ج من 3 قطع — خصم 38% من 1,200 ج. الدفع عند الاستلام وتوصيل 3–4 أيام عمل.">
+<meta property="og:image" content="/assets/img/og-1200x630-v3.jpg">
+<meta property="og:image:secure_url" content="/assets/img/og-1200x630-v3.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="الترنج السويسري من AM WEAR — الولد والبنت">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الترنج السويسري — 750 ج | AM WEAR">
+<meta name="twitter:description" content="750 ج للقطعة، 700 ج من قطعتين، 650 ج من 3 قطع — خصم 38% من 1,200 ج. الدفع عند الاستلام وتوصيل 3–4 أيام عمل.">
+<meta name="twitter:image" content="/assets/img/og-1200x630-v3.jpg">
+
+<script>try{if(localStorage.getItem('amwear.theme')!=='night')document.documentElement.dataset.theme='day';}catch(e){document.documentElement.dataset.theme='day';}</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/v2/v2.css">
+<link rel="stylesheet" href="/assets/arvo/arvo.css">
+
+<script src="/assets/shop/store.js" defer></script>
+<script src="/assets/shop/receipt.js" defer></script>
+<script src="/assets/v2/v2.js" defer></script>
+</head>
+<body data-page="product">
+<div class="ribbon">نسخة معاينة للتصميم — الصفحة دي مش المنشورة، والطلبات اللي بتتسجل هنا مش حقيقية</div>
+<div class="ann">الدفع عند الاستلام · <b>تشوف المنتج قبل ما تدفع</b> · توصيل ٣–٤ أيام عمل</div>
+<header class="top" data-header></header>
+
+<main class="wrap" style="padding-top:14px">
+  <div class="pdp">
+   <div class="pdp__media">
+    <div class="pdp__price pdp__price--top" id="pPriceTop"></div>
+    <section class="gallery" id="gallery" aria-label="صور المنتج">
+      <img class="gallery__stage" id="stage" alt="">
+      <img class="gallery__stage gallery__stage--back" id="stageBack" alt="ظهر المنتج">
+      <button class="gallery__arrow prev" type="button" id="prev" aria-label="الصورة السابقة">‹</button>
+      <button class="gallery__arrow next" type="button" id="next" aria-label="الصورة التالية">›</button>
+      <span class="gallery__count" id="count">1/1</span>
+    </section>
+    <div class="sides" id="sides" role="group" aria-label="أمامي أو خلفي" hidden>
+      <button type="button" data-side="front" aria-pressed="true">أمامي</button>
+      <button type="button" data-side="back" aria-pressed="false">خلفي</button>
+    </div>
+    <div class="panel" style="margin-top:12px" id="pieces"></div>
+   </div>
+
+    <section>
+      <div class="pdp__head">
+        <h1 class="pdp__title" id="pName">الترنج السويسري</h1>
+        <div class="pdp__price" id="pPrice"></div>
+        <p class="muted small" id="pDesc" style="margin:0"></p>
+        <div class="stock" id="stock" hidden>
+          <div class="stock__line"><span id="stockText"></span><span id="stockPct"></span></div>
+          <div class="stock__bar"><i id="stockBar" style="width:0"></i></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <div class="panel__title">اختار العرض</div>
+        <div class="offers" id="offers"></div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <div class="panel__title">تفاصيل المنتج</div>
+        <dl class="specs" id="specs"></dl>
+      </div>
+
+      <div class="panel" style="margin-top:12px" id="order">
+        <div class="panel__title">يرجى إدخال معلوماتك لإكمال الطلب</div>
+        <p class="msg" id="offlineNote" hidden></p>
+        <form id="orderForm" novalidate>
+          <label class="field"><span>اسمك بالكامل</span><input id="oName" name="name" autocomplete="name" minlength="3" maxlength="60" required></label>
+          <label class="field"><span>رقم الهاتف</span><input id="oPhone" name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" required></label>
+          <label class="field"><span>المنطقة</span><select id="oGov" name="gov" required></select></label>
+          <label class="field"><span>العنوان بالتفصيل</span><textarea id="oAddr" name="address" rows="2" minlength="10" maxlength="200" required></textarea></label>
+          <label class="field"><span>ملاحظة (اختياري)</span><input id="oNote" name="note" maxlength="200"></label>
+          <div id="summary"></div>
+          <button class="btn block" type="submit" id="oSend" style="margin-top:10px">تأكيد الطلب</button>
+          <p class="msg" id="oMsg" role="status"></p>
+        </form>
+        <div class="done" id="oDone" hidden>
+          <h3>تم تسجيل الطلب</h3>
+          <p class="muted small" id="oNotice" style="margin:0 0 8px"></p>
+          <div id="oInvoice"></div>
+          <div style="display:grid;gap:8px;margin-top:12px">
+            <button class="btn alt" type="button" id="oPng">حمّل الفاتورة صورة</button>
+            <button class="btn wa" type="button" id="oShare">شارك الفاتورة على واتساب</button>
+            <a class="btn alt" id="oWa" href="#" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <section style="margin-top:18px">
+        <div class="section-title"><h2>آراء العملاء</h2><a href="/reviews">كل الآراء</a></div>
+        <div class="reviews" id="pdpReviews"></div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<div class="buybar">
+  <div class="buybar__price"><b id="barPrice">—</b><small id="barUnit">للقطعة</small></div>
+  <button class="btn" type="button" id="barBuy">اضغط هنا للشراء</button>
+</div>
+
+<nav class="nav" data-nav aria-label="تنقل سريع"></nav>
+
+<script src="/assets/v2/pdp.js" defer></script>
+
+<script>
+/* preview only: never record a real order from a design preview */
+document.addEventListener('submit', function (e) {
+  e.preventDefault(); e.stopPropagation();
+  var m = document.getElementById('oMsg');
+  if (m) { m.className = 'msg'; m.textContent = 'دي صفحة معاينة للتصميم — مفيش طلب بيتسجل هنا. الطلب الحقيقي من الموقع الرسمي.'; m.hidden = false; }
+  else alert('دي صفحة معاينة للتصميم — مفيش طلب بيتسجل هنا.');
+}, true);
+</script>
+</body>
+</html>
