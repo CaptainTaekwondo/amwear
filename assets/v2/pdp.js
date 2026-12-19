@@ -120,8 +120,8 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
   if (!product) return;
 
-  images = (product.images || []).map(i => ({ url: S.safeImg(i.url) }));
-  if (!images.length) images = [{ url: 'assets/img/amwear-logo.jpg' }];
+  images = (product.images || []).map(i => ({ url: S.safeImg(i.url) })).filter(i => i.url && !/amwear-logo/.test(i.url));
+  if (!images.length) images = [];
   views = images.map(i => parseView(i.url));
   paintImage();
   if (LG) {
