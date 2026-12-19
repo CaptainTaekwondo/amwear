@@ -174,6 +174,13 @@ window.addEventListener('DOMContentLoaded', async () => {
   images = (product.images || []).map(i => ({ url: S.safeImg(i.url) })).filter(i => i.url && !/amwear-logo/.test(i.url));
   if (!images.length) images = [];
   views = images.map(i => parseView(i.url));
+  // Back shots that exist in the photo set but are not listed in the catalog
+  // (the girl's back, and the couples' black shot). Without these the front/back
+  // switch has nothing to show for those models. Couples has no back photo at all.
+  ['girl-black-back', 'girl-white-back', 'couples-black'].forEach(name => {
+    const u = '/assets/img/model/' + name + '.jpg';
+    if (!views.some(v => v.url === u)) views.push(parseView(u));
+  });
   paintImage();
   if (LG) {
     gModel = (views.find(v => v.side === 'front' && v.model) || {}).model || '';
