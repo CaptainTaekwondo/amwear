@@ -76,7 +76,7 @@ footer .links a{border-radius:var(--r-sm)}
 /* keep the whole picture above the sticky bars on phones */
 @media(max-width:899px){
   .gallery{display:flex;justify-content:center;align-items:center}
-  .gallery__stage{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 400px)}
+  .gallery__stage{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 470px)}
 }
 
 /* preview ribbon */
