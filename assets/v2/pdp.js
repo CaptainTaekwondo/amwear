@@ -179,7 +179,10 @@ window.addEventListener('DOMContentLoaded', async () => {
   // switch has nothing to show for those models. Couples has no back photo at all.
   ['girl-black-back', 'girl-white-back', 'couples-black'].forEach(name => {
     const u = '/assets/img/model/' + name + '.jpg';
-    if (!views.some(v => v.url === u)) views.push(parseView(u));
+    if (views.some(v => v.url === u)) return;
+    const v = parseView(u);
+    const at = views.findIndex(x => x.model === v.model && x.color === v.color && x.side === 'front');
+    if (at >= 0) views.splice(at + 1, 0, v); else views.push(v);
   });
   paintImage();
   if (LG) {
