@@ -16,7 +16,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   const pathCode = (location.pathname.match(/\/[pl]\/([^\/]+)\/?$/i) || [])[1];
   const qCode = new URL(location.href).searchParams.get('product');
   const wanted = decodeURIComponent(pathCode || qCode || 'SWISS').trim().toUpperCase();
-  let product = null, images = [], idx = 0, qty = 1, lines = [], orderToken = S.token();
+  let product = null, images = [], idx = 0, pSide = 'front', qty = 1, lines = [], orderToken = S.token();
   const gov = $('#oGov');
   ZONES.forEach(z => gov.append(new Option(z, z)));
   const soon = new Option('باقي المناطق — قريبًا', ''); soon.disabled = true; gov.append(soon);
@@ -121,7 +121,6 @@ window.addEventListener('DOMContentLoaded', async () => {
     // Product page: same picture system — the whole photo (never cropped), a visible
     // front/back switch for a normal tap, and hold-to-see-back kept from the original store.
     const stageB = $('#stageBack'), gal = $('#gallery'), sidesEl = $('#sides');
-    let pSide = 'front';
     const backFor = i => {
       // Index into the slide list, not the parsed view list (they differ once the
       // extra back shots are spliced in).
@@ -186,6 +185,15 @@ window.addEventListener('DOMContentLoaded', async () => {
     const v = parseView(u);
     const at = views.findIndex(x => x.model === v.model && x.color === v.color && x.side === 'front');
     if (at >= 0) views.splice(at + 1, 0, v); else views.push(v);
+    // A colour variant that only exists as a photo also becomes a slide, so the colour
+    // picker and the arrows can both reach it (the couples' black outfit).
+    if (v.side === 'front' && !images.some(im => S.safeImg(im.url) === u)) {
+      const slideAt = images.findIndex(im => {
+        const pv = parseView(im.url);
+        return pv.model === v.model && pv.color === v.color && pv.side === 'front';
+      });
+      if (slideAt >= 0) images.splice(slideAt + 1, 0, { url: u }); else images.push({ url: u });
+    }
   });
   paintImage();
   if (LG) {
@@ -292,8 +300,17 @@ window.addEventListener('DOMContentLoaded', async () => {
       const i = Number(b.dataset.i); lines[i].color = b.dataset.color;
       press(b.parentElement, b);
       if (i === 0 && window.__galleryColor) window.__galleryColor(b.dataset.color);
-      const im = (product.images || []).find(x => x.color === b.dataset.color);
-      if (im) { const k = images.findIndex(x => x.url === S.safeImg(im.url)); if (k >= 0) { idx = k; paintImage(); } }
+      // Product page: the picture follows the colour on whichever model is on screen.
+      // The landing page handles this itself through __galleryColor.
+      if (!LG) {
+        const wantColor = colorKey(b.dataset.color);
+        const curModel = (parseView(images[idx] && images[idx].url) || {}).model || '';
+        const hit = images.findIndex(x => {
+          const v = parseView(x.url);
+          return v.side === 'front' && v.color === wantColor && (!curModel || v.model === curModel);
+        });
+        if (hit >= 0) { idx = hit; pSide = 'front'; paintImage(); }
+      }
       paintSummary();
     });
     $('#pieces').querySelectorAll('[data-size]').forEach(b => b.onclick = () => {
