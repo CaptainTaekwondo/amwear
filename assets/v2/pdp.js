@@ -184,28 +184,26 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
   if (!product) return;
 
-  images = (product.images || []).map(i => ({ url: S.safeImg(i.url) })).filter(i => i.url && !/amwear-logo/.test(i.url));
-  if (!images.length) images = [];
-  views = images.map(i => parseView(i.url));
-  // Back shots that exist in the photo set but are not listed in the catalog
-  // (the girl's back, and the couples' black shot). Without these the front/back
-  // switch has nothing to show for those models. Couples has no back photo at all.
+  const catalogImages = (product.images || []).map(i => ({ url: S.safeImg(i.url) })).filter(i => i.url && !/amwear-logo/.test(i.url));
+  views = catalogImages.map(i => parseView(i.url));
+  // Photos that exist in the set but are not listed in the catalog (the girl's back,
+  // and the couples' second outfit). They are not slides: they only feed the front/back
+  // flip and the colour swap, so the gallery stays at the five slides Captain asked for.
   ['girl-black-back', 'girl-white-back', 'couples-black'].forEach(name => {
     const u = '/assets/img/model/' + name + '.jpg';
     if (views.some(v => v.url === u)) return;
-    const v = parseView(u);
-    const at = views.findIndex(x => x.model === v.model && x.color === v.color && x.side === 'front');
-    if (at >= 0) views.splice(at + 1, 0, v); else views.push(v);
-    // A colour variant that only exists as a photo also becomes a slide, so the colour
-    // picker and the arrows can both reach it (the couples' black outfit).
-    if (v.side === 'front' && !images.some(im => S.safeImg(im.url) === u)) {
-      const slideAt = images.findIndex(im => {
-        const pv = parseView(im.url);
-        return pv.model === v.model && pv.color === v.color && pv.side === 'front';
-      });
-      if (slideAt >= 0) images.splice(slideAt + 1, 0, { url: u }); else images.push({ url: u });
-    }
+    views.push(parseView(u));
   });
+  // The gallery is exactly five slides, in this order: boy black, boy white, girl black,
+  // girl white, couples. Back shots and the couples' other outfit never become slides.
+  const SLIDES = [['boy', 'black'], ['boy', 'white'], ['girl', 'black'], ['girl', 'white'], ['couples', 'white']];
+  images = SLIDES.map(([model, color]) => {
+    const v = views.find(x => x.side === 'front' && x.model === model && x.color === color)
+      || views.find(x => x.side === 'front' && x.model === model);
+    return v ? { url: v.url } : null;
+  }).filter(Boolean);
+  if (!images.length) images = catalogImages;
+  idx = 0;
   paintImage();
   if (LG) {
     gModel = (views.find(v => v.side === 'front' && v.model) || {}).model || '';
@@ -321,6 +319,12 @@ window.addEventListener('DOMContentLoaded', async () => {
           return v.side === 'front' && v.color === wantColor && (!curModel || v.model === curModel);
         });
         if (hit >= 0) { idx = hit; pSide = 'front'; paintImage(); }
+        else if (curModel) {
+          // The couples slide is the only one without a slide per colour, so the photo
+          // swaps inside that slide instead of jumping the gallery to a new position.
+          const alt = views.find(v => v.side === 'front' && v.model === curModel && v.color === wantColor);
+          if (alt) { images[idx] = { url: alt.url }; pSide = 'front'; paintImage(); }
+        }
       }
       paintSummary();
     });

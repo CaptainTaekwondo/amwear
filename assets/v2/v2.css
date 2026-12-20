@@ -130,7 +130,7 @@ button{cursor:pointer;touch-action:manipulation}
 /* The old price reads against the surface behind it, not against the page theme:
    black surface -> white number, white surface -> black number, red strike either way. */
 :root[data-theme=day] .pdp__price{background:#fff}
-:root[data-theme=day] .pdp__price strong{color:var(--accent)}
+:root[data-theme=day] .pdp__price strong{color:var(--gold)}
 :root[data-theme=day] .pdp__price s{color:#0b0b0b}
 :root:not([data-theme=day]) .pdp__price{background:#0d0d0d}
 :root:not([data-theme=day]) .pdp__price strong{color:var(--gold)}
@@ -190,7 +190,7 @@ button{cursor:pointer;touch-action:manipulation}
 .msg.ok{color:var(--green);font-weight:700}
 .buybar{position:fixed;bottom:calc(62px + env(safe-area-inset-bottom));inset-inline:0;z-index:44;display:flex;align-items:center;gap:10px;padding:10px max(19px,calc((100% - 1080px)/2));background:var(--bg);border-top:1px solid var(--line)}
 .buybar__price{display:grid;line-height:1.2}
-.buybar__price b{font:800 19px var(--heading);color:var(--accent)}
+.buybar__price b{font:800 19px var(--heading);color:var(--gold)}
 .buybar__price small{font-size:11px;color:var(--soft)}
 .buybar .btn{flex:1}
 @media(min-width:900px){.buybar{display:none}}
