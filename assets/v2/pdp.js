@@ -101,7 +101,11 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (mode === 'swipe' && Math.abs(dx) > 40) {
         const m = modelsOf(); const i = m.indexOf(gModel);
         gModel = m[(i + (dx < 0 ? 1 : -1) + m.length) % m.length]; gSide = 'front';
+        settle(); paintGallery(); return;
       }
+      if (mode === 'hold') { settle(); paintGallery(); return; }
+      // a plain tap on the picture flips it to the other side
+      if (mode === 'pending' && findView(gModel, gColor, 'back')) gSide = gSide === 'back' ? 'front' : 'back';
       settle(); paintGallery();
     });
     ['pointercancel', 'pointerleave'].forEach(ev => stageEl.addEventListener(ev, () => { settle(); paintGallery(); }));
@@ -142,12 +146,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     const go = d => { idx = (idx + d + images.length) % images.length; pSide = 'front'; paintImage(); };
     $('#prev').onclick = () => go(-1);
     $('#next').onclick = () => go(1);
-    let touchX = null, holdT = null, moved = false;
+    let touchX = null, holdT = null, moved = false, held = false;
     const release = () => { if (holdT) { clearTimeout(holdT); holdT = null; } };
     gal.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) return;
-      touchX = e.clientX; moved = false;
-      holdT = setTimeout(() => { if (!moved && backFor(idx)) { pSide = 'back'; window.__sideUI(); } }, 140);
+      touchX = e.clientX; moved = false; held = false;
+      holdT = setTimeout(() => { if (!moved && backFor(idx)) { held = true; pSide = 'back'; window.__sideUI(); } }, 140);
     });
     gal.addEventListener('pointermove', e => {
       if (touchX === null) return;
@@ -158,9 +162,16 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (touchX === null) return;
       const dx = e.clientX - touchX; touchX = null;
       if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); return; }
-      if (pSide === 'back') { pSide = 'front'; window.__sideUI(); }
+      if (held) { held = false; pSide = 'front'; window.__sideUI(); return; }
+      // a plain tap on the picture flips it to the other side
+      if (backFor(idx)) { pSide = pSide === 'back' ? 'front' : 'back'; window.__sideUI(); }
     });
-    ['pointercancel', 'pointerleave'].forEach(ev => gal.addEventListener(ev, () => { release(); if (pSide === 'back') { pSide = 'front'; window.__sideUI(); } }));
+    // Only a hold is cancelled here: a plain tap already flipped the picture in pointerup,
+    // and the pointerleave that follows it must not undo that.
+    ['pointercancel', 'pointerleave'].forEach(ev => gal.addEventListener(ev, () => {
+      release();
+      if (held) { held = false; pSide = 'front'; window.__sideUI(); }
+    }));
   }
 
   /* ---- load ---- */
