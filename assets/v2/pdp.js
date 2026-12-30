@@ -184,13 +184,17 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
   if (!product) return;
 
-  const catalogImages = (product.images || []).map(i => ({ url: S.safeImg(i.url) })).filter(i => i.url && !/amwear-logo/.test(i.url));
+  // The ARVO skin frames the model tight, so it uses its own cropped set in /assets/arvo/img.
+  // Same filenames as the catalog pictures, so the catalog keeps one list of photos.
+  const arvoSkin = !!document.querySelector('link[rel=stylesheet][href*="/assets/arvo/"]');
+  const arvoImg = url => (arvoSkin ? String(url).replace('/assets/img/model/', '/assets/arvo/img/') : url);
+  const catalogImages = (product.images || []).map(i => ({ url: arvoImg(S.safeImg(i.url)) })).filter(i => i.url && !/amwear-logo/.test(i.url));
   views = catalogImages.map(i => parseView(i.url));
   // Photos that exist in the set but are not listed in the catalog (the girl's back,
   // and the couples' second outfit). They are not slides: they only feed the front/back
   // flip and the colour swap, so the gallery stays at the five slides Captain asked for.
   ['girl-black-back', 'girl-white-back', 'couples-black'].forEach(name => {
-    const u = '/assets/img/model/' + name + '.jpg';
+    const u = arvoImg('/assets/img/model/' + name + '.jpg');
     if (views.some(v => v.url === u)) return;
     views.push(parseView(u));
   });

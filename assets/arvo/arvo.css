@@ -79,10 +79,17 @@ footer .links a{border-radius:var(--r-sm)}
 .buybar .btn{border-radius:12px;height:50px;font-size:16px}
 @media(min-width:900px){.buybar{display:none}}
 
+/* the black stage is exactly the photo, so no empty strip shows beside the model:
+   the box hugs the picture at every width, and the picture keeps its own framing */
+.gallery{display:block;width:fit-content;max-width:100%;margin-inline:auto}
+.gallery__stage{aspect-ratio:auto;width:auto;height:auto;max-width:100%;max-height:min(78vh,760px)}
+.gallery__stage--back{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.gallery__arrow.prev{inset-inline-start:6px}
+.gallery__arrow.next{inset-inline-end:6px}
+
 /* keep the whole picture above the sticky bars on phones */
 @media(max-width:899px){
-  .gallery{display:flex;justify-content:center;align-items:center}
-  .gallery__stage{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 470px)}
+  .gallery__stage{max-height:calc(100dvh - 380px)}
 }
 
 /* preview ribbon */
