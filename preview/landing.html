@@ -47,10 +47,11 @@ body[data-page=landing] .lp{max-width:1080px}
 
 /* the stage is exactly the photo */
 .lp .lp-stage{aspect-ratio:auto;display:block;width:fit-content;max-width:100%;margin-inline:auto;border:0;border-radius:18px;background:#000;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.22)}
-.lp .lp-stage #stage{position:relative;inset:auto;width:auto;height:auto;max-width:100%;max-height:min(48vh,520px);object-fit:contain;opacity:1}
+.lp .lp-stage img{display:block}
+.lp .lp-stage #stage{position:relative;inset:auto;width:auto;height:auto;max-width:100%;max-height:var(--lp-img-h,min(48vh,520px));object-fit:contain;opacity:1}
 .lp .lp-stage #stageBack{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .lp .lp-stage.show-back #stage{opacity:0}
-@media(min-width:900px){.lp .lp-stage #stage{max-height:min(64vh,700px)}}
+@media(min-width:900px){.lp .lp-stage #stage{max-height:var(--lp-img-h,min(64vh,700px))}}
 .lp .gallery-nav{border:0;border-radius:50%;width:38px;height:38px;background:rgba(255,255,255,.92);color:#1a1a1a;box-shadow:0 2px 10px rgba(0,0,0,.16);font-size:20px}
 .lp .gallery-nav.prev{right:8px;left:auto}
 .lp .gallery-nav.next{left:8px;right:auto}
@@ -200,6 +201,44 @@ body[data-page=landing] .lp{max-width:1080px}
 </div>
 
 <nav class="nav" data-nav aria-label="تنقل سريع"></nav>
+
+<script>
+/* keep the whole picture column — photo, أمامي/خلفي switch, hint and (on desktop)
+   the thumbnails — above the fixed bars. The stage is capped to the space that is
+   actually free, so nothing hides behind the buy bar or the bottom nav on any
+   screen height. */
+(function () {
+  var pic = document.querySelector('.lp-hero__pic');
+  var stage = document.querySelector('.lp-stage');
+  if (!pic || !stage) return;
+  function fit() {
+    var wide = window.innerWidth >= 900;
+    var bar = document.querySelector(wide ? '.nav' : '.buybar');
+    if (!bar) return;
+    var pr = pic.getBoundingClientRect(), br = bar.getBoundingClientRect();
+    if (!pr.height || !br.height) return;
+    var reserve = 0;
+    var sides = document.getElementById('sides');
+    var hint = document.getElementById('hint');
+    var rail = document.getElementById('rail');
+    if (sides && !sides.hidden) reserve += sides.offsetHeight + 10;
+    if (hint) reserve += hint.offsetHeight + 8;
+    if (wide && rail) reserve += rail.offsetHeight + 12;
+    var free = Math.floor(br.top - pr.top - reserve - 6);
+    if (free < 160) free = 160;
+    stage.style.setProperty('--lp-img-h', free + 'px');
+  }
+  var t = null;
+  function queue() { clearTimeout(t); t = setTimeout(fit, 60); }
+  fit();
+  requestAnimationFrame(fit);
+  window.addEventListener('load', queue);
+  window.addEventListener('resize', queue);
+  window.addEventListener('orientationchange', queue);
+  [250, 800, 1600].forEach(function (ms) { setTimeout(fit, ms); });
+  if (window.ResizeObserver) { try { new ResizeObserver(queue).observe(pic.parentNode); } catch (e) { } }
+})();
+</script>
 
 <script>
 /* preview only: never record a real order from a design preview */
